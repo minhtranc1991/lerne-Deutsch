@@ -1,0 +1,94 @@
+"""python test_core.py -- assert-based, không framework."""
+import random
+import tempfile
+from pathlib import Path
+
+import pandas as pd
+
+import core
+import db
+
+
+def test_numbers():
+    n = core.number_to_german
+    assert n(0) == "null" and n(13) == "dreizehn" and n(16) == "sechzehn" and n(17) == "siebzehn"
+    assert n(21) == "einundzwanzig" and n(30) == "dreißig" and n(60) == "sechzig" and n(70) == "siebzig"
+    assert n(101) == "einhunderteins" and n(403) == "vierhundertdrei" and n(1000) == "eintausend"
+    assert n(21000) == "einundzwanzigtausend" and n(101000) == "einhunderteintausend"
+    assert n(6701) == "sechstausendsiebenhunderteins" and n(1_000_000) == "eine Million"
+    assert "hundert" in core.num_variants(100) and "einhundert" in core.num_variants(100)
+    for i in range(0, 10001):
+        core.number_to_german(i)
+
+
+def test_grade():
+    assert core.normalize("  Schöne  Grüße! ") == core.normalize("schoene gruesse")
+    q = {"type": "text", "answer": "die Köchin"}
+    assert core.grade(q, "die Koechin") and core.grade(q, "Die köchin.") and not core.grade(q, "die Kochin")
+    assert core.grade({"type": "text", "answer": ["hundert", "einhundert"]}, "einhundert")
+    assert core.grade({"type": "order", "answer": ["Ich", "höre", "gern", "Musik."]}, ["ich", "höre", "gern", "musik."])
+    assert not core.grade({"type": "order", "answer": ["a", "b", "c"]}, ["b", "a", "c"])
+    assert core.grade({"type": "choice", "answer": "eine"}, "eine") and not core.grade({"type": "choice", "answer": "eine"}, None)
+
+
+def test_content():
+    c = core.load()
+    assert c["lektions"] == [1, 2, 3]
+    assert len(c["items"]["vocab_de_vi"]) > 400, len(c["items"]["vocab_de_vi"])
+    random.seed(1)
+    for kind, items in c["items"].items():
+        if kind in ("num_to_word", "word_to_num"):
+            continue  # sinh động, test bên dưới
+        assert items, f"không có item cho {kind}"
+        for it in items:
+            q = core.make_question(kind, it, c)
+            assert q["tag"] and q["id"] and q["prompt"], (kind, it)
+            if q["type"] == "choice":
+                assert q["answer"] in q["options"], q
+            a = q["answer"]
+            for g in (a if isinstance(a, list) and q["type"] == "text" else [a]):
+                assert core.grade(q, g), q
+    for it in core.number_items(120):
+        for k in ("num_to_word", "word_to_num"):
+            q = core.make_question(k, it, c)
+            assert core.grade(q, q["answer"][0] if isinstance(q["answer"], list) else q["answer"])
+
+
+def _df(rows):
+    d = pd.DataFrame(rows, columns=["item_id", "tag", "correct"])
+    d["ts"] = pd.date_range("2026-12-01", periods=len(d), freq="min")
+    d["secs"] = 3.0
+    return d
+
+
+def test_pick_prefers_weak():
+    c = core.load()
+    gender = [("artikel", it, "artikel_gender") for it in c["items"]["artikel"]]
+    plural = [("plural", it, "plural") for it in c["items"]["plural"]]
+    rows = [(f"artikel:{it['de']}", "artikel_gender", 0) for it in c["items"]["artikel"][:10]] * 2
+    rows += [(f"plural:{it['de']}", "plural", 1) for it in c["items"]["plural"][:10]] * 2
+    df = _df(rows)
+    tt = core.tag_table(df)
+    assert tt.iloc[0]["tag"] == "artikel_gender" and tt.iloc[0]["flag"] == "🔴"
+    assert core.weak_tags(df) == ["artikel_gender"]
+    random.seed(0)
+    hits = sum(k == "artikel" for _ in range(200) for k, _ in core.pick(gender + plural, df, 5, weak=True))
+    assert hits / 1000 > 0.55, hits  # nền 50% nếu ngẫu nhiên; lệch rõ về tag yếu
+    assert core.tag_table(_df([])).empty
+
+
+def test_db_roundtrip():
+    p = Path(tempfile.mkdtemp()) / "t.db"
+    q = {"id": "x:1", "tag": "t", "kind": "k", "lektion": 1, "topic": "z", "prompt": "p", "type": "text", "answer": "a"}
+    assert db.attempts(p).empty
+    db.log(q, True, "a", 2.5, p)
+    db.log(q, False, "b", 1.0, p)
+    d = db.attempts(p)
+    assert len(d) == 2 and d["correct"].tolist() == [1, 0] and d["given"].tolist() == ["a", "b"]
+
+
+if __name__ == "__main__":
+    for name, fn in list(globals().items()):
+        if name.startswith("test_"):
+            fn()
+            print("ok", name)

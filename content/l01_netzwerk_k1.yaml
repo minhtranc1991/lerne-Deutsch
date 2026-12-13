@@ -1,0 +1,255 @@
+# Netzwerk neu A1, Kapitel 1 "Guten Tag!" = Lektion 1. Nguồn: Kapitelwortschatz (danh sách từ), Kapiteltest K1, Lösungen Übungsbuch K1.
+# Nghĩa tiếng Việt do AI dịch (sách chỉ có danh sách từ Đức); phần bài tập đáp án lấy theo kiến thức ngữ pháp A1 khi file test không kèm lời giải.
+lektion: 1
+buoi: "Netzwerk K1"
+
+vocab:
+  # Sprachen
+  - {de: Bulgarisch, vi: "tiếng Bulgaria", topic: sprache}
+  - {de: Indonesisch, vi: "tiếng Indonesia", topic: sprache}
+  - {de: Japanisch, vi: "tiếng Nhật", topic: sprache}
+  - {de: Serbisch, vi: "tiếng Serbia", topic: sprache}
+  - {de: Türkisch, vi: "tiếng Thổ Nhĩ Kỳ", topic: sprache}
+  - {de: Ungarisch, vi: "tiếng Hungary", topic: sprache}
+  - {de: Portugiesisch, vi: "tiếng Bồ Đào Nha", topic: sprache}
+  - {de: Polnisch, vi: "tiếng Ba Lan", topic: sprache}
+  - {de: Rätoromanisch, vi: "tiếng Romansh", topic: sprache}
+  - {de: Thai, vi: "tiếng Thái", topic: sprache}
+  - {de: deutsch, vi: "thuộc về Đức, bằng tiếng Đức", topic: sprache}
+  - {de: international, vi: "quốc tế", topic: adj}
+  # Länder
+  - {de: Algerien, vi: "Algeria", topic: land}
+  - {de: Brasilien, vi: "Brazil", topic: land}
+  - {de: Japan, vi: "Nhật Bản", topic: land}
+  - {de: Portugal, vi: "Bồ Đào Nha", topic: land}
+  - {de: Thailand, vi: "Thái Lan", topic: land}
+  - {de: Mexiko, vi: "Mexico", topic: land}
+  - {de: Polen, vi: "Ba Lan", topic: land}
+  - {de: Russland, vi: "Nga", topic: land}
+  - {de: Spanien, vi: "Tây Ban Nha", topic: land}
+  - {de: Türkei, vi: "Thổ Nhĩ Kỳ", art: die, topic: land}
+  - {de: Ukraine, vi: "Ukraine", art: die, topic: land}
+  - {de: Griechenland, vi: "Hy Lạp", topic: land}
+  - {de: USA, vi: "Hoa Kỳ (luôn số nhiều: aus den USA)", art: die, topic: land}
+  - {de: Land, vi: "đất nước", art: das, pl: Länder, topic: land}
+  - {de: Stadt, vi: "thành phố", art: die, pl: Städte, topic: ort}
+  - {de: Tabelle, vi: "bảng", art: die, pl: Tabellen, topic: nomen}
+  - {de: Text, vi: "văn bản, bài đọc", art: der, pl: Texte, topic: nomen}
+  - {de: Kanada, vi: "Canada", topic: land}
+  - {de: Libanon, vi: "Li-băng", art: der, topic: land}
+  # Wörter, Dinge
+  - {de: Autobahn, vi: "đường cao tốc", art: die, pl: Autobahnen, topic: nomen}
+  - {de: Butterbrot, vi: "bánh mì phết bơ", art: das, pl: Butterbrote, topic: nomen}
+  - {de: Flasche, vi: "cái chai", art: die, pl: Flaschen, topic: nomen}
+  - {de: Handtuch, vi: "khăn tay, khăn tắm", art: das, pl: Handtücher, topic: nomen}
+  - {de: Kindergarten, vi: "trường mẫu giáo", art: der, pl: Kindergärten, topic: nomen}
+  - {de: Koffer, vi: "va li", art: der, pl: Koffer, topic: nomen}
+  - {de: Kranke, vi: "người bệnh (der/die Kranke)", art: der, pl: Kranken, topic: nomen}
+  - {de: Nudel, vi: "sợi mì", art: die, pl: Nudeln, topic: nomen}
+  - {de: Würstchen, vi: "xúc xích nhỏ", art: das, pl: Würstchen, topic: nomen}
+  - {de: Wort, vi: "từ", art: das, pl: Wörter, topic: nomen}
+  - {de: Kursplakat, vi: "áp phích của khóa học", art: das, pl: Kursplakate, topic: nomen}
+  - {de: Person, vi: "người", art: die, pl: Personen, topic: nomen}
+  - {de: Situation, vi: "tình huống", art: die, pl: Situationen, topic: nomen}
+  - {de: Telefon, vi: "điện thoại", art: das, pl: Telefone, topic: nomen}
+  - {de: Reiseführer, vi: "hướng dẫn viên du lịch (nam)", art: der, pl: Reiseführer, topic: beruf}
+  - {de: Reiseführerin, vi: "hướng dẫn viên du lịch (nữ)", art: die, pl: Reiseführerinnen, topic: beruf}
+  - {de: Interview, vi: "cuộc phỏng vấn", art: das, pl: Interviews, topic: nomen}
+  - {de: Partner, vi: "bạn cùng cặp (nam)", art: der, pl: Partner, topic: nomen}
+  - {de: Partnerin, vi: "bạn cùng cặp (nữ)", art: die, pl: Partnerinnen, topic: nomen}
+  - {de: Buchstabe, vi: "chữ cái", art: der, pl: Buchstaben, topic: nomen}
+  - {de: Zahl, vi: "con số", art: die, pl: Zahlen, topic: nomen}
+  - {de: Alphabet, vi: "bảng chữ cái", art: das, pl: Alphabete, topic: nomen}
+  - {de: Gespräch, vi: "cuộc trò chuyện", art: das, pl: Gespräche, topic: nomen}
+  - {de: Punkt, vi: "dấu chấm", art: der, pl: Punkte, topic: nomen}
+  - {de: Unterstrich, vi: "dấu gạch dưới", art: der, pl: Unterstriche, topic: nomen}
+  - {de: Dialog, vi: "đoạn hội thoại", art: der, pl: Dialoge, topic: nomen}
+  - {de: Antwort, vi: "câu trả lời", art: die, pl: Antworten, topic: nomen}
+  - {de: Aussagesatz, vi: "câu trần thuật", art: der, pl: Aussagesätze, topic: grammatik}
+  - {de: "W-Frage", vi: "câu hỏi có từ để hỏi", art: die, pl: "W-Fragen", topic: grammatik}
+  - {de: Verb, vi: "động từ", art: das, pl: Verben, topic: grammatik}
+  - {de: Personalpronomen, vi: "đại từ nhân xưng", art: das, pl: Personalpronomen, topic: grammatik}
+  - {de: Grammatik, vi: "ngữ pháp", art: die, pl: Grammatiken, topic: grammatik}
+  - {de: Redemittel, vi: "mẫu câu giao tiếp", art: das, pl: Redemittel, topic: grammatik}
+  - {de: Subjekt, vi: "chủ ngữ", art: das, pl: Subjekte, topic: grammatik}
+  - {de: Herr, vi: "ông, ngài", art: der, pl: Herren, topic: person}
+  - {de: Befinden, vi: "tình trạng sức khỏe", art: das, topic: person}
+  # Begrüßung, Fragen, Funktionswörter
+  - {de: hallo, vi: "xin chào", topic: gruss}
+  - {de: tschüs, vi: "tạm biệt (thân mật)", topic: gruss}
+  - {de: ciao, vi: "chào, tạm biệt (thân mật)", topic: gruss}
+  - {de: "bis bald", vi: "hẹn sớm gặp lại", topic: gruss}
+  - {de: "Wie geht es Ihnen?", vi: "Ngài khỏe không?", topic: gruss}
+  - {de: "Wie geht's?", vi: "Bạn khỏe không?", topic: gruss}
+  - {de: "ganz gut", vi: "khá ổn", topic: gruss}
+  - {de: "sehr gut", vi: "rất tốt", topic: gruss}
+  - {de: "noch einmal", vi: "một lần nữa", topic: gruss}
+  - {de: langsam, vi: "chậm", topic: gruss}
+  - {de: Ihnen, vi: "(với) ngài", topic: funktion}
+  - {de: dir, vi: "(với) bạn", topic: funktion}
+  - {de: du, vi: "bạn (thân mật)", topic: funktion}
+  - {de: Sie, vi: "ngài, quý vị (trang trọng)", topic: funktion}
+  - {de: ich, vi: "tôi", topic: funktion}
+  - {de: es, vi: "nó", topic: funktion}
+  - {de: mein, vi: "của tôi", topic: funktion}
+  - {de: dein, vi: "của bạn", topic: funktion}
+  - {de: und, vi: "và", topic: funktion}
+  - {de: oder, vi: "hoặc", topic: funktion}
+  - {de: auch, vi: "cũng", topic: funktion}
+  - {de: aus, vi: "từ (+ Dativ)", topic: funktion}
+  - {de: in, vi: "ở, trong (+ Dativ)", topic: funktion}
+  - {de: auf, vi: "trên, bằng (ngôn ngữ nào)", topic: funktion}
+  - {de: nach, vi: "về, sau, đến (+ Dativ)", topic: funktion}
+  - {de: nicht, vi: "không (phủ định)", topic: funktion}
+  - {de: bitte, vi: "làm ơn", topic: funktion}
+  - {de: sehr, vi: "rất", topic: funktion}
+  - {de: ganz, vi: "khá, hoàn toàn", topic: funktion}
+  - {de: dann, vi: "sau đó", topic: funktion}
+  - {de: zuerst, vi: "đầu tiên", topic: funktion}
+  - {de: man, vi: "người ta (chủ ngữ chung)", topic: funktion}
+  - {de: kurz, vi: "ngắn", topic: adj}
+  - {de: laut, vi: "to (tiếng)", topic: adj}
+  - {de: bekannt, vi: "nổi tiếng, quen thuộc", topic: adj}
+  - {de: formell, vi: "trang trọng", topic: adj}
+  - {de: informell, vi: "thân mật, không trang trọng", topic: adj}
+  - {de: welche, vi: "những ... nào", topic: fragen}
+  - {de: "zu zweit", vi: "theo cặp, hai người", topic: funktion}
+  - {de: über, vi: "về (chủ đề)", topic: funktion}
+  - {de: minus, vi: "dấu gạch nối (trong e-mail)", topic: funktion}
+  # Verben
+  - {de: heißen, vi: "tên là", topic: verb}
+  - {de: kennen, vi: "quen biết", topic: verb}
+  - {de: machen, vi: "làm", topic: verb}
+  - {de: sammeln, vi: "thu thập", topic: verb}
+  - {de: gehen, vi: "đi; (Wie geht's?) khỏe", topic: verb}
+  - {de: hören, vi: "nghe", topic: verb}
+  - {de: lesen, vi: "đọc", topic: verb}
+  - {de: sein, vi: "thì, là, ở", topic: verb}
+  - {de: spielen, vi: "chơi", topic: verb}
+  - {de: kommen, vi: "đến, đến từ", topic: verb}
+  - {de: sprechen, vi: "nói", topic: verb}
+  - {de: wohnen, vi: "sống, ở", topic: verb}
+  - {de: variieren, vi: "thay đổi, biến tấu", topic: verb}
+  - {de: ergänzen, vi: "bổ sung, điền vào", topic: verb}
+  - {de: notieren, vi: "ghi lại", topic: verb}
+  - {de: raten, vi: "đoán", topic: verb}
+  - {de: vorstellen, vi: "giới thiệu", topic: verb}
+  - {de: fragen, vi: "hỏi", topic: verb}
+  - {de: mitsprechen, vi: "nói theo", topic: verb}
+  - {de: mitlesen, vi: "đọc theo", topic: verb}
+  - {de: sagen, vi: "nói, bảo", topic: verb}
+  - {de: schreiben, vi: "viết", topic: verb}
+  - {de: buchstabieren, vi: "đánh vần", topic: verb}
+  - {de: verstehen, vi: "hiểu", topic: verb}
+  - {de: lernen, vi: "học", topic: verb}
+  - {de: grüßen, vi: "chào", topic: verb}
+  - {de: reagieren, vi: "phản ứng, đáp lại", topic: verb}
+  - {de: verabschieden, vi: "chào tạm biệt", topic: verb}
+  - {de: zuordnen, vi: "ghép, sắp xếp cho khớp", topic: verb}
+  - {de: zusammengehören, vi: "thuộc về nhau", topic: verb}
+  # Zahlen 0-20 và chục
+  - {de: "null", vi: "0", topic: zahl}
+  - {de: eins, vi: "1", topic: zahl}
+  - {de: zwei, vi: "2", topic: zahl}
+  - {de: drei, vi: "3", topic: zahl}
+  - {de: vier, vi: "4", topic: zahl}
+  - {de: fünf, vi: "5", topic: zahl}
+  - {de: sechs, vi: "6", topic: zahl}
+  - {de: sieben, vi: "7", topic: zahl}
+  - {de: acht, vi: "8", topic: zahl}
+  - {de: neun, vi: "9", topic: zahl}
+  - {de: zehn, vi: "10", topic: zahl}
+  - {de: elf, vi: "11", topic: zahl}
+  - {de: zwölf, vi: "12", topic: zahl}
+  - {de: dreizehn, vi: "13", topic: zahl}
+  - {de: vierzehn, vi: "14", topic: zahl}
+  - {de: fünfzehn, vi: "15", topic: zahl}
+  - {de: sechzehn, vi: "16", topic: zahl}
+  - {de: siebzehn, vi: "17", topic: zahl}
+  - {de: achtzehn, vi: "18", topic: zahl}
+  - {de: neunzehn, vi: "19", topic: zahl}
+  - {de: zwanzig, vi: "20", topic: zahl}
+
+verbs:
+  - {inf: sein, vi: "thì, là, ở", forms: [bin, bist, ist, sind, seid, sind], tag: konj_sein_haben}
+  - {inf: kommen, vi: "đến từ (aus)", forms: [komme, kommst, kommt, kommen, kommt, kommen], tag: konj_regular}
+  - {inf: lernen, vi: "học", forms: [lerne, lernst, lernt, lernen, lernt, lernen], tag: konj_regular}
+  - {inf: sprechen, vi: "nói", forms: [spreche, sprichst, spricht, sprechen, sprecht, sprechen], tag: konj_stem_change}
+  - {inf: verstehen, vi: "hiểu", forms: [verstehe, verstehst, versteht, verstehen, versteht, verstehen], tag: konj_regular}
+  - {inf: schreiben, vi: "viết", forms: [schreibe, schreibst, schreibt, schreiben, schreibt, schreiben], tag: konj_regular}
+
+mcq:
+  # Kapiteltest K1, Aufgabe 4: aus + den/der/dem hoặc không mạo từ
+  - {q: "Ich komme ___ USA. Und Sie?", options: ["aus den", "aus der", "aus dem", "aus"], answer: "aus den", tag: praeposition}
+  - {q: "Ich komme ___ Libanon.", options: ["aus der", "aus dem", "aus den", "aus"], answer: "aus dem", tag: praeposition}
+  - {q: "Das ist Paula und sie kommt ___ Österreich.", options: ["aus", "aus dem", "aus der", "aus den"], answer: "aus", tag: praeposition}
+  - {q: "Herr Jung kommt ___ Schweiz.", options: ["aus der", "aus dem", "aus den", "aus"], answer: "aus der", tag: praeposition}
+  - {q: "Frau Brookman kommt ___ Kanada.", options: ["aus", "aus der", "aus dem", "aus den"], answer: "aus", tag: praeposition}
+  # Übungsbuch K1 (3a, 4b, 4c, 8a): chào hỏi và từ để hỏi
+  - {q: "Lúc 23:40 bạn chào: ___!", options: ["Gute Nacht", "Guten Tag", "Guten Morgen", "Guten Abend"], answer: "Gute Nacht", tag: begruessung}
+  - {q: "Lúc 19:30 bạn chào: ___!", options: ["Guten Abend", "Gute Nacht", "Guten Tag", "Guten Morgen"], answer: "Guten Abend", tag: begruessung}
+  - {q: "Lúc 13:20 bạn chào: ___!", options: ["Guten Tag", "Guten Morgen", "Guten Abend", "Gute Nacht"], answer: "Guten Tag", tag: begruessung}
+  - {q: "Lúc 8:10 bạn chào: ___!", options: ["Guten Morgen", "Guten Tag", "Gute Nacht", "Guten Abend"], answer: "Guten Morgen", tag: begruessung}
+  - {q: "Bạn hỏi nghề nghiệp, câu trang trọng:", options: ["Was sind Sie von Beruf?", "Was bist du von Beruf?", "Wo sind Sie von Beruf?", "Wer sind Sie von Beruf?"], answer: "Was sind Sie von Beruf?", tag: wortstellung}
+  - {q: "___ heißt du? Ich heiße Jakob.", options: [Wie, Woher, Wo, Wer], answer: Wie, tag: fragewort}
+  - {q: "___ kommst du? Aus Berlin.", options: [Woher, Wie, Wo, Wer], answer: Woher, tag: fragewort}
+  - {q: "___ wohnst du? In Hamburg.", options: [Wo, Woher, Wie, Wer], answer: Wo, tag: fragewort}
+  - {q: "___ bist du? Ich bin Kilian.", options: [Wer, Wo, Woher, Wie], answer: Wer, tag: fragewort}
+  - {q: "Du ___ aus Vietnam. (kommen)", options: [kommst, kommt, komme, kommen], answer: kommst, tag: konj_regular}
+  - {q: "Er ___ Peter. (heißen)", options: [heißt, heiße, heißen, heißst], answer: heißt, tag: konj_s_stem}
+  - {q: "Sie ___ in Wien. (wohnen)", options: [wohnt, wohne, wohnen, wohnst], answer: wohnt, tag: konj_regular}
+  - {q: "Wir ___ aus Deutschland. (kommen)", options: [kommen, kommt, kommst, komme], answer: kommen, tag: konj_regular}
+
+cloze:
+  # Kapiteltest K1, Aufgabe 3
+  - {text: "Mein Name ist Bauer. Und wer ___ Sie?", bank: [bin, bist, ist, sind], answer: sind, tag: konj_sein_haben}
+  - {text: "Tufong Thrang. Ich ___ aus Vietnam. Und Sie?", bank: [komme, kommst, kommt, kommen], answer: komme, tag: konj_regular}
+  - {text: "Aus Deutschland, aber ich ___ in Frankreich, in Paris.", bank: [wohne, wohnst, wohnt, wohnen], answer: wohne, tag: konj_regular}
+  - {text: "Oh, welche Sprachen ___ Sie? Deutsch und Französisch?", bank: [sprechen, spreche, sprichst, spricht], answer: sprechen, tag: konj_stem_change}
+  - {text: "Ja, und ich ___ Spanisch.", bank: [lerne, lernst, lernt, lernen], answer: lerne, tag: konj_regular}
+  - {text: "Guten Tag. Wie ___ Sie?", bank: [heißen, heiße, heißt, heißn], answer: heißen, tag: konj_s_stem}
+  # Übungsbuch K1: Sie hay du
+  - {text: "Entschuldigung. Wie ___ du?", bank: [heißt, heiße, heißen], answer: heißt, tag: konj_s_stem}
+  - {text: "Wie geht es ___? (Sie)", bank: [Ihnen, dir, euch], answer: Ihnen, tag: pronomen}
+  - {text: "Wie geht es ___? (du)", bank: [dir, Ihnen, mir], answer: dir, tag: pronomen}
+  - {text: "Das ist Frau Kowalski. ___ kommt aus Polen.", bank: [Sie, Er, Es], answer: Sie, tag: pronomen}
+
+sentences:
+  # Kapiteltest K1 Aufgabe 6 và Übungsbuch 5e, 7c
+  - {de: "Welche Sprachen sprechen Sie?", vi: "Ngài nói những thứ tiếng nào?"}
+  - {de: "Kateb spricht Arabisch und Französisch.", vi: "Kateb nói tiếng Ả Rập và tiếng Pháp."}
+  - {de: "Wie ist deine E-Mail-Adresse?", vi: "Địa chỉ e-mail của bạn là gì?"}
+  - {de: "Boris wohnt in Salzburg.", vi: "Boris sống ở Salzburg."}
+  - {de: "Ich wohne in Berlin.", vi: "Tôi sống ở Berlin."}
+  - {de: "Ich komme aus Moskau.", vi: "Tôi đến từ Moskva."}
+  - {de: "Er heißt Peter.", vi: "Anh ấy tên là Peter."}
+  - {de: "Mein Name ist Nina.", vi: "Tên tôi là Nina."}
+  - {de: "Wie heißen Sie?", vi: "Ngài tên là gì?"}
+  - {de: "Wer bist du?", vi: "Bạn là ai?"}
+  - {de: "Entschuldigung, noch einmal bitte.", vi: "Xin lỗi, làm ơn nhắc lại một lần nữa."}
+  - {de: "Das verstehe ich nicht.", vi: "Tôi không hiểu điều đó."}
+  - {de: "Bitte ein bisschen langsamer.", vi: "Làm ơn chậm một chút."}
+  - {de: "Sie heißt Lorena Steiner und sie kommt aus der Schweiz.", vi: "Cô ấy tên là Lorena Steiner và đến từ Thụy Sĩ."}
+  - {de: "Er heißt Max Lang und er kommt aus Österreich.", vi: "Anh ấy tên là Max Lang và đến từ Áo."}
+  - {de: "Danke, gut. Und dir?", vi: "Cảm ơn, khỏe. Còn bạn?"}
+  - {de: "Sehr gut, danke. Und dir?", vi: "Rất tốt, cảm ơn. Còn bạn?"}
+
+qa:
+  # Kapiteltest K1, Aufgabe 2: nghe/đọc đánh vần rồi viết số điện thoại hay e-mail
+  - {prompt: "Viết số điện thoại: **Null, eins, fünf, neun, acht, sechs, eins, null, vier, drei**", answer: ["0159861043"], tag: zahlen}
+  - {prompt: "Viết số điện thoại: **Null, acht, neun, zwanzig, zwölf, siebzehn, null**", answer: ["0892012170"], tag: zahlen}
+  - {prompt: "Viết số điện thoại: **null, vier, null, zwölf, null, eins, neunzehn, dreizehn**", answer: ["04012011913"], tag: zahlen}
+  - {prompt: "Viết e-mail: **H – minus – L – O – H – ät – G – N – Y – Punkt – C – O – M**", answer: ["h-loh@gny.com"], tag: buchstabieren}
+  - {prompt: "Viết e-mail: **F – Punkt – L – I – M null – zwei – F – minus – N – E – T – Punkt – D – E**", answer: ["f.lim02f-net.de"], tag: buchstabieren}
+  - {prompt: "Viết e-mail: **J – Unterstrich – X – U – ät – B – B – T – Punkt – C – N**", answer: ["j_xu@bbt.cn"], tag: buchstabieren}
+  # Kapiteltest K1, Aufgabe 5: đặt câu hỏi cho câu trả lời
+  - {prompt: "Hỏi cho câu trả lời (trang trọng): «Aus Polen. Und Sie?»", answer: ["Woher kommen Sie?"], tag: wortstellung}
+  - {prompt: "Hỏi cho câu trả lời (thân mật): «Sehr gut. Und dir?»", answer: ["Wie geht's?", "Wie geht es dir?"], tag: wortstellung}
+  - {prompt: "Hỏi cho câu trả lời (trang trọng): «Thai und Deutsch. Und Sie?»", answer: ["Welche Sprachen sprechen Sie?"], tag: wortstellung}
+  - {prompt: "Hỏi cho câu trả lời (thân mật): «In Berlin. Und du?»", answer: ["Wo wohnst du?"], tag: wortstellung}
+  - {prompt: "Hỏi cho câu trả lời (thân mật): «030 – 87676545. Und deine?»", answer: ["Wie ist deine Telefonnummer?"], tag: wortstellung}
+  # Übungsbuch K1
+  - {prompt: "Số **siebzehn** viết bằng chữ số", answer: ["17"], tag: zahlen}
+  - {prompt: "Chia **sein**: du ___", answer: ["bist"], tag: konj_sein_haben}
+  - {prompt: "Chia **sein**: wir ___", answer: ["sind"], tag: konj_sein_haben}
+  - {prompt: "Chia **sein**: ihr ___", answer: ["seid"], tag: konj_sein_haben}

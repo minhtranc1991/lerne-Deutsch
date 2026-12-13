@@ -1,0 +1,344 @@
+# Netzwerk neu A1, Kapitel 2 "Freunde, Kollegen und ich" = Lektion 2. Nguồn: Kapitelwortschatz, Kapiteltest K2, Lösungen Übungsbuch K2.
+# Nghĩa tiếng Việt do AI dịch; đáp án bài test dựa trên ngữ pháp A1 vì file test không kèm lời giải.
+lektion: 2
+buoi: "Netzwerk K2"
+
+vocab:
+  - {de: gern, vi: "thích, vui lòng", topic: hobby}
+  - {de: Leute, vi: "mọi người", art: die, topic: nomen}
+  - {de: fotografieren, vi: "chụp ảnh", topic: hobby}
+  - {de: Freund, vi: "bạn (nam)", art: der, pl: Freunde, topic: person}
+  - {de: Freundin, vi: "bạn (nữ)", art: die, pl: Freundinnen, topic: person}
+  - {de: joggen, vi: "chạy bộ", topic: hobby}
+  - {de: Kollege, vi: "đồng nghiệp (nam)", art: der, pl: Kollegen, topic: beruf}
+  - {de: Kollegin, vi: "đồng nghiệp (nữ)", art: die, pl: Kolleginnen, topic: beruf}
+  - {de: Musik, vi: "âm nhạc", art: die, topic: hobby}
+  - {de: singen, vi: "hát", topic: hobby}
+  - {de: tanzen, vi: "nhảy", topic: hobby}
+  - {de: ankreuzen, vi: "đánh dấu chéo", topic: verb}
+  - {de: kochen, vi: "nấu ăn", topic: hobby}
+  - {de: reisen, vi: "đi du lịch", topic: hobby}
+  - {de: schwimmen, vi: "bơi", topic: hobby}
+  - {de: antworten, vi: "trả lời", topic: verb}
+  - {de: arbeiten, vi: "làm việc", topic: verb}
+  - {de: ja, vi: "vâng", topic: funktion}
+  - {de: nein, vi: "không", topic: funktion}
+  - {de: so, vi: "như vậy, thế", topic: funktion}
+  - {de: "Es geht so.", vi: "Tạm được / bình thường.", topic: gruss}
+  - {de: "nicht so gern", vi: "không thích lắm", topic: hobby}
+  - {de: Buch, vi: "quyển sách", art: das, pl: Bücher, topic: nomen}
+  - {de: Fußball, vi: "bóng đá", topic: hobby}
+  - {de: lieben, vi: "yêu", topic: verb}
+  - {de: Sensation, vi: "sự giật gân, điều gây chấn động", art: die, pl: Sensationen, topic: nomen}
+  - {de: super, vi: "tuyệt vời", topic: adj}
+  - {de: toll, vi: "tuyệt", topic: adj}
+  - {de: wir, vi: "chúng tôi, chúng ta", topic: funktion}
+  - {de: am, vi: "vào (ngày, buổi)", topic: funktion}
+  - {de: Endung, vi: "đuôi (từ)", art: die, pl: Endungen, topic: grammatik}
+  - {de: Foto, vi: "bức ảnh", art: das, pl: Fotos, topic: nomen}
+  - {de: ihr, vi: "các bạn", topic: funktion}
+  - {de: Kommentar, vi: "bình luận", art: der, pl: Kommentare, topic: nomen}
+  - {de: lustig, vi: "vui nhộn", topic: adj}
+  - {de: Moment, vi: "khoảnh khắc", art: der, pl: Momente, topic: nomen}
+  - {de: morgen, vi: "ngày mai", topic: zeit}
+  - {de: Spaghetti, vi: "mì Ý", art: die, topic: nomen}
+  - {de: von, vi: "của, từ (+ Dativ)", topic: funktion}
+  - {de: wirklich, vi: "thật sự", topic: adj}
+  - {de: Wochenende, vi: "cuối tuần", art: das, pl: Wochenenden, topic: tag}
+  - {de: Form, vi: "dạng, hình thức", art: die, pl: Formen, topic: grammatik}
+  - {de: Infinitiv, vi: "động từ nguyên mẫu", art: der, pl: Infinitive, topic: grammatik}
+  - {de: nennen, vi: "gọi tên, nêu", topic: verb}
+  - {de: Hobby, vi: "sở thích", art: das, pl: Hobbys, topic: hobby}
+  - {de: mit, vi: "cùng với (+ Dativ)", topic: funktion}
+  - {de: Dienstag, vi: "thứ ba", art: der, pl: Dienstage, topic: tag}
+  - {de: Donnerstag, vi: "thứ năm", art: der, pl: Donnerstage, topic: tag}
+  - {de: Freitag, vi: "thứ sáu", art: der, pl: Freitage, topic: tag}
+  - {de: Mittwoch, vi: "thứ tư", art: der, pl: Mittwoche, topic: tag}
+  - {de: Montag, vi: "thứ hai", art: der, pl: Montage, topic: tag}
+  - {de: Samstag, vi: "thứ bảy", art: der, pl: Samstage, topic: tag}
+  - {de: Sonntag, vi: "chủ nhật", art: der, pl: Sonntage, topic: tag}
+  - {de: wann, vi: "khi nào", topic: fragen}
+  - {de: Wochentag, vi: "ngày trong tuần", art: der, pl: Wochentage, topic: tag}
+  - {de: Frage, vi: "câu hỏi", art: die, pl: Fragen, topic: nomen}
+  - {de: leider, vi: "tiếc là", topic: funktion}
+  - {de: Satzmelodie, vi: "ngữ điệu của câu", art: die, pl: Satzmelodien, topic: grammatik}
+  - {de: nachsprechen, vi: "nói theo, lặp lại", topic: verb}
+  - {de: achten, vi: "chú ý (auf + Akk.)", topic: verb}
+  - {de: für, vi: "cho (+ Akkusativ)", topic: funktion}
+  - {de: oft, vi: "thường xuyên", topic: zeit}
+  - {de: Café, vi: "quán cà phê", art: das, pl: Cafés, topic: ort}
+  - {de: durch, vi: "xuyên qua (+ Akkusativ)", topic: funktion}
+  - {de: "Ja-/Nein-Frage", vi: "câu hỏi Ja/Nein", art: die, pl: "Ja-/Nein-Fragen", topic: grammatik}
+  - {de: jeder, vi: "mỗi, mọi", topic: funktion}
+  - {de: Kursraum, vi: "phòng học", art: der, pl: Kursräume, topic: ort}
+  - {de: Museum, vi: "bảo tàng", art: das, pl: Museen, topic: ort}
+  - {de: Restaurant, vi: "nhà hàng", art: das, pl: Restaurants, topic: ort}
+  - {de: Schwimmbad, vi: "bể bơi", art: das, pl: Schwimmbäder, topic: ort}
+  - {de: Stadion, vi: "sân vận động", art: das, pl: Stadien, topic: ort}
+  - {de: Tag, vi: "ngày", art: der, pl: Tage, topic: tag}
+  - {de: Termin, vi: "cuộc hẹn, lịch hẹn", art: der, pl: Termine, topic: nomen}
+  - {de: Theater, vi: "nhà hát", art: das, pl: Theater, topic: ort}
+  - {de: Verabredung, vi: "cuộc hẹn gặp", art: die, pl: Verabredungen, topic: nomen}
+  - {de: Artikel, vi: "mạo từ", art: der, pl: Artikel, topic: grammatik}
+  - {de: Arzt, vi: "bác sĩ (nam)", art: der, pl: Ärzte, topic: beruf}
+  - {de: Ärztin, vi: "bác sĩ (nữ)", art: die, pl: Ärztinnen, topic: beruf}
+  - {de: Auto, vi: "ô tô", art: das, pl: Autos, topic: nomen}
+  - {de: Beruf, vi: "nghề nghiệp", art: der, pl: Berufe, topic: beruf}
+  - {de: bestimmt, vi: "xác định", topic: grammatik}
+  - {de: Computer, vi: "máy tính", art: der, pl: Computer, topic: nomen}
+  - {de: feminin, vi: "giống cái", topic: grammatik}
+  - {de: maskulin, vi: "giống đực", topic: grammatik}
+  - {de: neutrum, vi: "giống trung", topic: grammatik}
+  - {de: geben, vi: "cho, đưa (es gibt: có)", topic: verb}
+  - {de: Geld, vi: "tiền", art: das, pl: Gelder, topic: nomen}
+  - {de: Glas, vi: "cái cốc, ly", art: das, pl: Gläser, topic: nomen}
+  - {de: Kellner, vi: "bồi bàn (nam)", art: der, pl: Kellner, topic: beruf}
+  - {de: Kellnerin, vi: "bồi bàn (nữ)", art: die, pl: Kellnerinnen, topic: beruf}
+  - {de: Medikament, vi: "thuốc", art: das, pl: Medikamente, topic: nomen}
+  - {de: mehrere, vi: "nhiều (một vài)", topic: funktion}
+  - {de: Möglichkeit, vi: "khả năng", art: die, pl: Möglichkeiten, topic: nomen}
+  - {de: passen, vi: "hợp, vừa", topic: verb}
+  - {de: Plural, vi: "số nhiều", art: der, pl: Plurale, topic: grammatik}
+  - {de: Rechnung, vi: "hóa đơn", art: die, pl: Rechnungen, topic: nomen}
+  - {de: Schlüssel, vi: "chìa khóa", art: der, pl: Schlüssel, topic: nomen}
+  - {de: Spritze, vi: "ống tiêm", art: die, pl: Spritzen, topic: nomen}
+  - {de: Stift, vi: "cây bút", art: der, pl: Stifte, topic: nomen}
+  - {de: Straße, vi: "đường phố", art: die, pl: Straßen, topic: nomen}
+  - {de: Student, vi: "sinh viên (nam)", art: der, pl: Studenten, topic: beruf}
+  - {de: Studentin, vi: "sinh viên (nữ)", art: die, pl: Studentinnen, topic: beruf}
+  - {de: Tablette, vi: "viên thuốc", art: die, pl: Tabletten, topic: nomen}
+  - {de: Taxifahrer, vi: "tài xế taxi (nam)", art: der, pl: Taxifahrer, topic: beruf}
+  - {de: Taxifahrerin, vi: "tài xế taxi (nữ)", art: die, pl: Taxifahrerinnen, topic: beruf}
+  - {de: markieren, vi: "đánh dấu", topic: verb}
+  - {de: Nomen, vi: "danh từ", art: das, pl: Nomen, topic: grammatik}
+  - {de: Kapitel, vi: "chương", art: das, pl: Kapitel, topic: nomen}
+  - {de: Kurs, vi: "khóa học", art: der, pl: Kurse, topic: nomen}
+  - {de: Lernwortschatz, vi: "từ vựng cần học", art: der, topic: nomen}
+  - {de: suchen, vi: "tìm", topic: verb}
+  - {de: Übungsbuch, vi: "sách bài tập", art: das, pl: Übungsbücher, topic: nomen}
+  - {de: vergleichen, vi: "so sánh", topic: verb}
+  - {de: Abend, vi: "buổi tối", art: der, pl: Abende, topic: zeit}
+  - {de: aber, vi: "nhưng", topic: funktion}
+  - {de: alt, vi: "già, cũ; (tuổi)", topic: adj}
+  - {de: bei, vi: "ở, tại (công ty, nơi) (+ Dativ)", topic: funktion}
+  - {de: fahren, vi: "đi (bằng phương tiện), lái", topic: verb}
+  - {de: freihaben, vi: "được nghỉ, rảnh", topic: verb}
+  - {de: groß, vi: "to, lớn", topic: adj}
+  - {de: haben, vi: "có", topic: verb}
+  - {de: hier, vi: "ở đây", topic: funktion}
+  - {de: Jahr, vi: "năm", art: das, pl: Jahre, topic: zeit}
+  - {de: Kilometer, vi: "ki-lô-mét", art: der, pl: Kilometer, topic: nomen}
+  - {de: Krankenhaus, vi: "bệnh viện", art: das, pl: Krankenhäuser, topic: ort}
+  - {de: Krankenpfleger, vi: "điều dưỡng (nam)", art: der, pl: Krankenpfleger, topic: beruf}
+  - {de: Krankenpflegerin, vi: "điều dưỡng (nữ)", art: die, pl: Krankenpflegerinnen, topic: beruf}
+  - {de: meistens, vi: "phần lớn thời gian", topic: zeit}
+  - {de: Nachmittag, vi: "buổi chiều", art: der, pl: Nachmittage, topic: zeit}
+  - {de: nachts, vi: "vào ban đêm", topic: zeit}
+  - {de: Patient, vi: "bệnh nhân (nam)", art: der, pl: Patienten, topic: person}
+  - {de: Patientin, vi: "bệnh nhân (nữ)", art: die, pl: Patientinnen, topic: person}
+  - {de: Platz, vi: "chỗ, quảng trường", art: der, pl: Plätze, topic: nomen}
+  - {de: pro, vi: "mỗi (pro Woche: mỗi tuần)", topic: funktion}
+  - {de: Seminar, vi: "buổi hội thảo, lớp seminar", art: das, pl: Seminare, topic: nomen}
+  - {de: Stunde, vi: "giờ (đồng hồ), tiết", art: die, pl: Stunden, topic: zeit}
+  - {de: Universität, vi: "trường đại học", art: die, pl: Universitäten, topic: ort}
+  - {de: viel, vi: "nhiều", topic: funktion}
+  - {de: warten, vi: "chờ", topic: verb}
+  - {de: Woche, vi: "tuần", art: die, pl: Wochen, topic: zeit}
+  - {de: Zimmer, vi: "căn phòng", art: das, pl: Zimmer, topic: nomen}
+  - {de: ab, vi: "từ (mốc) trở đi (+ Dativ)", topic: funktion}
+  - {de: alle, vi: "tất cả", topic: funktion}
+  - {de: hundert, vi: "100", topic: zahl}
+  - {de: einhundert, vi: "100", topic: zahl}
+  - {de: unterstreichen, vi: "gạch chân", topic: verb}
+  - {de: Information, vi: "thông tin", art: die, pl: Informationen, topic: nomen}
+  - {de: präsentieren, vi: "trình bày", topic: verb}
+  - {de: Pluralform, vi: "dạng số nhiều", art: die, pl: Pluralformen, topic: grammatik}
+  - {de: Singular, vi: "số ít", art: der, pl: Singulare, topic: grammatik}
+  - {de: immer, vi: "luôn luôn", topic: zeit}
+  - {de: Pluralendung, vi: "đuôi số nhiều", art: die, pl: Pluralendungen, topic: grammatik}
+  - {de: Lernkarte, vi: "thẻ học", art: die, pl: Lernkarten, topic: nomen}
+  - {de: tauschen, vi: "đổi, trao đổi", topic: verb}
+  - {de: Architekt, vi: "kiến trúc sư (nam)", art: der, pl: Architekten, topic: beruf}
+  - {de: Architektin, vi: "kiến trúc sư (nữ)", art: die, pl: Architektinnen, topic: beruf}
+  - {de: Friseur, vi: "thợ làm tóc (nam)", art: der, pl: Friseure, topic: beruf}
+  - {de: Friseurin, vi: "thợ làm tóc (nữ)", art: die, pl: Friseurinnen, topic: beruf}
+  - {de: Informatiker, vi: "người làm IT (nam)", art: der, pl: Informatiker, topic: beruf}
+  - {de: Informatikerin, vi: "người làm IT (nữ)", art: die, pl: Informatikerinnen, topic: beruf}
+  - {de: Ingenieur, vi: "kỹ sư (nam)", art: der, pl: Ingenieure, topic: beruf}
+  - {de: Ingenieurin, vi: "kỹ sư (nữ)", art: die, pl: Ingenieurinnen, topic: beruf}
+  - {de: Lehrer, vi: "giáo viên (nam)", art: der, pl: Lehrer, topic: beruf}
+  - {de: Lehrerin, vi: "giáo viên (nữ)", art: die, pl: Lehrerinnen, topic: beruf}
+  - {de: Verkäufer, vi: "nhân viên bán hàng (nam)", art: der, pl: Verkäufer, topic: beruf}
+  - {de: Verkäuferin, vi: "nhân viên bán hàng (nữ)", art: die, pl: Verkäuferinnen, topic: beruf}
+  - {de: Elektriker, vi: "thợ điện (nam)", art: der, pl: Elektriker, topic: beruf}
+  - {de: Elektrikerin, vi: "thợ điện (nữ)", art: die, pl: Elektrikerinnen, topic: beruf}
+  - {de: Erzieher, vi: "giáo viên mầm non (nam)", art: der, pl: Erzieher, topic: beruf}
+  - {de: Erzieherin, vi: "giáo viên mầm non (nữ)", art: die, pl: Erzieherinnen, topic: beruf}
+  - {de: Handwerker, vi: "thợ thủ công (nam)", art: der, pl: Handwerker, topic: beruf}
+  - {de: Handwerkerin, vi: "thợ thủ công (nữ)", art: die, pl: Handwerkerinnen, topic: beruf}
+  - {de: Journalist, vi: "nhà báo (nam)", art: der, pl: Journalisten, topic: beruf}
+  - {de: Journalistin, vi: "nhà báo (nữ)", art: die, pl: Journalistinnen, topic: beruf}
+  - {de: Jurist, vi: "luật gia (nam)", art: der, pl: Juristen, topic: beruf}
+  - {de: Juristin, vi: "luật gia (nữ)", art: die, pl: Juristinnen, topic: beruf}
+  - {de: Koch, vi: "đầu bếp (nam)", art: der, pl: Köche, topic: beruf}
+  - {de: Köchin, vi: "đầu bếp (nữ)", art: die, pl: Köchinnen, topic: beruf}
+  - {de: Mechaniker, vi: "thợ cơ khí (nam)", art: der, pl: Mechaniker, topic: beruf}
+  - {de: Mechanikerin, vi: "thợ cơ khí (nữ)", art: die, pl: Mechanikerinnen, topic: beruf}
+  - {de: Polizist, vi: "cảnh sát (nam)", art: der, pl: Polizisten, topic: beruf}
+  - {de: Polizistin, vi: "cảnh sát (nữ)", art: die, pl: Polizistinnen, topic: beruf}
+  - {de: berichten, vi: "kể, báo cáo", topic: verb}
+  - {de: Notiz, vi: "ghi chú", art: die, pl: Notizen, topic: nomen}
+  - {de: studieren, vi: "học đại học", topic: verb}
+  - {de: ansehen, vi: "nhìn, xem", topic: verb}
+  - {de: Beispiel, vi: "ví dụ", art: das, pl: Beispiele, topic: nomen}
+  - {de: Farbe, vi: "màu sắc", art: die, pl: Farben, topic: nomen}
+  - {de: stehen, vi: "đứng", topic: verb}
+  - {de: Wörterbuch, vi: "từ điển", art: das, pl: Wörterbücher, topic: nomen}
+  - {de: blau, vi: "xanh dương", topic: farbe}
+  - {de: grün, vi: "xanh lá", topic: farbe}
+  - {de: rot, vi: "đỏ", topic: farbe}
+  - {de: merken, vi: "ghi nhớ", topic: verb}
+  - {de: Taxi, vi: "taxi", art: das, pl: Taxis, topic: nomen}
+  - {de: Zeichnung, vi: "bức vẽ", art: die, pl: Zeichnungen, topic: nomen}
+  - {de: eigene, vi: "riêng của mình", topic: adj}
+  - {de: Adresse, vi: "địa chỉ", art: die, pl: Adressen, topic: person}
+  - {de: Angabe, vi: "thông tin, dữ liệu (persönliche Angaben)", art: die, pl: Angaben, topic: person}
+  - {de: Club, vi: "câu lạc bộ", art: der, pl: Clubs, topic: ort}
+  - {de: Familienname, vi: "họ", art: der, pl: Familiennamen, topic: person}
+  - {de: Geburtsdatum, vi: "ngày sinh", art: das, pl: Geburtsdaten, topic: person}
+  - {de: Geburtsort, vi: "nơi sinh", art: der, pl: Geburtsorte, topic: person}
+  - {de: neu, vi: "mới", topic: adj}
+  - {de: persönlich, vi: "cá nhân", topic: adj}
+  - {de: zusammenpassen, vi: "hợp nhau", topic: verb}
+  - {de: Basketball, vi: "bóng rổ", topic: hobby}
+  - {de: "E-Mail", vi: "thư điện tử", art: die, pl: "E-Mails", topic: person}
+  - {de: Firma, vi: "công ty", art: die, pl: Firmen, topic: ort}
+  - {de: Formular, vi: "mẫu đơn, biểu mẫu", art: das, pl: Formulare, topic: nomen}
+  - {de: Hausnummer, vi: "số nhà", art: die, pl: Hausnummern, topic: person}
+  - {de: Karate, vi: "karate", topic: hobby}
+  - {de: kein, vi: "không có (phủ định của ein)", topic: funktion}
+  - {de: männlich, vi: "giống nam, nam", topic: adj}
+  - {de: weiblich, vi: "giống nữ, nữ", topic: adj}
+  - {de: Postleitzahl, vi: "mã bưu chính", art: die, pl: Postleitzahlen, topic: person}
+  - {de: Schule, vi: "trường học", art: die, pl: Schulen, topic: ort}
+  - {de: Sportclub, vi: "câu lạc bộ thể thao", art: der, pl: Sportclubs, topic: ort}
+  - {de: Tennis, vi: "quần vợt", topic: hobby}
+  - {de: wählen, vi: "chọn", topic: verb}
+  - {de: Wohnort, vi: "nơi ở", art: der, pl: Wohnorte, topic: person}
+  - {de: Yoga, vi: "yoga", topic: hobby}
+  - {de: Zumba, vi: "zumba", topic: hobby}
+  - {de: achtzig, vi: "80", topic: zahl}
+  - {de: dreißig, vi: "30", topic: zahl}
+  - {de: vierzig, vi: "40", topic: zahl}
+  - {de: fünfzig, vi: "50", topic: zahl}
+  - {de: sechzig, vi: "60", topic: zahl}
+  - {de: siebzig, vi: "70", topic: zahl}
+  - {de: neunzig, vi: "90", topic: zahl}
+  - {de: tausend, vi: "1000", topic: zahl}
+  - {de: eintausend, vi: "1000", topic: zahl}
+  - {de: Million, vi: "triệu", art: die, pl: Millionen, topic: zahl}
+  - {de: Milliarde, vi: "tỷ", art: die, pl: Milliarden, topic: zahl}
+  - {de: verabreden, vi: "hẹn gặp", topic: verb}
+
+verbs:
+  - {inf: spielen, vi: "chơi", forms: [spiele, spielst, spielt, spielen, spielt, spielen], tag: konj_regular}
+  - {inf: arbeiten, vi: "làm việc", forms: [arbeite, arbeitest, arbeitet, arbeiten, arbeitet, arbeiten], tag: konj_t_d_stem}
+  - {inf: lesen, vi: "đọc", forms: [lese, liest, liest, lesen, lest, lesen], tag: konj_stem_change}
+  - {inf: sprechen, vi: "nói", forms: [spreche, sprichst, spricht, sprechen, sprecht, sprechen], tag: konj_stem_change}
+  - {inf: fotografieren, vi: "chụp ảnh", forms: [fotografiere, fotografierst, fotografiert, fotografieren, fotografiert, fotografieren], tag: konj_regular}
+  - {inf: singen, vi: "hát", forms: [singe, singst, singt, singen, singt, singen], tag: konj_regular}
+  - {inf: joggen, vi: "chạy bộ", forms: [jogge, joggst, joggt, joggen, joggt, joggen], tag: konj_regular}
+  - {inf: haben, vi: "có", forms: [habe, hast, hat, haben, habt, haben], tag: konj_sein_haben}
+
+mcq:
+  # Übungsbuch K2 (7a): giống của danh từ
+  - {q: "Welcher Artikel? ___ Zimmer", options: [das, der, die], answer: das, tag: artikel_gender}
+  # Phản hồi lời mời
+  - {q: "Gehen wir ins Kino? — Nein, das geht ___ nicht.", options: [leider, gern, oft, immer], answer: leider, tag: funktion}
+  - {q: "Hören Sie gern Musik? — Ja, ___ gern. Und Sie?", options: [sehr, nicht, leider, wirklich], answer: sehr, tag: funktion}
+  - {q: "Schwimmst du gern? — Nein, ___ so gern.", options: [nicht, kein, nie, leider], answer: nicht, tag: funktion}
+  - {q: "Ich arbeite ___ Montag bis Freitag.", options: [von, bei, am, um], answer: von, tag: praeposition}
+  - {q: "Ich habe ___ Wochenende frei.", options: [am, im, um, bei], answer: am, tag: praeposition}
+  - {q: "Er arbeitet ___ \"Taxi-Zentral\".", options: [bei, am, von, im], answer: bei, tag: praeposition}
+  - {q: "Was sind Sie ___ Beruf?", options: [von, bei, in, aus], answer: von, tag: praeposition}
+  - {q: "Plural von das Café:", options: [Cafés, Cafén, Cäfes, Cafe], answer: Cafés, tag: plural}
+  - {q: "Plural von der Arzt:", options: [Ärzte, Arzte, Ärzten, Arzts], answer: Ärzte, tag: plural}
+  - {q: "Plural von das Buch:", options: [Bücher, Buche, Büchen, Buchs], answer: Bücher, tag: plural}
+  - {q: "Plural von das Schwimmbad:", options: [Schwimmbäder, Schwimmbade, Schwimmbads, Schwimmbaden], answer: Schwimmbäder, tag: plural}
+
+cloze:
+  # Kapiteltest K2, Aufgabe 1 (theo tranh): chia động từ
+  - {text: "Klaus Günther ___ gern. (kochen)", bank: [kocht, koche, kochst, kochen], answer: kocht, tag: konj_regular}
+  - {text: "Astrid Svensson ___ gern Spanisch. (lesen)", bank: [liest, lese, lesen, lest], answer: liest, tag: konj_stem_change}
+  - {text: "Erika Vogelsand ___ gern. (fotografieren)", bank: [fotografiert, fotografiere, fotografierst, fotografieren], answer: fotografiert, tag: konj_regular}
+  - {text: "Niko Hauser ___ gern. (singen)", bank: [singt, singe, singst, singen], answer: singt, tag: konj_regular}
+  - {text: "Rebecca und Nils ___ gern. (tanzen)", bank: [tanzen, tanzt, tanzst, tanze], answer: tanzen, tag: konj_s_stem}
+  - {text: "Herr und Frau Loos ___ gern. (joggen)", bank: [joggen, joggt, joggst, jogge], answer: joggen, tag: konj_regular}
+  # Übungsbuch K2 (3e, 3f, 9d, 9e)
+  - {text: "Du ___ am Wochenende. (arbeiten)", bank: [arbeitest, arbeitet, arbeite, arbeiten], answer: arbeitest, tag: konj_t_d_stem}
+  - {text: "Eva ___ nicht so gern. (lesen)", bank: [liest, lest, lese, lesen], answer: liest, tag: konj_stem_change}
+  - {text: "Ihr ___ Fußball. (spielen)", bank: [spielt, spielen, spielst, spiele], answer: spielt, tag: konj_regular}
+  - {text: "Ich ___ am Montag frei. (haben)", bank: [habe, hast, hat, haben], answer: habe, tag: konj_sein_haben}
+  - {text: "___ du am Samstag frei?", bank: [Hast, Hat, Habe, Habt], answer: Hast, tag: konj_sein_haben}
+  - {text: "Paula Santos ___ Lehrerin.", bank: [ist, bin, bist, sind], answer: ist, tag: konj_sein_haben}
+  - {text: "Sie ___ von Montag bis Freitag. (arbeiten)", bank: [arbeitet, arbeitest, arbeite, arbeiten], answer: arbeitet, tag: konj_t_d_stem}
+  - {text: "Wir ___ am Sonntag ins Kino. (gehen)", bank: [gehen, geht, gehst, gehe], answer: gehen, tag: konj_regular}
+
+sentences:
+  # Übungsbuch K2 (5d, 9f, 4c) và Kapiteltest K2
+  - {de: "Lernt ihr am Mittwoch Deutsch?", vi: "Các bạn học tiếng Đức vào thứ tư à?"}
+  - {de: "Kochst du am Donnerstag Spaghetti?", vi: "Thứ năm bạn nấu mì Ý à?"}
+  - {de: "Joggen wir am Freitag?", vi: "Thứ sáu chúng ta chạy bộ nhé?"}
+  - {de: "Kommst du am Samstag ins Café?", vi: "Thứ bảy bạn đến quán cà phê không?"}
+  - {de: "Gehen Sie am Sonntag ins Stadion?", vi: "Chủ nhật ngài có đi sân vận động không?"}
+  - {de: "Gehen wir am Montag ins Schwimmbad?", vi: "Thứ hai chúng ta đi bể bơi nhé?"}
+  - {de: "Am Montag? Das geht leider nicht.", vi: "Thứ hai à? Tiếc là không được."}
+  - {de: "Hören Sie gern Musik?", vi: "Ngài có thích nghe nhạc không?"}
+  - {de: "Gehen Sie gern ins Kino?", vi: "Ngài có thích đi xem phim không?"}
+  - {de: "Kochen wir am Wochenende?", vi: "Cuối tuần chúng ta nấu ăn nhé?"}
+  - {de: "Joggen wir morgen?", vi: "Mai chúng ta chạy bộ nhé?"}
+  - {de: "Nein, das geht leider nicht.", vi: "Không, tiếc là không được."}
+  - {de: "Das ist Paula Santos.", vi: "Đây là Paula Santos."}
+  - {de: "Sie ist Lehrerin.", vi: "Cô ấy là giáo viên."}
+  - {de: "Sie arbeitet von Montag bis Freitag.", vi: "Cô ấy làm việc từ thứ hai đến thứ sáu."}
+  - {de: "Sie hat am Wochenende frei.", vi: "Cô ấy được nghỉ vào cuối tuần."}
+  - {de: "Was machst du am Samstag gern?", vi: "Thứ bảy bạn thích làm gì?"}
+  - {de: "Habt ihr am Sonntag frei?", vi: "Chủ nhật các bạn có được nghỉ không?"}
+  - {de: "Ich habe pro Woche vierundzwanzig Stunden Seminare und Kurse.", vi: "Mỗi tuần tôi có hai mươi bốn giờ seminar và khóa học."}
+
+qa:
+  # Kapiteltest K2, Aufgabe 2
+  - {prompt: "Viết tiếp: **Montag, ...** (6 ngày còn lại, cách nhau bằng dấu phẩy)", answer: ["Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag"], tag: tage}
+  # Kapiteltest K2, Aufgabe 3: Artikel + Plural (dạng "der Tag, die Tage")
+  - {prompt: "Mạo từ + số nhiều: **Tag**", answer: ["der Tag, die Tage", "der Tag die Tage"], tag: artikel_gender}
+  - {prompt: "Mạo từ + số nhiều: **Tablette**", answer: ["die Tablette, die Tabletten", "die Tablette die Tabletten"], tag: artikel_gender}
+  - {prompt: "Mạo từ + số nhiều: **Arzt**", answer: ["der Arzt, die Ärzte", "der Arzt die Ärzte"], tag: artikel_gender}
+  - {prompt: "Mạo từ + số nhiều: **Schwimmbad**", answer: ["das Schwimmbad, die Schwimmbäder", "das Schwimmbad die Schwimmbäder"], tag: artikel_gender}
+  - {prompt: "Mạo từ + số nhiều: **Café**", answer: ["das Café, die Cafés", "das Café die Cafés"], tag: artikel_gender}
+  - {prompt: "Mạo từ + số nhiều: **Schlüssel**", answer: ["der Schlüssel, die Schlüssel", "der Schlüssel die Schlüssel"], tag: artikel_gender}
+  # Kapiteltest K2, Aufgabe 4: số lớn
+  - {prompt: "Viết bằng chữ số: **fünfzigtausendsiebenhundertfünfzehn**", answer: ["50715", "50.715"], tag: zahlen}
+  - {prompt: "Viết bằng chữ số: **fünfzehntausendsiebenhundertzweiundachtzig**", answer: ["15782", "15.782"], tag: zahlen}
+  - {prompt: "Viết bằng chữ số: **tausenddreihundertdreiundfünfzig**", answer: ["1353", "1.353"], tag: zahlen}
+  - {prompt: "Viết bằng chữ số: **tausendfünfhundertdreiunddreißig**", answer: ["1533", "1.533"], tag: zahlen}
+  - {prompt: "Viết bằng chữ số: **fünftausendachthundertvierundzwanzig**", answer: ["5824", "5.824"], tag: zahlen}
+  - {prompt: "Viết bằng chữ số: **achtundfünfzigtausendvierhundertsiebenundzwanzig**", answer: ["58427", "58.427"], tag: zahlen}
+  - {prompt: "Viết bằng chữ số: **einundfünfzigtausendachthundertsechzehn**", answer: ["51816", "51.816"], tag: zahlen}
+  # Kapiteltest K2, Aufgabe 5: sắp xếp thành câu hỏi
+  - {prompt: "Đặt câu hỏi: **Sie | von Beruf | sein | Technikerin | ?**", answer: ["Sind Sie von Beruf Technikerin?", "Sind Sie Technikerin von Beruf?", "Sind Sie Technikerin?"], tag: wortstellung}
+  - {prompt: "Đặt câu hỏi: **ihr | am Sonntag | frei | haben | ?**", answer: ["Habt ihr am Sonntag frei?"], tag: wortstellung}
+  - {prompt: "Đặt câu hỏi: **du | machen | was | am Samstag | gern | ?**", answer: ["Was machst du am Samstag gern?"], tag: wortstellung}
+  - {prompt: "Đặt câu hỏi: **Herr Höflinger | bei „Taxi-Zentral“ | arbeiten | ?**", answer: ["Arbeitet Herr Höflinger bei Taxi-Zentral?"], tag: wortstellung}
+  - {prompt: "Đặt câu hỏi: **du | um 18 Uhr | Fußball | spielen | ?**", answer: ["Spielst du um 18 Uhr Fußball?", "Spielst du Fußball um 18 Uhr?"], tag: wortstellung}
+  # Kapiteltest K2, Aufgabe 6: điền formular từ đoạn văn "Dorothea Fischer ist am 28. Juli 1976 in Österreich geboren. Sie wohnt schon 5 Jahre in Wolfsburg. Sie ist Ingenieurin und arbeitet bei VW. Sie liest gern und hört gern Musik."
+  - {prompt: "Đọc: *Dorothea Fischer ist am 28. Juli 1976 in Österreich geboren. Sie wohnt schon 5 Jahre in Wolfsburg. Sie ist Ingenieurin und arbeitet bei VW. Sie liest gern und hört gern Musik.* — **Vorname?**", answer: ["Dorothea"], tag: formular}
+  - {prompt: "Cùng đoạn văn về Dorothea Fischer (ngày sinh 28. Juli 1976, Wolfsburg, Ingenieurin, liest und hört Musik). **Familienname?**", answer: ["Fischer"], tag: formular}
+  - {prompt: "Dorothea Fischer ist am 28. Juli 1976 in Österreich geboren. **Geburtsdatum?**", answer: ["28. Juli 1976", "28.7.1976", "28.07.1976"], tag: formular}
+  - {prompt: "Dorothea Fischer wohnt schon 5 Jahre in Wolfsburg. **Wohnort?**", answer: ["Wolfsburg"], tag: formular}
+  - {prompt: "Dorothea Fischer ist Ingenieurin und arbeitet bei VW. **Beruf?**", answer: ["Ingenieurin"], tag: formular}
+  - {prompt: "Dorothea Fischer liest gern und hört gern Musik. **Hobbys?**", answer: ["lesen und Musik hören", "Lesen und Musik hören", "lesen, Musik hören", "Lesen, Musik hören"], tag: formular}
+  # Übungsbuch K2 (7b, 7c): số
+  - {prompt: "Viết bằng chữ: **39**", answer: ["neununddreißig"], tag: zahlen}
+  - {prompt: "Viết bằng chữ: **76**", answer: ["sechsundsiebzig"], tag: zahlen}
+  - {prompt: "Viết bằng chữ: **94**", answer: ["vierundneunzig"], tag: zahlen}
+  - {prompt: "Viết bằng chữ: **100**", answer: ["hundert", "einhundert"], tag: zahlen}

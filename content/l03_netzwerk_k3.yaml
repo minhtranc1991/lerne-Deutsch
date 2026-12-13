@@ -1,0 +1,278 @@
+# Netzwerk neu A1, Kapitel 3 "In Hamburg" = Lektion 3. Nguồn: Kapitelwortschatz, Kapiteltest K3, Lösungen Übungsbuch K3 và Kursbuch K3 (6c).
+# Nghĩa tiếng Việt do AI dịch; đáp án bài test dựa trên ngữ pháp A1 vì file test không kèm lời giải.
+lektion: 3
+buoi: "Netzwerk K3"
+
+vocab:
+  # Los geht's / Stadttour
+  - {de: Stadttour, vi: "chuyến tham quan thành phố", art: die, pl: Stadttouren, topic: ort}
+  - {de: Station, vi: "trạm, điểm dừng", art: die, pl: Stationen, topic: verkehr}
+  - {de: Bahnhof, vi: "nhà ga", art: der, pl: Bahnhöfe, topic: ort}
+  - {de: Bauzeit, vi: "thời gian xây dựng", art: die, topic: nomen}
+  - {de: Besucher, vi: "khách tham quan (nam)", art: der, pl: Besucher, topic: person}
+  - {de: Besucherin, vi: "khách tham quan (nữ)", art: die, pl: Besucherinnen, topic: person}
+  - {de: bis, vi: "đến, cho tới (+ Dativ)", topic: funktion}
+  - {de: breit, vi: "rộng", topic: adj}
+  - {de: erste, vi: "thứ nhất, đầu tiên", topic: adj}
+  - {de: Euro, vi: "đồng euro", art: der, pl: Euros, topic: nomen}
+  - {de: hoch, vi: "cao", topic: adj}
+  - {de: lang, vi: "dài", topic: adj}
+  - {de: Kirche, vi: "nhà thờ", art: die, pl: Kirchen, topic: ort}
+  - {de: Konzert, vi: "buổi hòa nhạc", art: das, pl: Konzerte, topic: kultur}
+  - {de: Konzerthaus, vi: "nhà hát hòa nhạc", art: das, pl: Konzerthäuser, topic: ort}
+  - {de: Kosten, vi: "chi phí", art: die, topic: nomen}
+  - {de: Meter, vi: "mét", art: der, pl: Meter, topic: nomen}
+  - {de: Mitte, vi: "giữa, trung tâm", art: die, topic: nomen}
+  - {de: Rathaus, vi: "tòa thị chính", art: das, pl: Rathäuser, topic: ort}
+  - {de: Star, vi: "ngôi sao", art: der, pl: Stars, topic: kultur}
+  - {de: Turm, vi: "cái tháp", art: der, pl: Türme, topic: ort}
+  - {de: circa, vi: "khoảng, xấp xỉ", topic: funktion}
+  - {de: da, vi: "ở đó", topic: funktion}
+  - {de: Fluss, vi: "dòng sông", art: der, pl: Flüsse, topic: ort}
+  - {de: Hafen, vi: "bến cảng", art: der, pl: Häfen, topic: ort}
+  - {de: Meer, vi: "biển", art: das, pl: Meere, topic: ort}
+  - {de: Mensch, vi: "con người", art: der, pl: Menschen, topic: person}
+  - {de: Schiff, vi: "con tàu thủy", art: das, pl: Schiffe, topic: verkehr}
+  - {de: Symbol, vi: "biểu tượng", art: das, pl: Symbole, topic: nomen}
+  - {de: Zug, vi: "tàu hỏa", art: der, pl: Züge, topic: verkehr}
+  - {de: Ausstellung, vi: "triển lãm", art: die, pl: Ausstellungen, topic: kultur}
+  - {de: Brücke, vi: "cây cầu", art: die, pl: Brücken, topic: ort}
+  - {de: Ort, vi: "địa điểm", art: der, pl: Orte, topic: ort}
+  # Die Taxifahrt
+  - {de: Hotel, vi: "khách sạn", art: das, pl: Hotels, topic: ort}
+  - {de: Taxifahrt, vi: "chuyến đi taxi", art: die, pl: Taxifahrten, topic: verkehr}
+  - {de: Weg, vi: "con đường, lối đi", art: der, pl: Wege, topic: verkehr}
+  - {de: interessant, vi: "thú vị", topic: adj}
+  - {de: Kunsthalle, vi: "bảo tàng nghệ thuật", art: die, pl: Kunsthallen, topic: ort}
+  - {de: Lösung, vi: "lời giải", art: die, pl: Lösungen, topic: nomen}
+  - {de: Plan, vi: "kế hoạch, bản đồ", art: der, pl: Pläne, topic: nomen}
+  - {de: rechts, vi: "bên phải", topic: richtung}
+  - {de: richtig, vi: "đúng", topic: adj}
+  - {de: schön, vi: "đẹp", topic: adj}
+  - {de: See, vi: "cái hồ", art: der, pl: Seen, topic: ort}
+  - {de: zeichnen, vi: "vẽ", topic: verb}
+  - {de: aufstehen, vi: "thức dậy, đứng dậy", topic: verb}
+  - {de: bilden, vi: "tạo thành", topic: verb}
+  - {de: Gruppe, vi: "nhóm", art: die, pl: Gruppen, topic: nomen}
+  - {de: unbestimmt, vi: "không xác định", topic: grammatik}
+  - {de: Haus, vi: "ngôi nhà", art: das, pl: Häuser, topic: ort}
+  - {de: Satz, vi: "câu", art: der, pl: Sätze, topic: grammatik}
+  - {de: Konsonant, vi: "phụ âm", art: der, pl: Konsonanten, topic: grammatik}
+  - {de: Vokal, vi: "nguyên âm", art: der, pl: Vokale, topic: grammatik}
+  - {de: doppelt, vi: "đôi, gấp đôi", topic: adj}
+  - {de: vor, vi: "trước (+ Dativ)", topic: funktion}
+  - {de: Arm, vi: "cánh tay", art: der, pl: Arme, topic: nomen}
+  - {de: Tisch, vi: "cái bàn", art: der, pl: Tische, topic: nomen}
+  # Verkehrsmittel, Kein Glück
+  - {de: Bildgeschichte, vi: "truyện tranh", art: die, pl: Bildgeschichten, topic: nomen}
+  - {de: Bus, vi: "xe buýt", art: der, pl: Busse, topic: verkehr}
+  - {de: Fahrrad, vi: "xe đạp", art: das, pl: Fahrräder, topic: verkehr}
+  - {de: "U-Bahn", vi: "tàu điện ngầm", art: die, pl: "U-Bahnen", topic: verkehr}
+  - {de: "S-Bahn", vi: "tàu điện nội đô", art: die, pl: "S-Bahnen", topic: verkehr}
+  - {de: Straßenbahn, vi: "xe điện (tram)", art: die, pl: Straßenbahnen, topic: verkehr}
+  - {de: Flugzeug, vi: "máy bay", art: das, pl: Flugzeuge, topic: verkehr}
+  - {de: "zu Fuß", vi: "đi bộ", topic: verkehr}
+  - {de: zeigen, vi: "chỉ, cho xem", topic: verb}
+  - {de: also, vi: "vậy thì, cho nên", topic: funktion}
+  - {de: Bild, vi: "bức tranh, hình", art: das, pl: Bilder, topic: nomen}
+  - {de: Fahrkarte, vi: "vé (tàu, xe)", art: die, pl: Fahrkarten, topic: verkehr}
+  - {de: Glück, vi: "may mắn", art: das, topic: nomen}
+  - {de: heute, vi: "hôm nay", topic: zeit}
+  - {de: jetzt, vi: "bây giờ", topic: zeit}
+  - {de: schnell, vi: "nhanh", topic: adj}
+  - {de: Test, vi: "bài kiểm tra", art: der, pl: Tests, topic: nomen}
+  - {de: Konzertkarte, vi: "vé hòa nhạc", art: die, pl: Konzertkarten, topic: kultur}
+  - {de: Negationsartikel, vi: "mạo từ phủ định (kein)", art: der, pl: Negationsartikel, topic: grammatik}
+  # Links, rechts, geradeaus
+  - {de: links, vi: "bên trái", topic: richtung}
+  - {de: geradeaus, vi: "thẳng về phía trước", topic: richtung}
+  - {de: Wegbeschreibung, vi: "chỉ đường", art: die, pl: Wegbeschreibungen, topic: richtung}
+  - {de: Dank, vi: "lời cảm ơn (Vielen Dank)", art: der, topic: gruss}
+  - {de: "Vielen Dank", vi: "cảm ơn rất nhiều", topic: gruss}
+  - {de: einfach, vi: "đơn giản", topic: adj}
+  - {de: genau, vi: "chính xác", topic: adj}
+  - {de: Imperativ, vi: "thể mệnh lệnh", art: der, pl: Imperative, topic: grammatik}
+  - {de: Mal, vi: "lần", art: das, pl: Male, topic: nomen}
+  - {de: Markt, vi: "chợ", art: der, pl: Märkte, topic: ort}
+  - {de: Park, vi: "công viên", art: der, pl: Parks, topic: ort}
+  - {de: Start, vi: "điểm xuất phát", art: der, pl: Starts, topic: nomen}
+  - {de: würfeln, vi: "tung xúc xắc", topic: verb}
+  - {de: Ziel, vi: "đích đến", art: das, pl: Ziele, topic: nomen}
+  # Events in Hamburg
+  - {de: an, vi: "vào, ở (+ Dativ, an 10 Tagen)", topic: funktion}
+  - {de: Chor, vi: "dàn hợp xướng", art: der, pl: Chöre, topic: kultur}
+  - {de: deutschsprachig, vi: "nói tiếng Đức", topic: adj}
+  - {de: dieser, vi: "này (dieser/diese/dieses)", topic: funktion}
+  - {de: dirigieren, vi: "chỉ huy dàn nhạc", topic: verb}
+  - {de: Event, vi: "sự kiện", art: das, pl: Events, topic: kultur}
+  - {de: Festival, vi: "lễ hội", art: das, pl: Festivals, topic: kultur}
+  - {de: Film, vi: "bộ phim", art: der, pl: Filme, topic: kultur}
+  - {de: Filmfan, vi: "người hâm mộ phim", art: der, pl: Filmfans, topic: kultur}
+  - {de: Gast, vi: "khách", art: der, pl: Gäste, topic: person}
+  - {de: Orchester, vi: "dàn nhạc", art: das, pl: Orchester, topic: kultur}
+  - {de: Produktion, vi: "sản phẩm, vở diễn", art: die, pl: Produktionen, topic: kultur}
+  - {de: Publikum, vi: "khán giả", art: das, topic: kultur}
+  - {de: Regisseur, vi: "đạo diễn (nam)", art: der, pl: Regisseure, topic: beruf}
+  - {de: Regisseurin, vi: "đạo diễn (nữ)", art: die, pl: Regisseurinnen, topic: beruf}
+  - {de: Requiem, vi: "bản nhạc cầu hồn", art: das, pl: Requiems, topic: kultur}
+  - {de: Schauspieler, vi: "diễn viên (nam)", art: der, pl: Schauspieler, topic: beruf}
+  - {de: Schauspielerin, vi: "diễn viên (nữ)", art: die, pl: Schauspielerinnen, topic: beruf}
+  - {de: Solist, vi: "nghệ sĩ độc tấu (nam)", art: der, pl: Solisten, topic: beruf}
+  - {de: Solistin, vi: "nghệ sĩ độc tấu (nữ)", art: die, pl: Solistinnen, topic: beruf}
+  - {de: "Theater-Festival", vi: "liên hoan sân khấu", art: das, pl: "Theater-Festivals", topic: kultur}
+  - {de: Ticket, vi: "vé", art: das, pl: Tickets, topic: kultur}
+  - {de: Welt, vi: "thế giới", art: die, pl: Welten, topic: nomen}
+  - {de: ähnlich, vi: "tương tự", topic: adj}
+  - {de: finden, vi: "tìm thấy, thấy rằng", topic: verb}
+  # Monate, Jahreszeiten
+  - {de: Januar, vi: "tháng một", art: der, topic: monat}
+  - {de: Februar, vi: "tháng hai", art: der, topic: monat}
+  - {de: März, vi: "tháng ba", art: der, topic: monat}
+  - {de: April, vi: "tháng tư", art: der, topic: monat}
+  - {de: Mai, vi: "tháng năm", art: der, topic: monat}
+  - {de: Juni, vi: "tháng sáu", art: der, topic: monat}
+  - {de: Juli, vi: "tháng bảy", art: der, topic: monat}
+  - {de: August, vi: "tháng tám", art: der, topic: monat}
+  - {de: September, vi: "tháng chín", art: der, topic: monat}
+  - {de: Oktober, vi: "tháng mười", art: der, topic: monat}
+  - {de: November, vi: "tháng mười một", art: der, topic: monat}
+  - {de: Dezember, vi: "tháng mười hai", art: der, topic: monat}
+  - {de: Monat, vi: "tháng", art: der, pl: Monate, topic: monat}
+  - {de: Frühling, vi: "mùa xuân", art: der, topic: monat}
+  - {de: Sommer, vi: "mùa hè", art: der, pl: Sommer, topic: monat}
+  - {de: Herbst, vi: "mùa thu", art: der, topic: monat}
+  - {de: Winter, vi: "mùa đông", art: der, pl: Winter, topic: monat}
+  - {de: Jahreszeit, vi: "mùa trong năm", art: die, pl: Jahreszeiten, topic: monat}
+  - {de: Plakat, vi: "áp phích", art: das, pl: Plakate, topic: nomen}
+  - {de: Adjektiv, vi: "tính từ", art: das, pl: Adjektive, topic: grammatik}
+  - {de: Ding, vi: "đồ vật, sự vật", art: das, pl: Dinge, topic: nomen}
+  - {de: Position, vi: "vị trí", art: die, pl: Positionen, topic: grammatik}
+  - {de: stellen, vi: "đặt (eine Frage stellen: đặt câu hỏi)", topic: verb}
+  - {de: besuchen, vi: "thăm, tham quan", topic: verb}
+  - {de: nehmen, vi: "lấy, đi (taxi)", topic: verb}
+  - {de: gehen, vi: "đi", topic: verb}
+  - {de: kennen, vi: "quen biết, biết (một nơi)", topic: verb}
+
+verbs:
+  - {inf: sehen, vi: "xem, nhìn", forms: [sehe, siehst, sieht, sehen, seht, sehen], tag: konj_stem_change}
+  - {inf: fahren, vi: "đi (phương tiện), lái", forms: [fahre, fährst, fährt, fahren, fahrt, fahren], tag: konj_stem_change}
+  - {inf: nehmen, vi: "lấy, đi (taxi)", forms: [nehme, nimmst, nimmt, nehmen, nehmt, nehmen], tag: konj_stem_change}
+  - {inf: finden, vi: "tìm thấy, thấy rằng", forms: [finde, findest, findet, finden, findet, finden], tag: konj_t_d_stem}
+  - {inf: besuchen, vi: "thăm, tham quan", forms: [besuche, besuchst, besucht, besuchen, besucht, besuchen], tag: konj_regular}
+  - {inf: zeigen, vi: "chỉ, cho xem", forms: [zeige, zeigst, zeigt, zeigen, zeigt, zeigen], tag: konj_s_stem}
+  - {inf: aufstehen, vi: "thức dậy", forms: [stehe auf, stehst auf, steht auf, stehen auf, steht auf, stehen auf], tag: trennbar}
+
+mcq:
+  # Kapiteltest K3, Aufgabe 3: ein/eine, der/das/die
+  - {q: "Köln ist ___ Stadt in Deutschland.", options: [ein, eine], answer: eine, tag: artikel_unbestimmt}
+  - {q: "Das hier ist ___ Markt.", options: [ein, eine], answer: ein, tag: artikel_unbestimmt}
+  - {q: "Der Markt heißt Fischmarkt. Chọn mạo từ đầu câu: ___ Markt heißt Fischmarkt.", options: [Der, Das], answer: Der, tag: artikel_bestimmt}
+  - {q: "Ist das eine Kirche? — Nein, das ist ___ Bahnhof. (der Bahnhof, đã biết)", options: [die, der], answer: der, tag: artikel_bestimmt}
+  - {q: "Das ist ___ Museum.", options: [ein, eine], answer: ein, tag: artikel_unbestimmt}
+  - {q: "Das Museum ist sehr groß. Chọn mạo từ đầu câu: ___ Museum ist sehr groß.", options: [Das, Die], answer: Das, tag: artikel_bestimmt}
+  - {q: "Ist das ___ Hotel?", options: [ein, eine], answer: ein, tag: artikel_unbestimmt}
+  - {q: "Ist das ein Hotel? — Nein, das ist ___ Rathaus. (das Rathaus)", options: [die, das], answer: das, tag: artikel_bestimmt}
+  # Kapiteltest K3, Aufgabe 4: kein / keine
+  - {q: "Das ist eine Straßenbahn! — Nein, das ist ___ Straßenbahn. Das ist eine U-Bahn.", options: [kein, keine], answer: keine, tag: negation_kein}
+  - {q: "Ist das ein See? — Nein, das ist ___ See. Das ist ein Fluss.", options: [kein, keine], answer: kein, tag: negation_kein}
+  - {q: "Sind das Filme? — Nein, das sind ___ Filme. Das sind Fotos.", options: [kein, keine], answer: keine, tag: negation_kein}
+  - {q: "Ist das ein Theater? — Nein, das ist ___ Theater. Das ist ein Kino.", options: [kein, keine], answer: kein, tag: negation_kein}
+  - {q: "Der Michel ist ein Markt. — Nein, der Michel ist ___ Markt. Der Michel ist eine Kirche.", options: [kein, keine], answer: kein, tag: negation_kein}
+  - {q: "Elbe und Alster sind Seen. — Nein, das sind ___ Seen. Das sind Flüsse.", options: [kein, keine], answer: keine, tag: negation_kein}
+  # Übungsbuch K3 (6d, 6e, 6f)
+  - {q: "Das ist ___ Brücke. (phủ định: ... không phải cầu)", options: [keine, kein], answer: keine, tag: negation_kein}
+  - {q: "Das sind ___ Fahrräder. (phủ định)", options: [keine, kein], answer: keine, tag: negation_kein}
+  - {q: "Das sind ___ Bücher. (phủ định)", options: [keine, kein], answer: keine, tag: negation_kein}
+  - {q: "Das ist ___ Kino. (phủ định)", options: [kein, keine], answer: kein, tag: negation_kein}
+  # Übungsbuch K3 (4a): giống của danh từ
+  - {q: "Welcher Artikel? ___ Hafen", options: [der, die, das], answer: der, tag: artikel_gender}
+  - {q: "Welcher Artikel? ___ Brücke", options: [die, der, das], answer: die, tag: artikel_gender}
+  - {q: "Welcher Artikel? ___ Konzert", options: [das, der, die], answer: das, tag: artikel_gender}
+  # Imperativ
+  - {q: "Imperativ (Sie): ___ Sie hier geradeaus!", options: [Gehen, Gehst, Geht, Gehe], answer: Gehen, tag: imperativ}
+  - {q: "Imperativ (Sie): ___ Sie die Fahrkarte!", options: [Zeigen, Zeigt, Zeigst, Zeige], answer: Zeigen, tag: imperativ}
+  - {q: "Imperativ (Sie): ___ Sie ein Taxi!", options: [Nehmen, Nehmt, Nimmst, Nimm], answer: Nehmen, tag: imperativ}
+  - {q: "Imperativ (Sie): ___ Sie zum Bahnhof!", options: [Fahren, Fahrt, Fährst, Fahre], answer: Fahren, tag: imperativ}
+  - {q: "Biển báo: bạn đi bộ, nói:", options: ["Gehen Sie zu Fuß.", "Gehen Sie zu Fuße.", "Gehen Sie mit Fuß.", "Gehen Sie auf Fuß."], answer: "Gehen Sie zu Fuß.", tag: imperativ}
+  # Monate / Jahreszeiten (Übungsbuch 10b)
+  - {q: "Mùa hè trong tiếng Đức:", options: [Sommer, Winter, Herbst, Frühling], answer: Sommer, tag: vocab}
+  - {q: "Tháng tư trong tiếng Đức:", options: [April, August, Juni, März], answer: April, tag: vocab}
+
+cloze:
+  # Kursbuch K3 (6c) và Übungsbuch K3 (R2, R3)
+  - {text: "Nein, das ist kein Bus, das ist ___ U-Bahn.", bank: [eine, ein, die], answer: eine, tag: artikel_unbestimmt}
+  - {text: "Ist das ein Bahnhof? — Nein, das ist ___ Kirche.", bank: [eine, ein, keine], answer: eine, tag: artikel_unbestimmt}
+  - {text: "Ist das ein Hotel? — Nein, das ist ___ Hotel. Das ist ein Restaurant.", bank: [kein, keine, ein], answer: kein, tag: negation_kein}
+  - {text: "Ist das ein Bahnhof? — Nein, das ist ___ Bahnhof. Das ist eine Kirche.", bank: [kein, keine, ein], answer: kein, tag: negation_kein}
+  - {text: "Entschuldigung, wo ___ der Bahnhof?", bank: [ist, bin, sind], answer: ist, tag: konj_sein_haben}
+  - {text: "Gehen Sie ___, dann links und dann rechts.", bank: [geradeaus, gern, schnell], answer: geradeaus, tag: richtung}
+  - {text: "Gehen Sie rechts und dann ___. (≠ rechts)", bank: [links, rechts, gern], answer: links, tag: richtung}
+  - {text: "Wir fahren ___ Bahnhof. (taxi)", bank: [zum, zur, im], answer: zum, tag: praeposition}
+  - {text: "Fahren Sie mich ___ Hotel Pollinger, bitte.", bank: [zum, zur, am], answer: zum, tag: praeposition}
+  - {text: "Der Turm ist über 120 Jahre ___.", bank: [alt, lang, hoch], answer: alt, tag: adjektiv}
+  - {text: "Die Brücke ist 200 Meter ___. (chiều dài)", bank: [lang, alt, breit], answer: lang, tag: adjektiv}
+  - {text: "Du hast Glück! Das ist ___ einfach.", bank: [ganz, gern, kein], answer: ganz, tag: funktion}
+
+sentences:
+  # Kapiteltest K3, Aufgabe 6 (Imperativ Sie) và Übungsbuch K3 (8d, R3)
+  - {de: "Nehmen Sie ein Taxi.", vi: "Hãy đi taxi."}
+  - {de: "Fahren Sie zum Bahnhof.", vi: "Hãy đến nhà ga."}
+  - {de: "Besuchen Sie das Museum.", vi: "Hãy thăm bảo tàng."}
+  - {de: "Gehen Sie rechts und dann geradeaus.", vi: "Hãy đi sang phải rồi đi thẳng."}
+  - {de: "Reisen Sie nach Berlin.", vi: "Hãy đi du lịch đến Berlin."}
+  - {de: "Zeigen Sie die Fahrkarte.", vi: "Hãy xuất trình vé."}
+  - {de: "Fragen Sie die Taxifahrerin.", vi: "Hãy hỏi nữ tài xế taxi."}
+  - {de: "Gehen Sie zu Fuß.", vi: "Hãy đi bộ."}
+  - {de: "Fahren Sie zum Marktplatz.", vi: "Hãy đến quảng trường chợ."}
+  - {de: "Gehen Sie rechts und dann links.", vi: "Hãy đi sang phải rồi sang trái."}
+  - {de: "Gehen Sie links und dann rechts.", vi: "Hãy đi sang trái rồi sang phải."}
+  - {de: "Gehen Sie geradeaus, dann links und dann rechts.", vi: "Hãy đi thẳng, rồi trái, rồi phải."}
+  - {de: "Gehen Sie 100 Meter geradeaus.", vi: "Hãy đi thẳng 100 mét."}
+  - {de: "Entschuldigung, wo ist der Bahnhof?", vi: "Xin lỗi, nhà ga ở đâu?"}
+  - {de: "Wo ist der Markt, bitte?", vi: "Làm ơn cho hỏi chợ ở đâu?"}
+  - {de: "Gehen Sie rechts, dann links und dann rechts. Da ist der Bahnhof.", vi: "Đi phải, rồi trái, rồi phải. Nhà ga ở đó."}
+  - {de: "Hallo. Fahren Sie mich zum Hotel Pollinger, bitte.", vi: "Xin chào. Làm ơn chở tôi đến khách sạn Pollinger."}
+  - {de: "Das ist das Rathaus.", vi: "Đây là tòa thị chính."}
+  - {de: "Dort ist die Frauenkirche.", vi: "Ở đằng kia là nhà thờ Frauenkirche."}
+  - {de: "Kennen Sie München?", vi: "Ngài có biết München không?"}
+  - {de: "Das macht 10,55 Euro.", vi: "Hết 10,55 euro."}
+  - {de: "Vielen Dank.", vi: "Cảm ơn rất nhiều."}
+  - {de: "Was ist das?", vi: "Đây là cái gì?"}
+  - {de: "Das ist ein Park.", vi: "Đây là một công viên."}
+  - {de: "Der Park heißt Englischer Garten.", vi: "Công viên này tên là Englischer Garten."}
+  - {de: "Der Turm ist über 120 Jahre alt.", vi: "Cái tháp này hơn 120 năm tuổi."}
+  - {de: "Der Zug fährt nach Warschau.", vi: "Tàu đi Warszawa."}
+
+qa:
+  # Kapiteltest K3, Aufgabe 1: phương tiện (mạo từ + số ít + số nhiều)
+  - {prompt: "Mạo từ + số ít + số nhiều của **xe buýt**", answer: ["der Bus, die Busse", "der Bus die Busse"], tag: plural}
+  - {prompt: "Mạo từ + số ít + số nhiều của **xe đạp**", answer: ["das Fahrrad, die Fahrräder", "das Fahrrad die Fahrräder"], tag: plural}
+  - {prompt: "Mạo từ + số ít + số nhiều của **máy bay**", answer: ["das Flugzeug, die Flugzeuge", "das Flugzeug die Flugzeuge"], tag: plural}
+  - {prompt: "Mạo từ + số ít + số nhiều của **ô tô**", answer: ["das Auto, die Autos", "das Auto die Autos"], tag: plural}
+  - {prompt: "Mạo từ + số ít + số nhiều của **tàu thủy**", answer: ["das Schiff, die Schiffe", "das Schiff die Schiffe"], tag: plural}
+  - {prompt: "Mạo từ + số ít + số nhiều của **tàu điện ngầm**", answer: ["die U-Bahn, die U-Bahnen", "die U-Bahn die U-Bahnen"], tag: plural}
+  - {prompt: "Mạo từ + số ít + số nhiều của **tàu điện nội đô**", answer: ["die S-Bahn, die S-Bahnen", "die S-Bahn die S-Bahnen"], tag: plural}
+  - {prompt: "Mạo từ + số ít + số nhiều của **xe điện (tram)**", answer: ["die Straßenbahn, die Straßenbahnen", "die Straßenbahn die Straßenbahnen"], tag: plural}
+  - {prompt: "Mạo từ + số ít + số nhiều của **tàu hỏa**", answer: ["der Zug, die Züge", "der Zug die Züge"], tag: plural}
+  # Kapiteltest K3, Aufgabe 6: Imperativ với Sie, gõ cả câu
+  - {prompt: "Imperativ (Sie): **ein Taxi nehmen**", answer: ["Nehmen Sie ein Taxi!"], tag: imperativ}
+  - {prompt: "Imperativ (Sie): **zum Bahnhof fahren**", answer: ["Fahren Sie zum Bahnhof!"], tag: imperativ}
+  - {prompt: "Imperativ (Sie): **das Museum besuchen**", answer: ["Besuchen Sie das Museum!"], tag: imperativ}
+  - {prompt: "Imperativ (Sie): **rechts und dann geradeaus gehen**", answer: ["Gehen Sie rechts und dann geradeaus!"], tag: imperativ}
+  - {prompt: "Imperativ (Sie): **nach Berlin reisen**", answer: ["Reisen Sie nach Berlin!"], tag: imperativ}
+  - {prompt: "Imperativ (Sie): **die Fahrkarte zeigen**", answer: ["Zeigen Sie die Fahrkarte!"], tag: imperativ}
+  - {prompt: "Imperativ (Sie): **die Taxifahrerin fragen**", answer: ["Fragen Sie die Taxifahrerin!"], tag: imperativ}
+  # Übungsbuch K3 (1c, 2c): số nhiều
+  - {prompt: "Số nhiều của **der Besucher**", answer: ["die Besucher"], tag: plural}
+  - {prompt: "Số nhiều của **die Stadt**", answer: ["die Städte"], tag: plural}
+  - {prompt: "Số nhiều của **das Land**", answer: ["die Länder"], tag: plural}
+  - {prompt: "Số nhiều của **das Konzert**", answer: ["die Konzerte"], tag: plural}
+  - {prompt: "Số nhiều của **die Brücke**", answer: ["die Brücken"], tag: plural}
+  - {prompt: "Số nhiều của **der See**", answer: ["die Seen"], tag: plural}
+  - {prompt: "Số nhiều của **der Fluss**", answer: ["die Flüsse"], tag: plural}
+  - {prompt: "Số nhiều của **das Rathaus**", answer: ["die Rathäuser"], tag: plural}
+  - {prompt: "Số nhiều của **das Museum**", answer: ["die Museen"], tag: plural}
+  # Kapiteltest K3, Aufgabe 2: thứ tự hội thoại taxi
+  - {prompt: "Hội thoại taxi: sau «Guten Tag.» (tài xế), khách nói gì để đi đến khách sạn? (gõ câu đầy đủ)", answer: ["Hallo. Fahren Sie mich zum Hotel Pollinger, bitte.", "Fahren Sie mich zum Hotel Pollinger, bitte."], tag: dialog}
+  # Wo ist...? (Übungsbuch R3)
+  - {prompt: "Hỏi đường đến nhà ga (lịch sự): **Entschuldigung, ___ ist der Bahnhof?** Gõ từ còn thiếu", answer: ["wo"], tag: fragewort}
