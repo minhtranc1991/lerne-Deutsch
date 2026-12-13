@@ -186,10 +186,10 @@ mcq:
   - {q: "Herr Jung kommt ___ Schweiz.", options: ["aus der", "aus dem", "aus den", "aus"], answer: "aus der", tag: praeposition}
   - {q: "Frau Brookman kommt ___ Kanada.", options: ["aus", "aus der", "aus dem", "aus den"], answer: "aus", tag: praeposition}
   # Übungsbuch K1 (3a, 4b, 4c, 8a): chào hỏi và từ để hỏi
-  - {q: "Lúc 23:40 bạn chào: ___!", options: ["Gute Nacht", "Guten Tag", "Guten Morgen", "Guten Abend"], answer: "Gute Nacht", tag: begruessung}
+  - {q: "Lúc 23:40, trước khi đi ngủ, bạn chúc: ___!", options: ["Gute Nacht", "Guten Tag", "Guten Morgen", "Guten Abend"], answer: "Gute Nacht", tag: begruessung}
   - {q: "Lúc 19:30 bạn chào: ___!", options: ["Guten Abend", "Gute Nacht", "Guten Tag", "Guten Morgen"], answer: "Guten Abend", tag: begruessung}
   - {q: "Lúc 13:20 bạn chào: ___!", options: ["Guten Tag", "Guten Morgen", "Guten Abend", "Gute Nacht"], answer: "Guten Tag", tag: begruessung}
-  - {q: "Lúc 8:10 bạn chào: ___!", options: ["Guten Morgen", "Guten Tag", "Gute Nacht", "Guten Abend"], answer: "Guten Morgen", tag: begruessung}
+  - {q: "Lúc 6:30 sáng bạn chào: ___!", options: ["Guten Morgen", "Guten Tag", "Gute Nacht", "Guten Abend"], answer: "Guten Morgen", tag: begruessung}
   - {q: "Bạn hỏi nghề nghiệp, câu trang trọng:", options: ["Was sind Sie von Beruf?", "Was bist du von Beruf?", "Wo sind Sie von Beruf?", "Wer sind Sie von Beruf?"], answer: "Was sind Sie von Beruf?", tag: wortstellung}
   - {q: "___ heißt du? Ich heiße Jakob.", options: [Wie, Woher, Wo, Wer], answer: Wie, tag: fragewort}
   - {q: "___ kommst du? Aus Berlin.", options: [Woher, Wie, Wo, Wer], answer: Woher, tag: fragewort}
@@ -236,18 +236,18 @@ sentences:
 
 qa:
   # Kapiteltest K1, Aufgabe 2: nghe/đọc đánh vần rồi viết số điện thoại hay e-mail
-  - {prompt: "Viết số điện thoại: **Null, eins, fünf, neun, acht, sechs, eins, null, vier, drei**", answer: ["0159861043"], tag: zahlen}
-  - {prompt: "Viết số điện thoại: **Null, acht, neun, zwanzig, zwölf, siebzehn, null**", answer: ["0892012170"], tag: zahlen}
-  - {prompt: "Viết số điện thoại: **null, vier, null, zwölf, null, eins, neunzehn, dreizehn**", answer: ["04012011913"], tag: zahlen}
+  - {prompt: "Viết số điện thoại (viết liền hoặc tách bằng dấu -, không dấu cách): **Null, eins, fünf, neun, acht, sechs, eins, null, vier, drei**", answer: ["0159861043"], tag: zahlen}
+  - {prompt: "Viết số điện thoại (viết liền hoặc tách bằng dấu -, không dấu cách): **Null, acht, neun, zwanzig, zwölf, siebzehn, null**", answer: ["0892012170"], tag: zahlen}
+  - {prompt: "Viết số điện thoại (viết liền hoặc tách bằng dấu -, không dấu cách): **null, vier, null, zwölf, null, eins, neunzehn, dreizehn**", answer: ["04012011913"], tag: zahlen}
   - {prompt: "Viết e-mail: **H – minus – L – O – H – ät – G – N – Y – Punkt – C – O – M**", answer: ["h-loh@gny.com"], tag: buchstabieren}
   - {prompt: "Viết e-mail: **F – Punkt – L – I – M null – zwei – F – minus – N – E – T – Punkt – D – E**", answer: ["f.lim02f-net.de"], tag: buchstabieren}
   - {prompt: "Viết e-mail: **J – Unterstrich – X – U – ät – B – B – T – Punkt – C – N**", answer: ["j_xu@bbt.cn"], tag: buchstabieren}
   # Kapiteltest K1, Aufgabe 5: đặt câu hỏi cho câu trả lời
-  - {prompt: "Hỏi cho câu trả lời (trang trọng): «Aus Polen. Und Sie?»", answer: ["Woher kommen Sie?"], tag: wortstellung}
+  - {prompt: "Hỏi cho câu trả lời (trang trọng): «Aus Polen. Und Sie?»", answer: ["Woher kommen Sie?", "Woher sind Sie?"], tag: wortstellung}
   - {prompt: "Hỏi cho câu trả lời (thân mật): «Sehr gut. Und dir?»", answer: ["Wie geht's?", "Wie geht es dir?"], tag: wortstellung}
   - {prompt: "Hỏi cho câu trả lời (trang trọng): «Thai und Deutsch. Und Sie?»", answer: ["Welche Sprachen sprechen Sie?"], tag: wortstellung}
   - {prompt: "Hỏi cho câu trả lời (thân mật): «In Berlin. Und du?»", answer: ["Wo wohnst du?"], tag: wortstellung}
-  - {prompt: "Hỏi cho câu trả lời (thân mật): «030 – 87676545. Und deine?»", answer: ["Wie ist deine Telefonnummer?"], tag: wortstellung}
+  - {prompt: "Hỏi cho câu trả lời (thân mật): «030 – 87676545. Und deine?»", answer: ["Wie ist deine Telefonnummer?", "Was ist deine Telefonnummer?"], tag: wortstellung}
   # Übungsbuch K1
   - {prompt: "Số **siebzehn** viết bằng chữ số", answer: ["17"], tag: zahlen}
   - {prompt: "Chia **sein**: du ___", answer: ["bist"], tag: konj_sein_haben}

@@ -31,6 +31,27 @@ def test_grade():
     assert core.grade({"type": "choice", "answer": "eine"}, "eine") and not core.grade({"type": "choice", "answer": "eine"}, None)
 
 
+def test_alts_and_diff():
+    t = "Kommst du am Samstag ins Café?".split()
+    q = {"type": "order", "answer": t, "alts": core.alt_orders(t)}
+    assert core.grade(q, "Am Samstag kommst du ins Café?".split()) and core.grade(q, t)
+    t2 = "Am Dienstag gehe ich ins Kino.".split()
+    assert core.grade({"type": "order", "answer": t2, "alts": core.alt_orders(t2)}, "Ich gehe am Dienstag ins Kino.".split())
+    assert core.alt_orders("Wie heißen Sie?".split()) == []
+    h = core.diff_html({"type": "text", "answer": "dreitausendzweihundert"}, "dreitausandzweinhundert")
+    assert h.count("color:#d00") == 2 and "a</span>" in h, h
+
+
+def test_hyphen_and_vi():
+    q = {"type": "text", "tag": "zahlen", "answer": ["einhundertzwanzig"]}
+    assert core.grade(q, "einhundert-zwanzig") and core.grade(q, "Ein-hundert-zwanzig") and not core.grade(q, "einhundert-zwanzich")
+    assert core.grade({"type": "text", "tag": "zahlen", "answer": ["0159861043"]}, "0159-861043")
+    assert not core.grade({"type": "text", "tag": "buchstabieren", "answer": ["h-loh@gny.com"]}, "hloh@gny.com")
+    c = core.load()
+    imp = [x for x in c["items"]["qa"] if x["tag"] == "imperativ"]
+    assert imp and all(x["vi"] for x in imp), [x["prompt"] for x in imp if not x["vi"]]
+
+
 def test_content():
     c = core.load()
     assert c["lektions"] == [1, 2, 3]
@@ -43,6 +64,7 @@ def test_content():
         for it in items:
             q = core.make_question(kind, it, c)
             assert q["tag"] and q["id"] and q["prompt"], (kind, it)
+            assert core.tag_of(kind, it) == q["tag"], (kind, it)
             if q["type"] == "choice":
                 assert q["answer"] in q["options"], q
             a = q["answer"]
@@ -75,6 +97,27 @@ def test_pick_prefers_weak():
     hits = sum(k == "artikel" for _ in range(200) for k, _ in core.pick(gender + plural, df, 5, weak=True))
     assert hits / 1000 > 0.55, hits  # nền 50% nếu ngẫu nhiên; lệch rõ về tag yếu
     assert core.tag_table(_df([])).empty
+
+
+def test_pick_explores_unseen_topics():
+    pool = [("vocab_de_vi", {"full": f"w{i}", "topic": t}, "vocab") for t in ("a", "b") for i in range(50) if (t, i) != ("b", 0)]
+    pool = [(k, {**it, "full": f"{it['topic']}{it['full']}"}, tg) for k, it, tg in pool]
+    rows = [(f"vocab_de_vi:a{f'w{i}'}", "vocab", 1) for i in range(50)]  # topic a đã làm đúng hết, topic b chưa đụng tới
+    d = _df(rows)
+    d["topic"] = "a"
+    random.seed(0)
+    hits = sum(it["topic"] == "b" for _ in range(100) for _, it in core.pick(pool, d, 6, weak=True))
+    assert hits / 600 > 0.7, hits
+
+
+def test_weighted_numbers():
+    rows = [(f"num_to_word:{n}", "zahlen", 0) for n in (13, 14, 15, 16, 17, 18)] * 2 + [(f"num_to_word:{n}", "zahlen", 1) for n in (21, 22, 23, 24)] * 3
+    df = _df(rows)
+    assert core.num_part_table(df).iloc[0]["part"] in ("zehn", "sechzehn", "siebzehn")
+    random.seed(0)
+    hits = sum(13 <= it["n"] <= 18 for _ in range(200) for it in core.weighted_numbers(df, 99, k=6))
+    assert hits / 1200 > 0.3, hits  # nền ~ 6/100 nếu đều; (có 4 nhóm cỡ nên <20 chiếm sẵn 1/4)
+    assert len(core.weighted_numbers(_df([]), 9999, k=60)) == 60
 
 
 def test_db_roundtrip():

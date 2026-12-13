@@ -193,19 +193,19 @@ mcq:
   - {q: "Imperativ (Sie): ___ Sie die Fahrkarte!", options: [Zeigen, Zeigt, Zeigst, Zeige], answer: Zeigen, tag: imperativ}
   - {q: "Imperativ (Sie): ___ Sie ein Taxi!", options: [Nehmen, Nehmt, Nimmst, Nimm], answer: Nehmen, tag: imperativ}
   - {q: "Imperativ (Sie): ___ Sie zum Bahnhof!", options: [Fahren, Fahrt, Fährst, Fahre], answer: Fahren, tag: imperativ}
-  - {q: "Biển báo: bạn đi bộ, nói:", options: ["Gehen Sie zu Fuß.", "Gehen Sie zu Fuße.", "Gehen Sie mit Fuß.", "Gehen Sie auf Fuß."], answer: "Gehen Sie zu Fuß.", tag: imperativ}
+  - {q: "Câu mệnh lệnh (Sie) «Hãy đi bộ.» (cụm cố định: đi bộ = zu Fuß gehen). Chọn câu đúng:", options: ["Gehen Sie zu Fuß.", "Gehen Sie zu Fuße.", "Gehen Sie mit Fuß.", "Gehen Sie auf Fuß."], answer: "Gehen Sie zu Fuß.", tag: imperativ}
   # Monate / Jahreszeiten (Übungsbuch 10b)
   - {q: "Mùa hè trong tiếng Đức:", options: [Sommer, Winter, Herbst, Frühling], answer: Sommer, tag: vocab}
   - {q: "Tháng tư trong tiếng Đức:", options: [April, August, Juni, März], answer: April, tag: vocab}
 
 cloze:
   # Kursbuch K3 (6c) và Übungsbuch K3 (R2, R3)
-  - {text: "Nein, das ist kein Bus, das ist ___ U-Bahn.", bank: [eine, ein, die], answer: eine, tag: artikel_unbestimmt}
-  - {text: "Ist das ein Bahnhof? — Nein, das ist ___ Kirche.", bank: [eine, ein, keine], answer: eine, tag: artikel_unbestimmt}
+  - {text: "Nein, das ist kein Bus, das ist ___ U-Bahn.", bank: [eine, ein, der], answer: eine, tag: artikel_unbestimmt}
+  - {text: "Ist das ein Bahnhof? — Nein, das ist ___ Kirche.", bank: [eine, ein, der], answer: eine, tag: artikel_unbestimmt}
   - {text: "Ist das ein Hotel? — Nein, das ist ___ Hotel. Das ist ein Restaurant.", bank: [kein, keine, ein], answer: kein, tag: negation_kein}
   - {text: "Ist das ein Bahnhof? — Nein, das ist ___ Bahnhof. Das ist eine Kirche.", bank: [kein, keine, ein], answer: kein, tag: negation_kein}
   - {text: "Entschuldigung, wo ___ der Bahnhof?", bank: [ist, bin, sind], answer: ist, tag: konj_sein_haben}
-  - {text: "Gehen Sie ___, dann links und dann rechts.", bank: [geradeaus, gern, schnell], answer: geradeaus, tag: richtung}
+  - {text: "Gehen Sie ___, dann links und dann rechts.", bank: [geradeaus, gern, danke], answer: geradeaus, tag: richtung}
   - {text: "Gehen Sie rechts und dann ___. (≠ rechts)", bank: [links, rechts, gern], answer: links, tag: richtung}
   - {text: "Wir fahren ___ Bahnhof. (taxi)", bank: [zum, zur, im], answer: zum, tag: praeposition}
   - {text: "Fahren Sie mich ___ Hotel Pollinger, bitte.", bank: [zum, zur, am], answer: zum, tag: praeposition}
@@ -245,15 +245,15 @@ sentences:
 
 qa:
   # Kapiteltest K3, Aufgabe 1: phương tiện (mạo từ + số ít + số nhiều)
-  - {prompt: "Mạo từ + số ít + số nhiều của **xe buýt**", answer: ["der Bus, die Busse", "der Bus die Busse"], tag: plural}
-  - {prompt: "Mạo từ + số ít + số nhiều của **xe đạp**", answer: ["das Fahrrad, die Fahrräder", "das Fahrrad die Fahrräder"], tag: plural}
-  - {prompt: "Mạo từ + số ít + số nhiều của **máy bay**", answer: ["das Flugzeug, die Flugzeuge", "das Flugzeug die Flugzeuge"], tag: plural}
-  - {prompt: "Mạo từ + số ít + số nhiều của **ô tô**", answer: ["das Auto, die Autos", "das Auto die Autos"], tag: plural}
-  - {prompt: "Mạo từ + số ít + số nhiều của **tàu thủy**", answer: ["das Schiff, die Schiffe", "das Schiff die Schiffe"], tag: plural}
-  - {prompt: "Mạo từ + số ít + số nhiều của **tàu điện ngầm**", answer: ["die U-Bahn, die U-Bahnen", "die U-Bahn die U-Bahnen"], tag: plural}
-  - {prompt: "Mạo từ + số ít + số nhiều của **tàu điện nội đô**", answer: ["die S-Bahn, die S-Bahnen", "die S-Bahn die S-Bahnen"], tag: plural}
-  - {prompt: "Mạo từ + số ít + số nhiều của **xe điện (tram)**", answer: ["die Straßenbahn, die Straßenbahnen", "die Straßenbahn die Straßenbahnen"], tag: plural}
-  - {prompt: "Mạo từ + số ít + số nhiều của **tàu hỏa**", answer: ["der Zug, die Züge", "der Zug die Züge"], tag: plural}
+  - {prompt: "Dịch sang tiếng Đức, viết mạo từ + số ít, mạo từ + số nhiều (dạng: der Tisch, die Tische): **xe buýt**", answer: ["der Bus, die Busse", "der Bus die Busse"], tag: plural}
+  - {prompt: "Dịch sang tiếng Đức, viết mạo từ + số ít, mạo từ + số nhiều (dạng: der Tisch, die Tische): **xe đạp**", answer: ["das Fahrrad, die Fahrräder", "das Fahrrad die Fahrräder"], tag: plural}
+  - {prompt: "Dịch sang tiếng Đức, viết mạo từ + số ít, mạo từ + số nhiều (dạng: der Tisch, die Tische): **máy bay**", answer: ["das Flugzeug, die Flugzeuge", "das Flugzeug die Flugzeuge"], tag: plural}
+  - {prompt: "Dịch sang tiếng Đức, viết mạo từ + số ít, mạo từ + số nhiều (dạng: der Tisch, die Tische): **ô tô**", answer: ["das Auto, die Autos", "das Auto die Autos"], tag: plural}
+  - {prompt: "Dịch sang tiếng Đức, viết mạo từ + số ít, mạo từ + số nhiều (dạng: der Tisch, die Tische): **tàu thủy**", answer: ["das Schiff, die Schiffe", "das Schiff die Schiffe"], tag: plural}
+  - {prompt: "Dịch sang tiếng Đức, viết mạo từ + số ít, mạo từ + số nhiều (dạng: der Tisch, die Tische): **tàu điện ngầm**", answer: ["die U-Bahn, die U-Bahnen", "die U-Bahn die U-Bahnen"], tag: plural}
+  - {prompt: "Dịch sang tiếng Đức, viết mạo từ + số ít, mạo từ + số nhiều (dạng: der Tisch, die Tische): **tàu điện nội đô**", answer: ["die S-Bahn, die S-Bahnen", "die S-Bahn die S-Bahnen"], tag: plural}
+  - {prompt: "Dịch sang tiếng Đức, viết mạo từ + số ít, mạo từ + số nhiều (dạng: der Tisch, die Tische): **xe điện (tram)**", answer: ["die Straßenbahn, die Straßenbahnen", "die Straßenbahn die Straßenbahnen"], tag: plural}
+  - {prompt: "Dịch sang tiếng Đức, viết mạo từ + số ít, mạo từ + số nhiều (dạng: der Tisch, die Tische): **tàu hỏa**", answer: ["der Zug, die Züge", "der Zug die Züge"], tag: plural}
   # Kapiteltest K3, Aufgabe 6: Imperativ với Sie, gõ cả câu
   - {prompt: "Imperativ (Sie): **ein Taxi nehmen**", answer: ["Nehmen Sie ein Taxi!"], tag: imperativ}
   - {prompt: "Imperativ (Sie): **zum Bahnhof fahren**", answer: ["Fahren Sie zum Bahnhof!"], tag: imperativ}
@@ -273,6 +273,6 @@ qa:
   - {prompt: "Số nhiều của **das Rathaus**", answer: ["die Rathäuser"], tag: plural}
   - {prompt: "Số nhiều của **das Museum**", answer: ["die Museen"], tag: plural}
   # Kapiteltest K3, Aufgabe 2: thứ tự hội thoại taxi
-  - {prompt: "Hội thoại taxi: sau «Guten Tag.» (tài xế), khách nói gì để đi đến khách sạn? (gõ câu đầy đủ)", answer: ["Hallo. Fahren Sie mich zum Hotel Pollinger, bitte.", "Fahren Sie mich zum Hotel Pollinger, bitte."], tag: dialog}
+  - {prompt: "Hội thoại taxi: tài xế chào «Guten Tag.» Khách nhờ tài xế chở mình đến Hotel Pollinger, lịch sự (Imperativ Sie, có bitte). Chỉ gõ lời nhờ, không cần lời chào", answer: ["Hallo. Fahren Sie mich zum Hotel Pollinger, bitte.", "Fahren Sie mich zum Hotel Pollinger, bitte."], tag: dialog}
   # Wo ist...? (Übungsbuch R3)
   - {prompt: "Hỏi đường đến nhà ga (lịch sự): **Entschuldigung, ___ ist der Bahnhof?** Gõ từ còn thiếu", answer: ["wo"], tag: fragewort}

@@ -15,7 +15,7 @@ vocab:
   - {de: unbestimmt, vi: "không xác định", topic: grammatik}
 
 mcq:
-  - {q: "Das ist ___ Kirche.", options: [ein, eine, der, die], answer: eine, tag: artikel_unbestimmt}
+  - {q: "Das ist ___ Kirche. (nhắc lần đầu, chưa xác định)", options: [ein, eine, der, die], answer: eine, tag: artikel_unbestimmt}
   - {q: "Das ist ___ Hotel.", options: [ein, eine, der, die], answer: ein, tag: artikel_unbestimmt}
   - {q: "Das ist ___ Bahnhof.", options: [ein, eine, das, die], answer: ein, tag: artikel_unbestimmt}
   - {q: "Das ist ___ Turm. (một cái tháp, nhắc lần đầu)", options: [ein, eine, der, die], answer: ein, tag: artikel_unbestimmt}

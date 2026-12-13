@@ -254,9 +254,9 @@ mcq:
   # Übungsbuch K2 (7a): giống của danh từ
   - {q: "Welcher Artikel? ___ Zimmer", options: [das, der, die], answer: das, tag: artikel_gender}
   # Phản hồi lời mời
-  - {q: "Gehen wir ins Kino? — Nein, das geht ___ nicht.", options: [leider, gern, oft, immer], answer: leider, tag: funktion}
-  - {q: "Hören Sie gern Musik? — Ja, ___ gern. Und Sie?", options: [sehr, nicht, leider, wirklich], answer: sehr, tag: funktion}
-  - {q: "Schwimmst du gern? — Nein, ___ so gern.", options: [nicht, kein, nie, leider], answer: nicht, tag: funktion}
+  - {q: "Gehen wir ins Kino? — Nein, das geht ___ nicht.", options: [leider, gern, sehr, ja], answer: leider, tag: funktion}
+  - {q: "Hören Sie gern Musik? — Ja, ___ gern. Und Sie?", options: [sehr, nicht, leider, kein], answer: sehr, tag: funktion}
+  - {q: "Schwimmst du gern? — Nein, ___ so gern.", options: [nicht, kein, keine, leider], answer: nicht, tag: funktion}
   - {q: "Ich arbeite ___ Montag bis Freitag.", options: [von, bei, am, um], answer: von, tag: praeposition}
   - {q: "Ich habe ___ Wochenende frei.", options: [am, im, um, bei], answer: am, tag: praeposition}
   - {q: "Er arbeitet ___ \"Taxi-Zentral\".", options: [bei, am, von, im], answer: bei, tag: praeposition}
@@ -310,12 +310,12 @@ qa:
   # Kapiteltest K2, Aufgabe 2
   - {prompt: "Viết tiếp: **Montag, ...** (6 ngày còn lại, cách nhau bằng dấu phẩy)", answer: ["Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag"], tag: tage}
   # Kapiteltest K2, Aufgabe 3: Artikel + Plural (dạng "der Tag, die Tage")
-  - {prompt: "Mạo từ + số nhiều: **Tag**", answer: ["der Tag, die Tage", "der Tag die Tage"], tag: artikel_gender}
-  - {prompt: "Mạo từ + số nhiều: **Tablette**", answer: ["die Tablette, die Tabletten", "die Tablette die Tabletten"], tag: artikel_gender}
-  - {prompt: "Mạo từ + số nhiều: **Arzt**", answer: ["der Arzt, die Ärzte", "der Arzt die Ärzte"], tag: artikel_gender}
-  - {prompt: "Mạo từ + số nhiều: **Schwimmbad**", answer: ["das Schwimmbad, die Schwimmbäder", "das Schwimmbad die Schwimmbäder"], tag: artikel_gender}
-  - {prompt: "Mạo từ + số nhiều: **Café**", answer: ["das Café, die Cafés", "das Café die Cafés"], tag: artikel_gender}
-  - {prompt: "Mạo từ + số nhiều: **Schlüssel**", answer: ["der Schlüssel, die Schlüssel", "der Schlüssel die Schlüssel"], tag: artikel_gender}
+  - {prompt: "Viết mạo từ + số ít, mạo từ + số nhiều (dạng: der Tisch, die Tische): **Tag**", answer: ["der Tag, die Tage", "der Tag die Tage"], tag: artikel_gender}
+  - {prompt: "Viết mạo từ + số ít, mạo từ + số nhiều (dạng: der Tisch, die Tische): **Tablette**", answer: ["die Tablette, die Tabletten", "die Tablette die Tabletten"], tag: artikel_gender}
+  - {prompt: "Viết mạo từ + số ít, mạo từ + số nhiều (dạng: der Tisch, die Tische): **Arzt**", answer: ["der Arzt, die Ärzte", "der Arzt die Ärzte"], tag: artikel_gender}
+  - {prompt: "Viết mạo từ + số ít, mạo từ + số nhiều (dạng: der Tisch, die Tische): **Schwimmbad**", answer: ["das Schwimmbad, die Schwimmbäder", "das Schwimmbad die Schwimmbäder"], tag: artikel_gender}
+  - {prompt: "Viết mạo từ + số ít, mạo từ + số nhiều (dạng: der Tisch, die Tische): **Café**", answer: ["das Café, die Cafés", "das Café die Cafés"], tag: artikel_gender}
+  - {prompt: "Viết mạo từ + số ít, mạo từ + số nhiều (dạng: der Tisch, die Tische): **Schlüssel**", answer: ["der Schlüssel, die Schlüssel", "der Schlüssel die Schlüssel"], tag: artikel_gender}
   # Kapiteltest K2, Aufgabe 4: số lớn
   - {prompt: "Viết bằng chữ số: **fünfzigtausendsiebenhundertfünfzehn**", answer: ["50715", "50.715"], tag: zahlen}
   - {prompt: "Viết bằng chữ số: **fünfzehntausendsiebenhundertzweiundachtzig**", answer: ["15782", "15.782"], tag: zahlen}
@@ -325,18 +325,18 @@ qa:
   - {prompt: "Viết bằng chữ số: **achtundfünfzigtausendvierhundertsiebenundzwanzig**", answer: ["58427", "58.427"], tag: zahlen}
   - {prompt: "Viết bằng chữ số: **einundfünfzigtausendachthundertsechzehn**", answer: ["51816", "51.816"], tag: zahlen}
   # Kapiteltest K2, Aufgabe 5: sắp xếp thành câu hỏi
-  - {prompt: "Đặt câu hỏi: **Sie | von Beruf | sein | Technikerin | ?**", answer: ["Sind Sie von Beruf Technikerin?", "Sind Sie Technikerin von Beruf?", "Sind Sie Technikerin?"], tag: wortstellung}
-  - {prompt: "Đặt câu hỏi: **ihr | am Sonntag | frei | haben | ?**", answer: ["Habt ihr am Sonntag frei?"], tag: wortstellung}
-  - {prompt: "Đặt câu hỏi: **du | machen | was | am Samstag | gern | ?**", answer: ["Was machst du am Samstag gern?"], tag: wortstellung}
-  - {prompt: "Đặt câu hỏi: **Herr Höflinger | bei „Taxi-Zentral“ | arbeiten | ?**", answer: ["Arbeitet Herr Höflinger bei Taxi-Zentral?"], tag: wortstellung}
-  - {prompt: "Đặt câu hỏi: **du | um 18 Uhr | Fußball | spielen | ?**", answer: ["Spielst du um 18 Uhr Fußball?", "Spielst du Fußball um 18 Uhr?"], tag: wortstellung}
+  - {prompt: "Đặt câu hỏi (ghép đủ các cụm, chia động từ): **Sie | von Beruf | sein | Technikerin | ?**", answer: ["Sind Sie von Beruf Technikerin?", "Sind Sie Technikerin von Beruf?", "Sind Sie Technikerin?"], tag: wortstellung}
+  - {prompt: "Đặt câu hỏi (ghép đủ các cụm, chia động từ): **ihr | am Sonntag | frei | haben | ?**", answer: ["Habt ihr am Sonntag frei?"], tag: wortstellung}
+  - {prompt: "Đặt câu hỏi (ghép đủ các cụm, chia động từ): **du | machen | was | am Samstag | gern | ?**", answer: ["Was machst du am Samstag gern?", "Was machst du gern am Samstag?"], tag: wortstellung}
+  - {prompt: "Đặt câu hỏi (ghép đủ các cụm, chia động từ): **Herr Höflinger | bei „Taxi-Zentral“ | arbeiten | ?**", answer: ["Arbeitet Herr Höflinger bei Taxi-Zentral?"], tag: wortstellung}
+  - {prompt: "Đặt câu hỏi (ghép đủ các cụm, chia động từ): **du | um 18 Uhr | Fußball | spielen | ?**", answer: ["Spielst du um 18 Uhr Fußball?", "Spielst du Fußball um 18 Uhr?"], tag: wortstellung}
   # Kapiteltest K2, Aufgabe 6: điền formular từ đoạn văn "Dorothea Fischer ist am 28. Juli 1976 in Österreich geboren. Sie wohnt schon 5 Jahre in Wolfsburg. Sie ist Ingenieurin und arbeitet bei VW. Sie liest gern und hört gern Musik."
-  - {prompt: "Đọc: *Dorothea Fischer ist am 28. Juli 1976 in Österreich geboren. Sie wohnt schon 5 Jahre in Wolfsburg. Sie ist Ingenieurin und arbeitet bei VW. Sie liest gern und hört gern Musik.* — **Vorname?**", answer: ["Dorothea"], tag: formular}
-  - {prompt: "Cùng đoạn văn về Dorothea Fischer (ngày sinh 28. Juli 1976, Wolfsburg, Ingenieurin, liest und hört Musik). **Familienname?**", answer: ["Fischer"], tag: formular}
-  - {prompt: "Dorothea Fischer ist am 28. Juli 1976 in Österreich geboren. **Geburtsdatum?**", answer: ["28. Juli 1976", "28.7.1976", "28.07.1976"], tag: formular}
-  - {prompt: "Dorothea Fischer wohnt schon 5 Jahre in Wolfsburg. **Wohnort?**", answer: ["Wolfsburg"], tag: formular}
-  - {prompt: "Dorothea Fischer ist Ingenieurin und arbeitet bei VW. **Beruf?**", answer: ["Ingenieurin"], tag: formular}
-  - {prompt: "Dorothea Fischer liest gern und hört gern Musik. **Hobbys?**", answer: ["lesen und Musik hören", "Lesen und Musik hören", "lesen, Musik hören", "Lesen, Musik hören"], tag: formular}
+  - {prompt: "Điền Formular theo đoạn văn: *Dorothea Fischer ist am 28. Juli 1976 in Österreich geboren. Sie wohnt schon 5 Jahre in Wolfsburg. Sie ist Ingenieurin und arbeitet bei VW. Sie liest gern und hört gern Musik.* — **Vorname?**", answer: ["Dorothea"], tag: formular}
+  - {prompt: "Điền Formular theo đoạn văn: *Dorothea Fischer ist am 28. Juli 1976 in Österreich geboren. Sie wohnt schon 5 Jahre in Wolfsburg. Sie ist Ingenieurin und arbeitet bei VW. Sie liest gern und hört gern Musik.* — **Familienname?**", answer: ["Fischer"], tag: formular}
+  - {prompt: "Điền Formular theo đoạn văn: *Dorothea Fischer ist am 28. Juli 1976 in Österreich geboren. Sie wohnt schon 5 Jahre in Wolfsburg. Sie ist Ingenieurin und arbeitet bei VW. Sie liest gern und hört gern Musik.* — **Geburtsdatum?**", answer: ["28. Juli 1976", "28.7.1976", "28.07.1976"], tag: formular}
+  - {prompt: "Điền Formular theo đoạn văn: *Dorothea Fischer ist am 28. Juli 1976 in Österreich geboren. Sie wohnt schon 5 Jahre in Wolfsburg. Sie ist Ingenieurin und arbeitet bei VW. Sie liest gern und hört gern Musik.* — **Wohnort?**", answer: ["Wolfsburg"], tag: formular}
+  - {prompt: "Điền Formular theo đoạn văn: *Dorothea Fischer ist am 28. Juli 1976 in Österreich geboren. Sie wohnt schon 5 Jahre in Wolfsburg. Sie ist Ingenieurin und arbeitet bei VW. Sie liest gern und hört gern Musik.* — **Beruf?**", answer: ["Ingenieurin"], tag: formular}
+  - {prompt: "Điền Formular theo đoạn văn: *Dorothea Fischer ist am 28. Juli 1976 in Österreich geboren. Sie wohnt schon 5 Jahre in Wolfsburg. Sie ist Ingenieurin und arbeitet bei VW. Sie liest gern und hört gern Musik.* — **Hobbys?**", answer: ["lesen und Musik hören", "Lesen und Musik hören", "lesen, Musik hören", "Lesen, Musik hören", "Musik hören und lesen", "Musik hören, lesen"], tag: formular}
   # Übungsbuch K2 (7b, 7c): số
   - {prompt: "Viết bằng chữ: **39**", answer: ["neununddreißig"], tag: zahlen}
   - {prompt: "Viết bằng chữ: **76**", answer: ["sechsundsiebzig"], tag: zahlen}

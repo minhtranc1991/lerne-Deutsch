@@ -1,4 +1,8 @@
 """Nội dung YAML -> câu hỏi -> chấm điểm -> thống kê điểm yếu. Không phụ thuộc Streamlit."""
+import collections
+import difflib
+import html
+import math
 import random
 import re
 from pathlib import Path
@@ -11,6 +15,7 @@ PRONOUNS = ["ich", "du", "er/sie/es", "wir", "ihr", "sie/Sie"]
 KINDS = {
     "vocab_de_vi": "Từ vựng: Đức → Việt (chọn)",
     "vocab_vi_de": "Từ vựng: Việt → Đức (gõ)",
+    "vocab_match": "Nối 5 từ Đức với nghĩa Việt",
     "artikel": "Mạo từ der/die/das",
     "plural": "Số nhiều",
     "verb": "Chia động từ",
@@ -22,6 +27,22 @@ KINDS = {
     "num_to_word": "Số → chữ",
     "word_to_num": "Chữ → số",
 }
+TAG_VI = {
+    "adjektiv": "Tính từ", "artikel_bestimmt": "Mạo từ xác định", "artikel_gender": "Giống der/die/das",
+    "artikel_unbestimmt": "Mạo từ bất định", "begruessung": "Chào hỏi", "buchstabieren": "Đánh vần", "dialog": "Hội thoại",
+    "formular": "Điền biểu mẫu", "fragewort": "Từ để hỏi", "funktion": "Mẫu câu chức năng", "imperativ": "Câu mệnh lệnh",
+    "konj_regular": "Chia động từ thường", "konj_s_stem": "Chia động từ gốc -s/ß", "konj_sein_haben": "Chia sein/haben",
+    "konj_stem_change": "Động từ đổi nguyên âm", "konj_t_d_stem": "Động từ gốc -t/-d", "modalverb": "Động từ khuyết thiếu",
+    "negation_kein": "Phủ định kein", "plural": "Số nhiều", "praeposition": "Giới từ", "pronomen": "Đại từ",
+    "richtung": "Chỉ hướng", "tage": "Thứ trong tuần", "trennbar": "Động từ tách", "vocab": "Từ vựng",
+    "wortstellung": "Trật tự từ", "zahlen": "Số đếm", "translate": "Dịch câu",
+}
+
+
+def tag_label(tag: str) -> str:
+    return f"{tag} ({TAG_VI[tag]})" if tag in TAG_VI else tag
+
+
 MIN_N = 5      # dưới ngưỡng này tag coi là "chưa đủ dữ liệu"
 RECENT = 20    # số lần thử gần nhất dùng để đo điểm yếu
 
@@ -71,18 +92,60 @@ def normalize(s: str) -> str:
     return " ".join(s.split())
 
 
+_DAYS = {"montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag", "wochenende"}
+
+
+def alt_orders(toks: list[str]) -> list[list[str]]:
+    """Các thứ tự khác cũng đúng khi câu có 'am <Tag>' ngay sau chủ ngữ + động từ (V S am X ... / S V am X ...) hoặc đứng đầu (Am X V S ...).
+    Đưa 'am X' lên đầu <-> về sau chủ ngữ; bỏ qua dấu câu khi chấm. ponytail: chỉ xử lý 'am <Tag>', thêm quy tắc khi cần."""
+    t = [w.casefold().strip(".,!?") for w in toks]
+    if len(toks) > 4 and t[2] == "am" and t[3] in _DAYS:
+        return [toks[2:4] + toks[:2] + toks[4:]]
+    if len(toks) > 4 and t[0] == "am" and t[1] in _DAYS:
+        return [toks[3:4] + toks[2:3] + toks[:2] + toks[4:]]
+    return []
+
+
 def grade(q: dict, given) -> bool:
     if q["type"] == "order":
-        return normalize(" ".join(given)) == normalize(" ".join(q["answer"]))
-    if q["type"] == "choice":
+        return normalize(" ".join(given)) in {normalize(" ".join(a)) for a in [q["answer"], *q.get("alts", [])]}
+    if q["type"] in ("choice", "match"):
         return given == q["answer"]
     answers = q["answer"] if isinstance(q["answer"], list) else [q["answer"]]
-    return normalize(given or "") in {normalize(a) for a in answers}
+    norm = (lambda x: normalize(x).replace("-", "").replace(" ", "")) if q.get("tag") == "zahlen" else normalize  # số: cho phép tách bằng "-"
+    return norm(given or "") in {norm(a) for a in answers}
 
 
 def show_answer(q: dict) -> str:
     a = q["answer"]
-    return " ".join(a) if q["type"] == "order" else " / ".join(a) if isinstance(a, list) else str(a)
+    if q["type"] == "match":
+        return "; ".join(f"{p['de']} = {p['vi']}" for p in q["pairs"])
+    if q["type"] == "order":
+        return " / ".join(" ".join(x) for x in [a, *q.get("alts", [])])
+    return " / ".join(a) if isinstance(a, list) else str(a)
+
+
+def diff_html(q: dict, given: str) -> str:
+    """Câu trả lời của người dùng, đoạn sai tô đỏ so với đáp án gần nhất (ký tự; câu sắp xếp thì theo từ); chỗ thiếu hiện ‸."""
+    words = q["type"] == "order"
+    if q.get("tag") == "zahlen":
+        given = given.replace("-", "")
+    answers = [" ".join(x) for x in [q["answer"], *q.get("alts", [])]] if words else q["answer"] if isinstance(q["answer"], list) else [q["answer"]]
+    cut = (lambda x: x.split()) if words else list
+    g = cut(given.casefold())
+    best = max(answers, key=lambda a: difflib.SequenceMatcher(None, g, cut(a.casefold())).ratio())
+    raw, sep = cut(given), " " if words else ""
+    out = []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, g, cut(best.casefold())).get_opcodes():
+        seg = html.escape(sep.join(raw[i1:i2]))
+        if op == "equal":
+            out.append(seg)
+            continue
+        if seg:
+            out.append(f"<span style='color:#d00;font-weight:700'>{seg}</span>")
+        if j2 > j1 and i1 == i2:
+            out.append("<span style='color:#d00;font-weight:700'>‸</span>")
+    return sep.join(out) if words else "".join(out)
 
 
 # ---------- nạp + kiểm tra nội dung ----------
@@ -119,6 +182,7 @@ def load(folder: Path = CONTENT) -> dict:
                 continue
             items["vocab_de_vi"].append(v)
             items["vocab_vi_de"].append(v)
+            items["vocab_match"].append(v)
             if v.get("art"):
                 items["artikel"].append(v)
             if v.get("pl"):
@@ -153,8 +217,8 @@ def load(folder: Path = CONTENT) -> dict:
                 continue
             toks = v["de"].split()
             if len(set(toks)) == len(toks) and len(toks) > 2:  # token trùng thì chỉ dùng cho dịch
-                items["order"].append(v)
-            items["translate"].append(v)
+                items["order"].append({**v, "alts": alt_orders(toks)})
+            items["translate"].append({**v, "alts": alt_orders(toks)})
 
         for v in d.get("qa", []):
             w = f"{f.name} qa {v.get('prompt')}"
@@ -163,6 +227,9 @@ def load(folder: Path = CONTENT) -> dict:
             v["answer"] = v["answer"] if isinstance(v["answer"], list) else [v["answer"]]
             if new("qa", v["prompt"]):
                 items["qa"].append(v)
+    vi_of = {normalize(x["de"]): x["vi"] for x in items["translate"]}  # nghĩa Việt cho đáp án qa trùng một câu mẫu (vd. Imperativ)
+    for x in items["qa"]:
+        x.setdefault("vi", next((vi_of[normalize(a)] for a in x["answer"] if normalize(a) in vi_of), None))
     return {"items": items, "lektions": sorted(lektions)}
 
 
@@ -181,8 +248,21 @@ def make_question(kind: str, it: dict, content: dict, rng=random) -> dict:
         q |= dict(tag="vocab", type="choice", id=f"{kind}:{it['full']}", prompt=f"**{it['full']}** nghĩa là gì?",
                   answer=it["vi"], options=_choices(it["vi"], [v["vi"] for v in allv]))
     elif kind == "vocab_vi_de":
-        q |= dict(tag="vocab", type="text", id=f"{kind}:{it['full']}",
-                  prompt=f"Tiếng Đức của **{it['vi']}**" + (" (kèm mạo từ)" if it.get("art") else ""), answer=it["full"])
+        same = [v["full"] for v in allv if v["vi"] == it["vi"]]  # nhiều từ Đức cùng nghĩa (hundert/einhundert...) đều đúng
+        hint = {"verb": " (động từ)", "adj": " (tính từ)", "zahl": " (số)"}.get(it["topic"], "") + (" (kèm mạo từ)" if it.get("art") else "")
+        q |= dict(tag="vocab", type="text", id=f"{kind}:{it['full']}", prompt=f"Dịch sang tiếng Đức: **[{it['vi']}]**{hint}",
+                  answer=same if len(same) > 1 else it["full"])
+    elif kind == "vocab_match":
+        near = [v for v in allv if v["topic"] == it["topic"] and v["vi"] != it["vi"]]  # ưu tiên cùng chủ đề cho khó hơn
+        rest = [v for v in allv if v["vi"] != it["vi"] and v not in near]
+        pairs = [it]
+        for v in rng.sample(near, min(4, len(near))) + rng.sample(rest, 4):
+            if len(pairs) < 5 and all(v["vi"] != x["vi"] for x in pairs):
+                pairs.append(v)
+        rng.shuffle(pairs)
+        q |= dict(tag="vocab", type="match", id=f"{kind}:{it['full']}", prompt="Nối mỗi từ với nghĩa đúng",
+                  pairs=[dict(de=v["full"], vi=v["vi"], lektion=v["lektion"], topic=v["topic"]) for v in pairs],
+                  answer=[v["vi"] for v in pairs], options=rng.sample([v["vi"] for v in pairs], len(pairs)))
     elif kind == "artikel":
         q |= dict(tag="artikel_gender", type="choice", id=f"{kind}:{it['de']}", prompt=f"___ **{it['de']}** ({it['vi']})",
                   answer=it["art"], options=["der", "die", "das"])
@@ -201,20 +281,36 @@ def make_question(kind: str, it: dict, content: dict, rng=random) -> dict:
     elif kind == "order":
         toks = it["de"].split()
         q |= dict(tag=it["tag"], type="order", id=f"{kind}:{it['de']}", prompt=f"Sắp xếp: _{it['vi']}_",
-                  answer=toks, options=rng.sample(toks, len(toks)))
+                  answer=toks, alts=it.get("alts", []), options=rng.sample(toks, len(toks)))
     elif kind == "qa":
-        q |= dict(tag=it["tag"], type="text", id=f"qa:{it['prompt']}", prompt=it["prompt"], answer=it["answer"])
+        q |= dict(tag=it["tag"], type="text", id=f"qa:{it['prompt']}", prompt=it["prompt"], answer=it["answer"], vi=it.get("vi"))
     elif kind == "translate":
-        q |= dict(tag="translate", type="text", id=f"{kind}:{it['de']}", prompt=f"Dịch sang tiếng Đức: **{it['vi']}**", answer=it["de"])
+        q |= dict(tag="translate", type="text", id=f"{kind}:{it['de']}", prompt=f"Dịch sang tiếng Đức: **{it['vi']}**" + pron_hint(it["vi"]),
+                  answer=[it["de"], *(" ".join(a) for a in it.get("alts", []))] if it.get("alts") else it["de"])
     elif kind == "num_to_word":
         n = it["n"]
-        q |= dict(tag="zahlen", type="text", id=f"{kind}:{n}", prompt=f"Viết bằng chữ: **{n}**", answer=num_variants(n))
+        q |= dict(tag="zahlen", type="text", id=f"{kind}:{n}", prompt=f"Viết bằng chữ: **{n}**" + (" (có thể tách bằng dấu -)" if n >= 100 else ""), answer=num_variants(n))
     elif kind == "word_to_num":
         n = it["n"]
         q |= dict(tag="zahlen", type="text", id=f"{kind}:{n}", prompt=f"Số nào? **{number_to_german(n)}**", answer=str(n))
     else:
         raise KeyError(kind)
     return q
+
+
+_FIXED_TAG = {"vocab_match": "vocab", "vocab_de_vi": "vocab", "vocab_vi_de": "vocab", "artikel": "artikel_gender", "plural": "plural", "translate": "translate",
+              "num_to_word": "zahlen", "word_to_num": "zahlen"}
+
+
+def pron_hint(vi: str) -> str:
+    """Tiếng Việt 'bạn' có thể là du/ihr/Sie: gợi ý đại từ để câu dịch có đáp án duy nhất."""
+    v = vi.casefold()
+    return " (Sie)" if "ngài" in v else " (ihr)" if "các bạn" in v else " (du)" if "bạn" in v else ""
+
+
+def tag_of(kind: str, it: dict) -> str:
+    """Tag của câu hỏi (khớp make_question) mà không cần dựng câu hỏi."""
+    return _FIXED_TAG.get(kind) or it["tag"]
 
 
 def number_items(max_n: int) -> list[dict]:
@@ -244,43 +340,109 @@ def weak_tags(df: pd.DataFrame, k=3) -> list[str]:
     return list(t[t["recent"] < 80]["tag"].head(k))
 
 
+def _err(w, n) -> float:
+    """Tỉ lệ sai làm mượt (Laplace): chưa có dữ liệu = 0.5 (khám phá), đúng liên tục -> ~0."""
+    return (w + 1) / (n + 2)
+
+
 def pick(pool: list[tuple[str, dict, str]], df: pd.DataFrame, n: int, weak=False, rng=random) -> list[tuple[str, dict]]:
-    """pool: [(kind, item, tag)]. Trọng số = cân bằng theo dạng bài (mỗi dạng có cơ hội ngang nhau dù kho từ vựng lớn)
-    × (nếu weak) 0.6*err_tag(recent) + 0.3*err_item + 0.1*chưa thấy; tag thiếu dữ liệu coi err=0.5 (khám phá)."""
-    pool = list(pool)
-    if not pool:
-        return []
-    per_kind = {}
-    for k, _, _ in pool:
-        per_kind[k] = per_kind.get(k, 0) + 1
-    use_hist = weak and not df.empty
-    if use_hist:
-        tt = tag_table(df).set_index("tag")
-        seen = df.groupby("item_id")["correct"].agg(["mean", "size"])
-    weights = []
+    """pool: [(kind, item, tag)]. Ba tầng, không chia đều theo dạng bài:
+    1) tag: w = (0.05 + err² | 0.12 nếu dưới MIN_N lần thử) + 0.3 × tỉ lệ câu CHƯA từng làm × (1 + log10(số câu chưa làm))  -> tag yếu và tag còn nhiều nội dung chưa kiểm tra lên trước;
+    2) chủ đề (topic) trong tag: w = 0.3 + err_topic + 0.7 × tỉ lệ chưa làm trong topic (chưa từng làm: err = 0.5)  -> chủ đề chưa kiểm tra/yếu lên trước, không phụ thuộc kích thước topic;
+    3) câu: (0.15 + err_câu) × (0.5 + err_dạng_trong_tag), câu từng sai/chưa gặp lên trước.
+    err = Laplace (w+1)/(n+2) trên RECENT lần gần nhất. Không lặp câu trong một lượt. weak=False hoặc chưa có lịch sử: đồng đều giữa các tag."""
+    by_tag = {}
     for kind, it, tag in pool:
-        w = 1.0
-        if use_hist:
-            e_tag = 0.5 if tag not in tt.index or tt.loc[tag, "attempts"] < MIN_N else 1 - tt.loc[tag, "recent"] / 100
-            key = _item_key(kind, it)
-            hits = seen[seen.index.str.startswith(key)] if kind == "verb" else seen[seen.index == key]
-            n_seen = hits["size"].sum()
-            e_item = 0.0 if n_seen == 0 else 1 - (hits["mean"] * hits["size"]).sum() / n_seen
-            w = 0.6 * e_tag + 0.3 * e_item + 0.1 * (n_seen == 0) + 1e-3
-        weights.append(w / per_kind[kind])
+        by_tag.setdefault(tag, {}).setdefault(it.get("topic", ""), []).append((kind, it))
+    use = weak and not df.empty
+    if use:
+        d = df.sort_values("ts").assign(kind=lambda x: x["item_id"].str.split(":").str[0])  # id luôn bắt đầu bằng kind
+        if "topic" not in d:
+            d["topic"] = ""
+        agg = lambda g: pd.Series({"n": len(g), "w": int((1 - g["correct"]).sum())})
+        rec = lambda cols: {k: _err(r.w, r.n) for k, r in d.groupby(cols).tail(RECENT).groupby(cols).apply(agg).iterrows()}
+        t_n = {t: r.n for t, r in d.groupby("tag").tail(RECENT).groupby("tag").apply(agg).iterrows()}
+        t_err, k_err, tp_err = rec("tag"), rec(["tag", "kind"]), rec(["tag", "topic"])
+        ids = d["item_id"].where(~d["item_id"].str.startswith("verb:"), d["item_id"].str.rsplit(":", n=1).str[0] + ":")  # verb: gộp mọi ngôi
+        i_err = {k: _err(r.w, r.n) for k, r in d.assign(k=ids).groupby("k").apply(agg).iterrows()}
+        n_unseen = lambda c: sum(_item_key(k, it) not in i_err for k, it in c)
+        unseen = lambda c: n_unseen(c) / len(c)
+        cover = lambda c: 0.3 * unseen(c) * (1 + math.log10(1 + n_unseen(c)))  # kho chưa kiểm tra càng lớn (vd. từ vựng) càng được cộng nhiều, tăng chậm theo log
     chosen = []
-    for _ in range(min(n, len(pool))):
-        i = rng.choices(range(len(pool)), weights=weights)[0]
-        chosen.append((pool[i][0], pool[i][1]))
-        weights[i] = 0.0
-        if not any(weights):
-            break
+    while len(chosen) < n and by_tag:
+        tags = list(by_tag)
+        if use:
+            tw = [(0.12 if t_n.get(t, 0) < MIN_N else 0.05 + t_err[t] ** 2) + cover([x for c in by_tag[t].values() for x in c]) for t in tags]
+        else:
+            tw = None
+        tag = rng.choices(tags, weights=tw)[0]
+        topics = list(by_tag[tag])
+        top_w = [0.3 + tp_err.get((tag, tp), 0.5) + 0.7 * unseen(by_tag[tag][tp]) if use else 1 for tp in topics]
+        topic = rng.choices(topics, weights=top_w)[0]
+        cand = by_tag[tag][topic]
+        w = [(0.15 + i_err.get(_item_key(k, it), 0.5)) * (0.5 + k_err.get((tag, k), 0.5)) if use else 1 for k, it in cand]
+        chosen.append(cand.pop(rng.choices(range(len(cand)), weights=w)[0]))
+        if not cand:
+            del by_tag[tag][topic]
+            if not by_tag[tag]:
+                del by_tag[tag]
     return chosen
+
+
+# ---------- số đếm: tập trung vào số/thành phần hay sai ----------
+NUM_PARTS = ["zehn", "zwölf", "elf", "sechzehn", "siebzehn", "sechzig", "siebzig", "dreißig", "zig", "sechs", "sieben", "acht",
+             "einund", "hundert", "tausend"]  # thành phần dễ sai khi viết/nghe; ponytail: khớp chuỗi con, chưa phân biệt vị trí
+
+
+def _num_rows(df: pd.DataFrame):
+    """(n, đúng?) của các lần thử dạng số đếm sinh động (num_to_word / word_to_num); bỏ mcq/qa cùng tag zahlen."""
+    for iid, ok in zip(df["item_id"], df["correct"]):
+        if iid.startswith(("num_to_word:", "word_to_num:")):
+            yield int(iid.split(":")[1]), ok
+
+
+def num_parts(n: int) -> list[str]:
+    w = number_to_german(n)
+    return [p for p in NUM_PARTS if p in w]
+
+
+def num_part_table(df: pd.DataFrame) -> pd.DataFrame:
+    """Mỗi thành phần: attempts, wrong, err (%). Một lần sai tính cho mọi thành phần có trong số đó (nhiễu lúc ít dữ liệu)."""
+    st = {}
+    for n, ok in _num_rows(df):
+        for p in num_parts(n):
+            a = st.setdefault(p, [0, 0])
+            a[0] += 1
+            a[1] += int(not ok)
+    t = pd.DataFrame([dict(part=p, attempts=a, wrong=w, err=round(w / a * 100)) for p, (a, w) in st.items()], columns=["part", "attempts", "wrong", "err"])
+    return t.sort_values(["err", "attempts"], ascending=False).reset_index(drop=True)
+
+
+def weighted_numbers(df: pd.DataFrame, max_n: int, k=60, rng=random) -> list[dict]:
+    """Chọn k số trong 0..max_n: 4 nhóm cỡ (<20, <100, <1000, còn lại) có khối lượng bằng nhau; trong nhóm, số có thành phần hay sai
+    và số từng sai được ưu tiên. Chưa có lịch sử thì ngẫu nhiên đều trong nhóm."""
+    part, item = {}, {}
+    for n, ok in _num_rows(df):
+        for p in num_parts(n):
+            a = part.setdefault(p, [0, 0]); a[0] += 1; a[1] += int(not ok)
+        a = item.setdefault(n, [0, 0]); a[0] += 1; a[1] += int(not ok)
+    edges = [e for e in (0, 20, 100, 1000) if e <= max_n] + [max_n + 1]
+    grp = {n: next(i for i in range(len(edges) - 1) if n < edges[i + 1]) for n in range(max_n + 1)}
+    size = collections.Counter(grp.values())
+    keys = {}
+    for n in range(max_n + 1):
+        ps = num_parts(n)
+        pe = sum(_err(part.get(p, [0, 0])[1], part.get(p, [0, 0])[0]) for p in ps) / len(ps) if ps else 0.5
+        w_, n_ = item.get(n, [0, 0])[1], item.get(n, [0, 0])[0]
+        w = (0.1 + pe + (_err(w_, n_) if w_ else 0.0)) / size[grp[n]]
+        keys[n] = rng.random() ** (1 / w)
+    top = sorted(keys, key=keys.get, reverse=True)[:k]
+    return [{"n": n, "lektion": 1, "topic": "zahlen"} for n in top]
 
 
 def _item_key(kind: str, it: dict) -> str:
     """Tiền tố id tương ứng make_question (verb: bỏ đại từ nên khớp mọi ngôi)."""
-    if kind in ("vocab_de_vi", "vocab_vi_de"):
+    if kind in ("vocab_de_vi", "vocab_vi_de", "vocab_match"):
         return f"{kind}:{it['full']}"
     if kind in ("artikel", "plural"):
         return f"{kind}:{it['de']}"

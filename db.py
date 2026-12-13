@@ -13,16 +13,18 @@ _SCHEMA = """CREATE TABLE IF NOT EXISTS attempts(
 def _con(path=None):
     c = sqlite3.connect(path or DB)
     c.execute(_SCHEMA)
+    if "run" not in [r[1] for r in c.execute("PRAGMA table_info(attempts)")]:
+        c.execute("ALTER TABLE attempts ADD COLUMN run TEXT")  # lượt luyện; dòng cũ để NULL
     return c
 
 
-def log(q: dict, correct: bool, given, secs: float, path=None):
+def log(q: dict, correct: bool, given, secs: float, path=None, run=None):
     given = " ".join(given) if isinstance(given, list) else str(given or "")
     ans = q["answer"]
     ans = " ".join(ans) if q["type"] == "order" else " / ".join(ans) if isinstance(ans, list) else str(ans)
     with _con(path) as c:
-        c.execute("INSERT INTO attempts(item_id,tag,kind,lektion,topic,prompt,correct,given,answer,secs) VALUES(?,?,?,?,?,?,?,?,?,?)",
-                  (q["id"], q["tag"], q["kind"], q["lektion"], q["topic"], q["prompt"], int(correct), given, ans, round(secs, 1)))
+        c.execute("INSERT INTO attempts(item_id,tag,kind,lektion,topic,prompt,correct,given,answer,secs,run) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                  (q["id"], q["tag"], q["kind"], q["lektion"], q["topic"], q["prompt"], int(correct), given, ans, round(secs, 1), run))
 
 
 def attempts(path=None) -> pd.DataFrame:

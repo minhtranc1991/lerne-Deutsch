@@ -126,7 +126,7 @@ mcq:
   - {q: "Ich arbeite ___ Winmart.", options: [bei, in, am, von], answer: bei, tag: praeposition}
   - {q: "Ich arbeite ___ Österreich.", options: [in, bei, am, aus], answer: in, tag: praeposition}
   - {q: "Welcher Satz ist richtig?", options: ["Am Montag lerne ich Deutsch.", "Am Montag ich lerne Deutsch.", "Am Montag Deutsch lerne ich.", "Ich am Montag lerne Deutsch."], answer: "Am Montag lerne ich Deutsch.", tag: wortstellung}
-  - {q: "Welcher Satz ist richtig? (Ja/Nein-Frage)", options: ["Kochst du gern?", "Du kochst gern?", "Gern du kochst?", "Kochen du gern?"], answer: "Kochst du gern?", tag: wortstellung}
+  - {q: "Welcher Satz ist richtig? (Ja/Nein-Frage)", options: ["Kochst du gern?", "Du gern kochst?", "Gern du kochst?", "Kochen du gern?"], answer: "Kochst du gern?", tag: wortstellung}
   - {q: "Welcher Satz ist richtig? (W-Frage)", options: ["Wo wohnst du?", "Wo du wohnst?", "Du wohnst wo?", "Wohnst wo du?"], answer: "Wo wohnst du?", tag: wortstellung}
 
 cloze:
