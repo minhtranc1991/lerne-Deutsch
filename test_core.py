@@ -52,6 +52,25 @@ def test_hyphen_and_vi():
     assert imp and all(x["vi"] for x in imp), [x["prompt"] for x in imp if not x["vi"]]
 
 
+def test_new_exercise_kinds():
+    c = core.load()
+    random.seed(7)
+    for it in c["items"]["find_error"]:
+        q = core.make_question("find_error", it, c)
+        assert q["answer"] in q["options"] and len(set(q["options"])) == len(q["options"]) and q["note"].startswith("Câu đúng"), q
+        good = it["de"].split()
+        assert q["options"] != good and sum(a != b for a, b in zip(q["options"], good)) == 1, (q["options"], good)  # đúng một từ bị thay
+    for it in c["items"]["spot_sentence"]:
+        q = core.make_question("spot_sentence", it, c)
+        assert len(q["options"]) == 4 and len(set(q["options"])) == 4 and q["answer"] == " ".join(it["de"].split()), q
+    for it in c["items"]["cloze_type"]:
+        q = core.make_question("cloze_type", it, c)
+        assert core.grade(q, q["answer"][0]) and "＿" in q["prompt"] or len(q["answer"][0]) == 1, q
+    for it in c["items"]["odd_one"]:
+        q = core.make_question("odd_one", it, c)
+        assert q["answer"] in q["options"] and len(set(q["options"])) == 4 and q["answer"] not in core.ODD_BAD, q
+
+
 def test_content():
     c = core.load()
     assert c["lektions"] == [1, 2, 3]

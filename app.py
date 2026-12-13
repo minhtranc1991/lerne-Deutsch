@@ -1,4 +1,3 @@
-import random
 import time
 
 import pandas as pd
@@ -10,6 +9,18 @@ import db
 st.set_page_config(page_title="Deutsch A1", page_icon="🇩🇪", layout="wide")
 S = st.session_state
 
+CSS = """<style>
+.block-container{max-width:1000px;padding-top:4.5rem}
+div[data-testid=stRadio] [role=radiogroup]>label{border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.5rem .9rem;margin-bottom:.3rem}
+div[data-testid=stRadio] [role=radiogroup]>label:hover{border-color:#e4572e;background:rgba(228,87,46,.07)}
+div[data-testid=stRadio] [role=radiogroup][aria-orientation=horizontal]>label{margin-right:.4rem}
+.stButton>button{border-radius:10px}
+.kind{display:inline-block;padding:.1rem .6rem;border-radius:999px;background:rgba(228,87,46,.14);color:#e4572e;font-size:.8rem;font-weight:600}
+.sentence{font-size:1.4rem;padding:.6rem .9rem;border-radius:10px;border:1px dashed rgba(128,128,128,.5);min-height:3rem}
+.card{font-size:2.2rem;font-weight:700;text-align:center;padding:2.2rem 1rem}
+.card small{display:block;font-size:1rem;font-weight:400;opacity:.7;margin-top:.5rem}
+</style>"""
+
 
 @st.cache_data
 def content():
@@ -20,80 +31,154 @@ MAX_NUM = 9999
 UML = "äöüßÄÖÜ"
 
 
-def start(n, only_tags=None):
-    """Luôn lấy mọi Lektion + mọi dạng bài, tự dồn vào điểm yếu (core.pick xử lý; chưa có dữ liệu thì ngẫu nhiên)."""
+def _reset(qs):
+    for k in [k for k in S if k.startswith(("ans", "tile"))]:  # đáp án dạng danh sách (ghép từ) không tự xoá giữa các lượt
+        del S[k]
+    S.qs, S.i, S.fb, S.res, S.t0, S.run = qs, 0, None, [], time.time(), time.strftime("%Y%m%d%H%M%S")
+    S.streak, S.best, S.started = 0, 0, time.time()
+
+
+def start(n, only_tags=None, kinds=None):
+    """Mọi Lektion; dạng bài lọc theo `kinds` (mặc định tất cả); core.pick dồn vào điểm yếu và chủ đề chưa kiểm tra."""
     c = content()
     df = db.attempts()
     pool = []
     nums = core.weighted_numbers(df, MAX_NUM)  # số hay sai lên trước; pick() lo tỉ trọng của tag zahlen
-    for k in core.KINDS:
-        if k in ("num_to_word", "word_to_num"):
-            items = nums
-        else:
-            items = c["items"][k]
-        for it in items:
+    for k in kinds or core.KINDS:
+        for it in nums if k in ("num_to_word", "word_to_num") else c["items"][k]:
             tag = core.tag_of(k, it)
             if only_tags is None or tag in only_tags:
                 pool.append((k, it, tag))
-    picked = core.pick(pool, df, n, weak=True)
-    S.qs = [core.make_question(k, it, c) for k, it in picked]
-    S.i, S.fb, S.res, S.t0, S.run = 0, None, [], time.time(), time.strftime("%Y%m%d%H%M%S")
+    _reset([core.make_question(k, it, c) for k, it in core.pick(pool, df, n, weak=True)])
+
+
+def _finish(q, ok, given, **extra):
+    S.res.append(dict(q=q, given=given, ok=ok, **extra))
+    S.fb = ok
+    S.streak = S.streak + 1 if ok else 0
+    S.best = max(S.best, S.streak)
+    if not ok and not q.get("retry"):  # sai thì hỏi lại đúng câu đó sau vài câu (một lần)
+        S.qs.insert(min(S.i + 4, len(S.qs)), {**q, "retry": True})
 
 
 def check(q):
+    if S.fb is not None:
+        return
+    secs = time.time() - S.t0
     if q["type"] == "match":
         given = [S.get(f"ans{S.i}_{j}") for j in range(len(q["pairs"]))]
-        if S.fb is not None or None in given:
+        if None in given:
             return
-        ok, secs = core.grade(q, given), time.time() - S.t0
         for p, g in zip(q["pairs"], given):  # log từng cặp để thống kê từ vựng chính xác
             db.log(dict(id=f"vocab_match:{p['de']}", tag="vocab", kind="vocab_match", lektion=p["lektion"], topic=p["topic"],
                         prompt=f"Nối: {p['de']}", type="text", answer=p["vi"]), g == p["vi"], g, secs / len(given), run=S.run)
-        S.res.append(dict(q=q, given="; ".join(f"{p['de']} = {g}" for p, g in zip(q["pairs"], given)), ok=ok, picks=given))
-        S.fb = ok
-        if not ok and not q.get("retry"):
-            S.qs.insert(min(S.i + 4, len(S.qs)), {**q, "retry": True})
+        _finish(q, core.grade(q, given), "; ".join(f"{p['de']} = {g}" for p, g in zip(q["pairs"], given)), picks=given)
         return
     given = S.get(f"ans{S.i}")
-    if S.fb is not None or given in (None, "", []):
+    if given in (None, "", []):
         return
     ok = core.grade(q, given)
-    db.log(q, ok, given, time.time() - S.t0, run=S.run)
-    S.res.append(dict(q=q, given=" ".join(given) if isinstance(given, list) else str(given), ok=ok))
-    S.fb = ok
-    if not ok and not q.get("retry"):  # sai thì hỏi lại đúng câu đó sau vài câu (một lần)
-        S.qs.insert(min(S.i + 4, len(S.qs)), {**q, "retry": True})
+    db.log(q, ok, given, secs, run=S.run)
+    _finish(q, ok, " ".join(given) if isinstance(given, list) else str(given))
 
 
 def add_char(ch):
     S[f"ans{S.i}"] = S.get(f"ans{S.i}", "") + ch
 
 
-# Enter = bấm nút Kiểm tra / Câu tiếp / Xem kết quả (Streamlit không có phím tắt sẵn). Cài một lần vào trang cha.
-_ENTER_JS = """<script>
+def add_tile(tok):
+    S[f"ans{S.i}"] = [*S.get(f"ans{S.i}", []), tok]
+
+
+def undo_tile(all_=False):
+    S[f"ans{S.i}"] = [] if all_ else S.get(f"ans{S.i}", [])[:-1]
+
+
+# Phím tắt (cài một lần vào trang cha): Enter = nút chính (Kiểm tra / Câu tiếp / Xem kết quả / Hiện đáp án / Nhớ rồi);
+# 1-9 = chọn đáp án thứ n của câu trắc nghiệm, hoặc "Chưa nhớ" ở thẻ ghi nhớ.
+_KEYS_JS = """<script>
 const d = window.parent.document, w = window.parent;
-if (w.__enterH) d.removeEventListener('keydown', w.__enterH, true);
-w.__enterH = e => {
-  if (e.key !== 'Enter' || e.repeat || e.isComposing) return;
-  const t = e.target;
-  if (t.tagName === 'BUTTON' || (t.closest && t.closest('[data-baseweb="select"]'))) return;
-  const b = [...d.querySelectorAll('button')].find(x => ['Kiểm tra', 'Câu tiếp', 'Xem kết quả'].includes(x.innerText.trim()));
-  if (!b) return;
-  e.preventDefault();
-  if (t.blur) t.blur();                // chốt giá trị ô nhập trước khi nộp
-  setTimeout(() => b.click(), 250);
+if (w.__keyH) d.removeEventListener('keydown', w.__keyH, true);
+w.__keyH = e => {
+  if (e.repeat || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target, typing = ['INPUT', 'TEXTAREA'].includes(t.tagName) && t.type !== 'radio';
+  const btn = names => [...d.querySelectorAll('button')].find(x => names.includes(x.innerText.trim()));
+  if (e.key === 'Enter') {
+    if (t.tagName === 'BUTTON' || (t.closest && t.closest('[data-baseweb="select"]'))) return;
+    const b = btn(['Kiểm tra', 'Câu tiếp', 'Xem kết quả', 'Hiện đáp án', '✅ Nhớ rồi']);
+    if (!b) return;
+    e.preventDefault();
+    if (t.blur) t.blur();                // chốt giá trị ô nhập trước khi nộp
+    setTimeout(() => b.click(), 250);
+  } else if (/^[1-9]$/.test(e.key) && !typing) {
+    const no = btn(['😕 Chưa nhớ']);
+    if (no && e.key === '1') { no.click(); return; }
+    const main = d.querySelector('[data-testid="stMain"]') || d;
+    const opts = main.querySelectorAll('[data-testid="stRadio"] [role="radiogroup"] label');
+    if (opts[+e.key - 1]) { e.preventDefault(); opts[+e.key - 1].click(); }
+  }
 };
-d.addEventListener('keydown', w.__enterH, true);
+d.addEventListener('keydown', w.__keyH, true);
 </script>"""
+
+
+def render_input(q, key):
+    t = q["type"]
+    if t == "match":
+        for j, p in enumerate(q["pairs"]):
+            a, b = st.columns([1, 2])
+            a.markdown(f"**{p['de']}**")
+            b.selectbox(p["de"], q["options"], index=None, placeholder="Chọn nghĩa", key=f"{key}_{j}", label_visibility="collapsed")
+    elif t == "choice":
+        st.radio("Chọn", q["options"], index=None, key=key, label_visibility="collapsed", horizontal=bool(q.get("inline")))
+    elif t == "order":
+        got = S.get(key) if isinstance(S.get(key), list) else []
+        shown = " ".join(got) or "<span style='opacity:.5'>Bấm các từ bên dưới theo đúng thứ tự…</span>"
+        st.markdown(f"<div class='sentence'>{shown}</div>", unsafe_allow_html=True)
+        left = [o for o in q["options"] if o not in got]
+        cols = st.columns(min(len(left), 6) or 1)
+        for i, tok in enumerate(left):
+            cols[i % len(cols)].button(tok, key=f"tile{S.i}_{tok}", on_click=add_tile, args=(tok,), width="stretch")
+        a, b, _ = st.columns([1, 1, 4])
+        a.button("↩ Xoá từ cuối", on_click=undo_tile, disabled=not got)
+        b.button("🗑 Làm lại", on_click=undo_tile, args=(True,), disabled=not got)
+    else:
+        st.text_input("Đáp án (Enter để kiểm tra)", key=key, label_visibility="collapsed", placeholder="Gõ đáp án rồi nhấn Enter", autocomplete="off")
+        cols = st.columns(len(UML) + 5)
+        for col, ch in zip(cols, UML):
+            col.button(ch, key=f"c{ch}", on_click=add_char, args=(ch,), help="Chèn ký tự")
+
+
+def render_feedback(q, r):
+    if r["ok"]:
+        st.success("✅ Đúng!" + (f"  🔥 {S.streak} câu liên tiếp" if S.streak >= 3 else ""))
+    else:
+        st.error("❌ Chưa đúng")
+    if q["type"] == "match":
+        st.dataframe(pd.DataFrame([{"": "✅" if g == p["vi"] else "❌", "Từ": p["de"], "Bạn chọn": g, "Đáp án": p["vi"]}
+                                   for p, g in zip(q["pairs"], r["picks"])]), hide_index=True, width="stretch")
+        return
+    mine = f"**{r['given']}**" if r["ok"] or q["type"] == "choice" else core.diff_html(q, r["given"])
+    st.markdown(f"Bạn trả lời: {mine}  \nĐáp án: **{core.show_answer(q)}**" + (f"  \nNghĩa: *{q['vi']}*" if q.get("vi") else ""), unsafe_allow_html=True)
+    if q.get("note"):
+        st.info("💡 " + q["note"])
 
 
 def practice():
     with st.sidebar:
         n = st.radio("Số câu mỗi lượt", [10, 20, 50], horizontal=True)
-        if st.button("▶ Bắt đầu", type="primary"):
-            start(n)
+        with st.expander("Dạng bài"):
+            kinds = st.multiselect("Dạng bài", list(core.KINDS), default=list(core.KINDS), format_func=core.KINDS.get, label_visibility="collapsed")
+            st.caption("Bỏ trống = tất cả.")
+        if st.button("▶ Bắt đầu", type="primary", width="stretch"):
+            start(n, kinds=kinds or None)
+        weak = core.weak_tags(db.attempts())
+        if weak and st.button("🎯 Chỉ tag yếu", width="stretch", help=", ".join(map(core.tag_label, weak))):
+            start(n, only_tags=set(weak), kinds=kinds or None)
     if "qs" not in S:
-        st.info("Chọn số câu rồi bấm **Bắt đầu**. App tự trộn mọi Lektion và mọi dạng bài, và tự dồn vào kỹ năng bạn hay sai (cần ít nhất vài lượt để có dữ liệu).")
+        st.markdown("## 🇩🇪 Deutsch A1")
+        st.info("Chọn số câu rồi bấm **▶ Bắt đầu**. App trộn mọi Lektion và dạng bài, dồn vào kỹ năng bạn hay sai và chủ đề chưa kiểm tra. "
+                "Phím tắt: **Enter** nộp/qua câu · **1–4** chọn đáp án.")
         return
     if not S.qs:
         st.warning("Không có câu hỏi nào.")
@@ -103,54 +188,107 @@ def practice():
         return
 
     q = S.qs[S.i]
-    st.progress(S.i / len(S.qs), text=f"Câu {S.i + 1}/{len(S.qs)} · {core.tag_label(q['tag'])} · Lektion {q['lektion']}" + (" · 🔁 làm lại" if q.get("retry") else ""))
-    st.markdown(f"### {q['prompt']}")
     key = f"ans{S.i}"
-    if S.fb is None:
-        if q["type"] == "match":
-            for j, p in enumerate(q["pairs"]):
-                a, b = st.columns([1, 2])
-                a.markdown(f"**{p['de']}**")
-                b.selectbox(p["de"], q["options"], index=None, placeholder="Chọn nghĩa", key=f"{key}_{j}", label_visibility="collapsed")
-        elif q["type"] == "choice":
-            st.radio("Chọn", q["options"], index=None, key=key, label_visibility="collapsed")
-        elif q["type"] == "order":
-            st.multiselect("Chọn từ theo đúng thứ tự", q["options"], key=key)
+    top, right = st.columns([5, 1])
+    top.markdown(f"<span class='kind'>{core.KINDS[q['kind']]}</span> &nbsp; {core.tag_label(q['tag'])} · Lektion {q['lektion']}"
+                 + (" · 🔁 làm lại" if q.get("retry") else ""), unsafe_allow_html=True)
+    right.markdown(f"🔥 **{S.streak}**")
+    st.progress(S.i / len(S.qs), text=f"Câu {S.i + 1}/{len(S.qs)}")
+    with st.container(border=True):
+        st.markdown(f"### {q['prompt']}")
+        if S.fb is None:
+            render_input(q, key)
         else:
-            st.text_input("Đáp án (Enter để kiểm tra)", key=key)
-            cols = st.columns(len(UML) + 5)
-            for col, ch in zip(cols, UML):
-                col.button(ch, key=f"c{ch}", on_click=add_char, args=(ch,))
+            render_feedback(q, S.res[-1])
+    if S.fb is None:
         st.button("Kiểm tra", type="primary", on_click=check, args=(q,))
     else:
-        r = S.res[-1]
-        (st.success if r["ok"] else st.error)("✅ Đúng" if r["ok"] else "❌ Sai")
-        if q["type"] == "match":
-            st.dataframe(pd.DataFrame([{"": "✅" if g == p["vi"] else "❌", "Từ": p["de"], "Bạn chọn": g, "Đáp án": p["vi"]}
-                                       for p, g in zip(q["pairs"], r["picks"])]), hide_index=True, width="stretch")
-        else:
-            mine = f"**{r['given']}**" if r["ok"] or q["type"] == "choice" else core.diff_html(q, r["given"])
-            st.markdown(f"Bạn trả lời: {mine}  \nĐáp án: **{core.show_answer(q)}**" + (f"  \nNghĩa: *{q['vi']}*" if q.get("vi") else ""), unsafe_allow_html=True)
         label = "Câu tiếp" if S.i + 1 < len(S.qs) else "Xem kết quả"
         if st.button(label, type="primary"):
             S.i, S.fb, S.t0 = S.i + 1, None, time.time()
             st.rerun()
-    st.iframe(_ENTER_JS, height=1)
+    st.iframe(_KEYS_JS, height=1)
 
 
 def done():
     r = pd.DataFrame([dict(tag=x["q"]["tag"], ok=x["ok"]) for x in S.res])
-    st.success(f"Xong: {r['ok'].sum()}/{len(r)} đúng ({r['ok'].mean() * 100:.0f}%)")
-    st.subheader("Chi tiết từng câu")
-    d = pd.DataFrame([{"#": i + 1, "": "✅" if x["ok"] else "❌", "Câu hỏi": x["q"]["prompt"].replace("**", "").replace("_", ""),
-                       "Bạn trả lời": x["given"], "Đáp án": core.show_answer(x["q"]), "Kỹ năng": x["q"]["tag"]} for i, x in enumerate(S.res)])
-    st.dataframe(d.style.apply(lambda row: ["background-color: #fde2e2; color: #111" if row[""] == "❌" else ""] * len(row), axis=1),
-                 hide_index=True, width="stretch")
-    st.subheader("Theo kỹ năng")
-    st.dataframe(r.assign(tag=r["tag"].map(core.tag_label)).groupby("tag")["ok"].agg(đúng="sum", tổng="size").assign(acc=lambda t: (t["đúng"] / t["tổng"] * 100).round(0)).sort_values("acc"))
-    if st.button("Luyện lượt mới", type="primary"):
+    acc = r["ok"].mean() * 100
+    st.markdown(f"## {'🎉' if acc >= 80 else '💪'} Xong lượt này")
+    a, b, c, d = st.columns(4)
+    a.metric("Đúng", f"{r['ok'].sum()}/{len(r)}")
+    b.metric("Accuracy", f"{acc:.0f}%")
+    c.metric("Chuỗi đúng dài nhất", S.best)
+    d.metric("Thời gian", f"{(time.time() - S.started) / 60:.1f} phút")
+
+    wrong = list({x["q"]["id"]: x["q"] for x in S.res if not x["ok"]}.values())
+    l, rr = st.columns(2)
+    if l.button("▶ Lượt mới", type="primary", width="stretch"):
         del S["qs"]
         st.rerun()
+    if rr.button(f"🔁 Luyện lại {len(wrong)} câu sai", width="stretch", disabled=not wrong):
+        _reset([{**q, "retry": True} for q in wrong])
+        st.rerun()
+
+    st.subheader("Theo kỹ năng")
+    t = r.assign(tag=r["tag"].map(core.tag_label)).groupby("tag")["ok"].agg(đúng="sum", tổng="size").assign(acc=lambda t: (t["đúng"] / t["tổng"] * 100).round(0)).sort_values("acc")
+    st.dataframe(t, width="stretch", column_config={"acc": st.column_config.ProgressColumn("acc (%)", min_value=0, max_value=100, format="%d")})
+    with st.expander("Chi tiết từng câu", expanded=bool(wrong)):
+        d = pd.DataFrame([{"#": i + 1, "": "✅" if x["ok"] else "❌", "Câu hỏi": x["q"]["prompt"].replace("**", "").replace("_", ""),
+                           "Bạn trả lời": x["given"], "Đáp án": core.show_answer(x["q"]), "Kỹ năng": x["q"]["tag"]} for i, x in enumerate(S.res)])
+        st.dataframe(d.style.apply(lambda row: ["background-color: #fde2e2; color: #111" if row[""] == "❌" else ""] * len(row), axis=1),
+                     hide_index=True, width="stretch")
+
+
+# ---------- Thẻ ghi nhớ: lật thẻ, tự đánh giá (không phải gõ), thẻ chưa nhớ quay lại cuối hàng ----------
+def fc_start(n):
+    c = content()
+    pool = [("vocab_de_vi", it, "vocab") for it in c["items"]["vocab_de_vi"]]
+    S.fc = dict(cards=[it for _, it in core.pick(pool, db.attempts(), n, weak=True)], i=0, show=False, ok=0,
+                run=time.strftime("%Y%m%d%H%M%S"), t0=time.time())
+
+
+def fc_rate(ok):
+    f = S.fc
+    it = f["cards"][f["i"]]
+    db.log(dict(id=f"vocab_de_vi:{it['full']}", tag="vocab", kind="flashcard", lektion=it["lektion"], topic=it["topic"],
+                prompt=f"Thẻ: {it['full']}", type="text", answer=it["vi"]), ok, "nhớ" if ok else "chưa nhớ", time.time() - f["t0"], run=f["run"])
+    f["ok"] += ok
+    if not ok and not it.get("_again"):
+        f["cards"].append({**it, "_again": True})
+    f["i"], f["show"], f["t0"] = f["i"] + 1, False, time.time()
+
+
+def flashcards():
+    with st.sidebar:
+        n = st.radio("Số thẻ", [10, 20, 30], horizontal=True)
+        if st.button("▶ Bắt đầu thẻ", type="primary", width="stretch"):
+            fc_start(n)
+    st.markdown("## 🃏 Thẻ ghi nhớ")
+    if "fc" not in S:
+        st.info("Xem từ tiếng Đức, tự nhớ nghĩa, bấm **Hiện đáp án** rồi tự chấm. Nhanh hơn gõ từng từ; từ yếu và chủ đề chưa gặp được ưu tiên. "
+                "Phím tắt: **Enter** hiện đáp án / nhớ rồi · **1** chưa nhớ.")
+        return
+    f = S.fc
+    if f["i"] >= len(f["cards"]):
+        st.success(f"Xong {len(f['cards'])} thẻ, nhớ ngay lần đầu {f['ok']} thẻ.")
+        if st.button("▶ Bộ thẻ mới", type="primary"):
+            del S["fc"]
+            st.rerun()
+        return
+    it = f["cards"][f["i"]]
+    st.progress(f["i"] / len(f["cards"]), text=f"Thẻ {f['i'] + 1}/{len(f['cards'])}" + (" · 🔁 ôn lại" if it.get("_again") else ""))
+    with st.container(border=True):
+        back = f"<small>{it['vi']}</small>" if f["show"] else "<small>&nbsp;</small>"
+        st.markdown(f"<div class='card'>{it['full']}{back}</div>", unsafe_allow_html=True)
+    if not f["show"]:
+        if st.button("Hiện đáp án", type="primary"):
+            f["show"] = True
+            st.rerun()
+    else:
+        a, b, _ = st.columns([1, 1, 3])
+        a.button("😕 Chưa nhớ", on_click=fc_rate, args=(0,), width="stretch")
+        b.button("✅ Nhớ rồi", on_click=fc_rate, args=(1,), type="primary", width="stretch")
+    st.iframe(_KEYS_JS, height=1)
 
 
 def _color(v):
@@ -184,6 +322,12 @@ def metrics():
             S.page = "Luyện tập"
         st.button(f"🎯 Luyện 10 câu từ tag yếu nhất: {', '.join(map(core.tag_label, weak))}", on_click=go)
 
+    st.subheader("Theo dạng bài")
+    k = df.assign(kind=df["item_id"].str.split(":").str[0]).groupby("kind")["correct"].agg(lần="size", acc="mean")
+    k["acc"] = (k["acc"] * 100).round(0)
+    k.index = [core.KINDS.get(i, i) for i in k.index]
+    st.dataframe(k.sort_values("acc"), width="stretch", column_config={"acc": st.column_config.ProgressColumn("acc (%)", min_value=0, max_value=100, format="%d")})
+
     l, r = st.columns(2)
     with l:
         st.subheader("Tag × Lektion (acc %)")
@@ -215,5 +359,6 @@ def metrics():
     st.dataframe(df[df["correct"] == 0].tail(30).iloc[::-1][["ts", "tag", "prompt", "given", "answer"]], hide_index=True, width="stretch")
 
 
-page = st.sidebar.radio("Chế độ", ["Luyện tập", "Metrics"], key="page")
-practice() if page == "Luyện tập" else metrics()
+st.markdown(CSS, unsafe_allow_html=True)
+page = st.sidebar.radio("Chế độ", ["Luyện tập", "Thẻ ghi nhớ", "Metrics"], key="page")
+{"Luyện tập": practice, "Thẻ ghi nhớ": flashcards, "Metrics": metrics}[page]()
