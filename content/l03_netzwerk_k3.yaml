@@ -4,6 +4,18 @@ lektion: 3
 buoi: "Netzwerk K3"
 
 vocab:
+  # --- Buổi 12 (ghi chú lớp) ---
+  - {de: Kino, vi: "rạp phim", art: das, pl: Kinos, topic: ort}
+  - {de: Kirche, vi: "nhà thờ", art: die, pl: Kirchen, topic: ort}
+  - {de: Hotel, vi: "khách sạn", art: das, pl: Hotels, topic: ort}
+  - {de: Bahnhof, vi: "nhà ga", art: der, pl: Bahnhöfe, topic: ort}
+  - {de: Stadt, vi: "thành phố", art: die, pl: Städte, topic: ort}
+  - {de: Ort, vi: "địa điểm", art: der, pl: Orte, topic: ort}
+  - {de: Turm, vi: "cái tháp", art: der, pl: Türme, topic: ort}
+  - {de: Artikel, vi: "mạo từ", art: der, pl: Artikel, topic: grammatik}
+  - {de: bestimmt, vi: "xác định", topic: grammatik}
+  - {de: unbestimmt, vi: "không xác định", topic: grammatik}
+  # --- Netzwerk neu ---
   # Los geht's / Stadttour
   - {de: Stadttour, vi: "chuyến tham quan thành phố", art: die, pl: Stadttouren, topic: ort}
   - {de: Station, vi: "trạm, điểm dừng", art: die, pl: Stationen, topic: verkehr}
@@ -165,6 +177,18 @@ verbs:
   - {inf: aufstehen, vi: "thức dậy", forms: [stehe auf, stehst auf, steht auf, stehen auf, steht auf, stehen auf], tag: trennbar}
 
 mcq:
+  # --- Buổi 12 (ghi chú lớp) ---
+  - {q: "Das ist ___ Kirche. (nhắc lần đầu, chưa xác định)", options: [ein, eine, der, die], answer: eine, tag: artikel_unbestimmt}
+  - {q: "Das ist ___ Hotel.", options: [ein, eine, der, die], answer: ein, tag: artikel_unbestimmt}
+  - {q: "Das ist ___ Bahnhof.", options: [ein, eine, das, die], answer: ein, tag: artikel_unbestimmt}
+  - {q: "Das ist ___ Turm. (một cái tháp, nhắc lần đầu)", options: [ein, eine, der, die], answer: ein, tag: artikel_unbestimmt}
+  - {q: "Das sind ___ Schulen.", options: ["(kein Artikel)", ein, eine, die], answer: "(kein Artikel)", tag: artikel_unbestimmt}
+  - {q: "Das ist ein Hotel. ___ Hotel heißt Muong Thanh.", options: [Das, Ein, Der, Die], answer: Das, tag: artikel_bestimmt}
+  - {q: "Das ist ein Bahnhof. ___ Bahnhof heißt Hanoi.", options: [Der, Ein, Das, Die], answer: Der, tag: artikel_bestimmt}
+  - {q: "Das sind Schulen. ___ Schulen sind in Hanoi.", options: [Die, Eine, Der, Das], answer: Die, tag: artikel_bestimmt}
+  - {q: "Lần đầu nhắc đến một sự vật (giống cái) dùng:", options: [eine, die, ein, der], answer: eine, tag: artikel_unbestimmt}
+  - {q: "Giống đực và giống trung ở Nominativ, mạo từ không xác định là:", options: [ein, eine, einen, der], answer: ein, tag: artikel_unbestimmt}
+  # --- Netzwerk neu ---
   # Übungsbuch K3 (2b): hội thoại taxi, chọn câu đáp của khách
   - {q: "Taxi. Tài xế: «Guten Tag!» Khách đáp:", options: ["Hallo, zum Bahnhof, bitte.", "Nein, leider nicht.", "Hier, bitte.", "Auf Wiedersehen."], answer: "Hallo, zum Bahnhof, bitte.", tag: dialog}
   - {q: "Taxi. Tài xế: «Ja, gern. Kennen Sie Bremen?» Khách đáp:", options: ["Nein, leider nicht.", "Hallo, zum Bahnhof, bitte.", "Hier, bitte.", "Sind wir schon da?"], answer: "Nein, leider nicht.", tag: dialog}
@@ -244,6 +268,11 @@ mcq:
   - {q: "Tháng tư trong tiếng Đức:", options: [April, August, Juni, März], answer: April, tag: vocab}
 
 cloze:
+  # --- Buổi 12 (ghi chú lớp) ---
+  - {text: "Das ist eine Kirche. ___ Kirche heißt Duc Ba.", bank: [Die, Eine, Der], answer: Die, tag: artikel_bestimmt}
+  - {text: "Was ist das? — Das ist ___ Kino.", bank: [ein, eine, der], answer: ein, tag: artikel_unbestimmt}
+  - {text: "Wie heißt ___ Kirche? (nhà thờ đã nhắc ở trên)", bank: [die, eine, ein], answer: die, tag: artikel_bestimmt}
+  # --- Netzwerk neu ---
   # Übungsbuch K3 (1a): Bremen, điền từ cho sẵn
   - {text: "In Bremen ist, wie in Hamburg, ein Hafen. Der ___ ist sehr wichtig.", bank: [Hafen, Fluss, Bahnhof], answer: Hafen, tag: vocab}
   - {text: "Pro Jahr kommen 6.000 ___ nach Bremen.", bank: [Schiffe, Züge, Städte], answer: Schiffe, tag: vocab}
@@ -293,6 +322,16 @@ cloze:
   - {text: "Du hast Glück! Das ist ___ einfach.", bank: [ganz, gern, kein], answer: ganz, tag: funktion}
 
 sentences:
+  # --- Buổi 12 (ghi chú lớp) ---
+  - {de: "Das ist eine Kirche.", vi: "Đây là một nhà thờ.", tag: artikel_unbestimmt}
+  - {de: "Die Kirche heißt Duc Ba.", vi: "Nhà thờ này tên là Duc Ba.", tag: artikel_bestimmt}
+  - {de: "Das ist ein Hotel.", vi: "Đây là một khách sạn.", tag: artikel_unbestimmt}
+  - {de: "Das Hotel heißt Muong Thanh.", vi: "Khách sạn này tên là Muong Thanh.", tag: artikel_bestimmt}
+  - {de: "Das ist ein Bahnhof.", vi: "Đây là một nhà ga.", tag: artikel_unbestimmt}
+  - {de: "Der Bahnhof heißt Hanoi.", vi: "Nhà ga này tên là Hanoi.", tag: artikel_bestimmt}
+  - {de: "Was ist das?", vi: "Đây là cái gì?"}
+  - {de: "Wie heißt die Kirche?", vi: "Nhà thờ này tên là gì?"}
+  # --- Netzwerk neu ---
   # Kapiteltest K3, Aufgabe 6 (Imperativ Sie) và Übungsbuch K3 (8d, R3)
   # Buổi 13
   - {de: "Wie fahren Sie zur Schule?", vi: "Ngài đi tới trường bằng gì?"}
