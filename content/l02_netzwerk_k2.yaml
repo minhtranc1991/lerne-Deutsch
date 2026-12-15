@@ -251,6 +251,49 @@ verbs:
   - {inf: haben, vi: "có", forms: [habe, hast, hat, haben, habt, haben], tag: konj_sein_haben}
 
 mcq:
+  # Übungsbuch K2 (3a): ghép vế câu
+  - {q: "Sophie arbeitet ___.", options: [am Wochenende, Fußball, Französisch, Spaghetti], answer: am Wochenende, tag: wortstellung}
+  - {q: "Betty liest ___.", options: [ein Buch von Daniel Kehlmann, Spaghetti, Fußball, am Wochenende], answer: ein Buch von Daniel Kehlmann, tag: wortstellung}
+  - {q: "Kaan und Sophie kochen ___.", options: [Spaghetti, Französisch, Fußball, am Wochenende], answer: Spaghetti, tag: wortstellung}
+  - {q: "Sophie spricht ___.", options: [Französisch, Spaghetti, Fußball, am Wochenende], answer: Französisch, tag: wortstellung}
+  - {q: "Peter spielt ___.", options: [Fußball, Französisch, Spaghetti, am Wochenende], answer: Fußball, tag: wortstellung}
+  # Übungsbuch K2 (3b): chủ ngữ số ít hay số nhiều
+  - {q: "Ich lese sehr gern. Ich liebe Bücher. Câu đúng cho một người đọc sách là:", options: ["Ich lese sehr gern. Ich liebe Bücher.", "Wir lesen sehr gern. Wir lieben Bücher."], answer: "Ich lese sehr gern. Ich liebe Bücher.", tag: konj_regular}
+  - {q: "Một cô gái nấu ăn, chỉ có một sở thích. Câu đúng:", options: ["Sie kocht gern. Sie hat nur ein Hobby: Kochen.", "Sie kochen gern. Sie haben nur ein Hobby: Kochen."], answer: "Sie kocht gern. Sie hat nur ein Hobby: Kochen.", tag: konj_regular}
+  - {q: "Một cô gái chơi bóng đá. Câu đúng:", options: ["Sie spielt gern Fußball und sie ist super!", "Er spielt gern Fußball und er ist super!"], answer: "Sie spielt gern Fußball und sie ist super!", tag: pronomen}
+  # Übungsbuch K2 (3c): chọn dạng động từ đúng
+  - {q: "Ich ___ gern.", options: [reist, reise], answer: reise, tag: konj_regular}
+  - {q: "Tom ___ nicht gern.", options: [kocht, kochen], answer: kocht, tag: konj_regular}
+  - {q: "Nina ___ sehr gern.", options: [singst, singt], answer: singt, tag: konj_regular}
+  - {q: "Wir ___ nicht gern.", options: [lese, lesen], answer: lesen, tag: konj_regular}
+  - {q: "Tom und Markus ___ gern.", options: [spielen, spielt], answer: spielen, tag: konj_regular}
+  - {q: "Und du? ___ du gern?", options: [Joggst, Joggt], answer: Joggst, tag: konj_regular}
+  - {q: "___ Sie gern, Frau Grams?", options: [Tanzen, Tanzt], answer: Tanzen, tag: konj_s_stem}
+  - {q: "___ ihr gern?", options: [Fotografierst, Fotografiert], answer: Fotografiert, tag: konj_regular}
+  # Übungsbuch K2 (7f): đọc hiểu, Text A: Amina Mazin
+  - {q: "Amina Mazin ist ___.", options: [Studentin, Lehrerin, Ärztin, Köchin], answer: Studentin, tag: funktion}
+  - {q: "Die Universität ist ___.", options: [sehr groß, im Kino, am Nachmittag, Studentin], answer: sehr groß, tag: funktion}
+  - {q: "Amina lernt ___.", options: [am Nachmittag, im Kino, sehr groß, Studentin], answer: am Nachmittag, tag: funktion}
+  - {q: "Amina arbeitet am Samstag ___.", options: [im Kino, am Nachmittag, sehr groß, Studentin], answer: im Kino, tag: funktion}
+  # Übungsbuch K2 (7f): Text C, Fabian Höflinger
+  - {q: "Was ist Fabian Höflinger von Beruf?", options: [Taxifahrer, Kellner, Arzt, Lehrer], answer: Taxifahrer, tag: funktion}
+  - {q: "Wo arbeitet Herr Höflinger?", options: [Bei „Taxi Zentral“, Im Krankenhaus, Im Restaurant, Am Freitag], answer: Bei „Taxi Zentral“, tag: funktion}
+  - {q: "Wie viele Kilometer fährt er?", options: [68.000 pro Jahr, Am Freitag, Bei „Taxi Zentral“, Taxifahrer], answer: 68.000 pro Jahr, tag: funktion}
+  - {q: "Wann hat er frei?", options: [Am Freitag, 68.000 pro Jahr, Bei „Taxi Zentral“, Taxifahrer], answer: Am Freitag, tag: funktion}
+  # Übungsbuch K2 (11a): der / das / die
+  - {q: "Mạo từ của Ärztin:", options: [der, die, das], answer: die, tag: artikel_gender}
+  - {q: "Mạo từ của Kino:", options: [der, die, das], answer: das, tag: artikel_gender}
+  - {q: "Mạo từ của Tag:", options: [der, die, das], answer: der, tag: artikel_gender}
+  - {q: "Mạo từ của Stunde:", options: [der, die, das], answer: die, tag: artikel_gender}
+  - {q: "Mạo từ của Schwimmbad:", options: [der, die, das], answer: das, tag: artikel_gender}
+  - {q: "Mạo từ của Student:", options: [der, die, das], answer: der, tag: artikel_gender}
+  - {q: "Mạo từ của Architekt:", options: [der, die, das], answer: der, tag: artikel_gender}
+  - {q: "Mạo từ của Restaurant:", options: [der, die, das], answer: das, tag: artikel_gender}
+  - {q: "Mạo từ của Schule:", options: [der, die, das], answer: die, tag: artikel_gender}
+  - {q: "Mạo từ của Jahr:", options: [der, die, das], answer: das, tag: artikel_gender}
+  - {q: "Mạo từ của Arbeit:", options: [der, die, das], answer: die, tag: artikel_gender}
+  - {q: "Mạo từ của Woche:", options: [der, die, das], answer: die, tag: artikel_gender}
+  - {q: "Mạo từ của Beruf:", options: [der, die, das], answer: der, tag: artikel_gender}
   # Übungsbuch K2 (7a): giống của danh từ
   - {q: "Welcher Artikel? ___ Zimmer", options: [das, der, die], answer: das, tag: artikel_gender}
   # Phản hồi lời mời
@@ -267,6 +310,28 @@ mcq:
   - {q: "Plural von das Schwimmbad:", options: [Schwimmbäder, Schwimmbade, Schwimmbads, Schwimmbaden], answer: Schwimmbäder, tag: plural}
 
 cloze:
+  # Übungsbuch K2 (2a): hỏi-đáp sở thích
+  - {text: "Schwimmen Sie gern? — Ja, ich ___ gern.", bank: [schwimme, schwimmst, schwimmen], answer: schwimme, tag: konj_regular}
+  - {text: "Tanzen Sie gern? — Ja, ich ___ sehr gern.", bank: [tanze, tanzt, tanzen], answer: tanze, tag: konj_s_stem}
+  - {text: "___ Sie gern? — Nein, ich koche nicht so gern.", bank: [Kochen, Kocht, Koche], answer: Kochen, tag: konj_regular}
+  - {text: "___ Sie gern Musik? — Ja, sehr gern.", bank: [Hören, Hört, Höre], answer: Hören, tag: konj_regular}
+  - {text: "___ Sie gern ins Kino? — Nein, nicht so gern.", bank: [Gehen, Geht, Gehe], answer: Gehen, tag: konj_regular}
+  # Übungsbuch K2 (3d): điền đuôi động từ, ở đây chọn cả dạng
+  - {text: "Julia ___ gern.", bank: [schwimmt, schwimmen, schwimme], answer: schwimmt, tag: konj_regular}
+  - {text: "Julia und Nina ___ gern.", bank: [joggen, joggt, jogge], answer: joggen, tag: konj_regular}
+  - {text: "Niklas ___ gern ins Kino.", bank: [geht, gehen, gehe], answer: geht, tag: konj_regular}
+  - {text: "Er ___ nicht gern.", bank: [tanzt, tanzen, tanze], answer: tanzt, tag: konj_s_stem}
+  - {text: "Nina und Niklas ___ gern Musik.", bank: [hören, hört, höre], answer: hören, tag: konj_regular}
+  - {text: "___ ihr gern? (fotografieren)", bank: [Fotografiert, Fotografieren, Fotografierst], answer: Fotografiert, tag: konj_regular}
+  - {text: "Ich ___ nicht. (singen)", bank: [singe, singt, singen], answer: singe, tag: konj_regular}
+  - {text: "Wir ___ viel. (lesen)", bank: [lesen, lest, lese], answer: lesen, tag: konj_stem_change}
+  - {text: "___ ihr gern? (kochen)", bank: [Kocht, Kochen, Kochst], answer: Kocht, tag: konj_regular}
+  - {text: "___ Sie gern, Herr Hansen? (reisen)", bank: [Reisen, Reist, Reise], answer: Reisen, tag: konj_regular}
+  # Übungsbuch K2 (7f): Text D (Magda Donat) và Text B (Leon Schöppe)
+  - {text: "Magda Donat ist ___. Sie arbeitet im Krankenhaus.", bank: [Ärztin, Zimmer, Wochenende], answer: Ärztin, tag: funktion}
+  - {text: "Magda Donat ist Ärztin. Sie arbeitet im ___.", bank: [Krankenhaus, Zimmer, Wochenende], answer: Krankenhaus, tag: funktion}
+  - {text: "Das Krankenhaus hat 480 ___. Ärzte arbeiten auch am Wochenende und nachts.", bank: [Zimmer, Ärztin, Wochenende], answer: Zimmer, tag: funktion}
+  - {text: "Ärzte arbeiten auch am ___ und nachts.", bank: [Wochenende, Zimmer, Krankenhaus], answer: Wochenende, tag: funktion}
   # Kapiteltest K2, Aufgabe 1 (theo tranh): chia động từ
   - {text: "Klaus Günther ___ gern. (kochen)", bank: [kocht, koche, kochst, kochen], answer: kocht, tag: konj_regular}
   - {text: "Astrid Svensson ___ gern Spanisch. (lesen)", bank: [liest, lese, lesen, lest], answer: liest, tag: konj_stem_change}
@@ -285,6 +350,26 @@ cloze:
   - {text: "Wir ___ am Sonntag ins Kino. (gehen)", bank: [gehen, geht, gehst, gehe], answer: gehen, tag: konj_regular}
 
 sentences:
+  # Übungsbuch K2 (3a, 3b, 3g, 5c)
+  - {de: "Sophie arbeitet am Wochenende.", vi: "Sophie làm việc vào cuối tuần."}
+  - {de: "Betty liest ein Buch von Daniel Kehlmann.", vi: "Betty đọc một cuốn sách của Daniel Kehlmann."}
+  - {de: "Kaan und Sophie kochen Spaghetti.", vi: "Kaan và Sophie nấu mì Ý."}
+  - {de: "Sophie spricht Französisch.", vi: "Sophie nói tiếng Pháp."}
+  - {de: "Peter spielt Fußball.", vi: "Peter chơi bóng đá."}
+  - {de: "Boris tanzt gern.", vi: "Boris thích nhảy."}
+  - {de: "Eva liest nicht so gern.", vi: "Eva không thích đọc lắm."}
+  - {de: "Nina arbeitet morgen.", vi: "Ngày mai Nina làm việc."}
+  - {de: "Eva und Nina reisen gern.", vi: "Eva và Nina thích đi du lịch."}
+  - {de: "Eva spricht gut Deutsch.", vi: "Eva nói tiếng Đức giỏi."}
+  - {de: "Boris kocht nicht gern.", vi: "Boris không thích nấu ăn."}
+  - {de: "Gehen wir am Montag ins Schwimmbad?", vi: "Thứ Hai mình đi bể bơi nhé?"}
+  - {de: "Am Montag? Das geht leider nicht.", vi: "Thứ Hai à? Tiếc là không được."}
+  - {de: "Gehen wir ins Theater?", vi: "Mình đi xem kịch nhé?"}
+  - {de: "Am Samstag? Ja, super.", vi: "Thứ Bảy à? Được, tuyệt."}
+  - {de: "Leon Schöppe ist Kellner von Beruf.", vi: "Leon Schöppe làm nghề phục vụ bàn."}
+  - {de: "Er arbeitet in zwei Restaurants.", vi: "Anh ấy làm việc ở hai nhà hàng."}
+  - {de: "Er hat am Montag und am Dienstag frei.", vi: "Anh ấy được nghỉ vào thứ Hai và thứ Ba."}
+  - {de: "Er arbeitet am Abend und am Wochenende.", vi: "Anh ấy làm việc buổi tối và cuối tuần."}
   # Übungsbuch K2 (5d, 9f, 4c) và Kapiteltest K2
   - {de: "Lernt ihr am Mittwoch Deutsch?", vi: "Các bạn học tiếng Đức vào thứ tư à?"}
   - {de: "Kochst du am Donnerstag Spaghetti?", vi: "Thứ năm bạn nấu mì Ý à?"}
@@ -307,6 +392,61 @@ sentences:
   - {de: "Ich habe pro Woche vierundzwanzig Stunden Seminare und Kurse.", vi: "Mỗi tuần tôi có hai mươi bốn giờ seminar và khóa học."}
 
 qa:
+  # Übungsbuch K2 (8a, 8b): số nhiều
+  - {prompt: "Số nhiều của **der Schlüssel**", answer: ["die Schlüssel"], tag: plural}
+  - {prompt: "Số nhiều của **der Taxifahrer**", answer: ["die Taxifahrer"], tag: plural}
+  - {prompt: "Số nhiều của **das Zimmer**", answer: ["die Zimmer"], tag: plural}
+  - {prompt: "Số nhiều của **der Beruf**", answer: ["die Berufe"], tag: plural}
+  - {prompt: "Số nhiều của **der Arzt**", answer: ["die Ärzte"], tag: plural}
+  - {prompt: "Số nhiều của **der Tag**", answer: ["die Tage"], tag: plural}
+  - {prompt: "Số nhiều của **das Kino**", answer: ["die Kinos"], tag: plural}
+  - {prompt: "Số nhiều của **das Café**", answer: ["die Cafés"], tag: plural}
+  - {prompt: "Số nhiều của **das Restaurant**", answer: ["die Restaurants"], tag: plural}
+  - {prompt: "Số nhiều của **die Woche**", answer: ["die Wochen"], tag: plural}
+  - {prompt: "Số nhiều của **die Stunde**", answer: ["die Stunden"], tag: plural}
+  - {prompt: "Số nhiều của **die Tablette**", answer: ["die Tabletten"], tag: plural}
+  - {prompt: "Số nhiều của **das Wort**", answer: ["die Wörter"], tag: plural}
+  - {prompt: "Số nhiều của **das Buch**", answer: ["die Bücher"], tag: plural}
+  - {prompt: "Số nhiều của **das Haus**", answer: ["die Häuser"], tag: plural}
+  - {prompt: "Số nhiều của **der Stift**", answer: ["die Stifte"], tag: plural}
+  - {prompt: "Số nhiều của **der Kurs**", answer: ["die Kurse"], tag: plural}
+  - {prompt: "Số nhiều của **das Glas**", answer: ["die Gläser"], tag: plural}
+  - {prompt: "Số nhiều của **das Jahr**", answer: ["die Jahre"], tag: plural}
+  - {prompt: "Số nhiều của **die Straße**", answer: ["die Straßen"], tag: plural}
+  - {prompt: "Số nhiều của **das Schwimmbad**", answer: ["die Schwimmbäder"], tag: plural}
+  - {prompt: "Số nhiều của **der Kilometer**", answer: ["die Kilometer"], tag: plural}
+  # Übungsbuch K2 (9c): nghề nghiệp nam / nữ
+  - {prompt: "Dạng nữ của **der Arzt**", answer: ["die Ärztin"], tag: artikel_gender}
+  - {prompt: "Dạng nữ của **der Student**", answer: ["die Studentin"], tag: artikel_gender}
+  - {prompt: "Dạng nữ của **der Koch**", answer: ["die Köchin"], tag: artikel_gender}
+  - {prompt: "Dạng nữ của **der Lehrer**", answer: ["die Lehrerin"], tag: artikel_gender}
+  - {prompt: "Dạng nam của **die Kellnerin**", answer: ["der Kellner"], tag: artikel_gender}
+  - {prompt: "Dạng nữ của **der Verkäufer**", answer: ["die Verkäuferin"], tag: artikel_gender}
+  - {prompt: "Dạng nam của **die Polizistin**", answer: ["der Polizist"], tag: artikel_gender}
+  - {prompt: "Dạng nữ của **der Architekt**", answer: ["die Architektin"], tag: artikel_gender}
+  # Übungsbuch K2 (6): từ nào cùng nhóm, mạo từ của danh từ
+  - {prompt: "Mạo từ + danh từ: **Schlüssel**", answer: ["der Schlüssel"], tag: artikel_gender}
+  - {prompt: "Mạo từ + danh từ: **Computer**", answer: ["der Computer"], tag: artikel_gender}
+  - {prompt: "Mạo từ + danh từ: **Spritze**", answer: ["die Spritze"], tag: artikel_gender}
+  - {prompt: "Mạo từ + danh từ: **Medikament**", answer: ["das Medikament"], tag: artikel_gender}
+  - {prompt: "Mạo từ + danh từ: **Rechnung**", answer: ["die Rechnung"], tag: artikel_gender}
+  - {prompt: "Mạo từ + danh từ: **Geld**", answer: ["das Geld"], tag: artikel_gender}
+  # Übungsbuch K2 (3g): sắp xếp từ thành câu, gõ cả câu
+  - {prompt: "Sắp xếp thành câu: **Eva / nicht so gern / lesen**", answer: ["Eva liest nicht so gern."], tag: wortstellung}
+  - {prompt: "Sắp xếp thành câu: **Nina / morgen / arbeiten**", answer: ["Nina arbeitet morgen."], tag: wortstellung}
+  - {prompt: "Sắp xếp thành câu: **Eva und Nina / gern / reisen**", answer: ["Eva und Nina reisen gern."], tag: wortstellung}
+  - {prompt: "Sắp xếp thành câu: **Eva / sprechen / gut / Deutsch**", answer: ["Eva spricht gut Deutsch."], tag: wortstellung}
+  - {prompt: "Sắp xếp thành câu: **Boris / nicht gern / kochen**", answer: ["Boris kocht nicht gern."], tag: wortstellung}
+  # Übungsbuch K2 (3e): bảng chia động từ
+  - {prompt: "Chia **lesen** với du", answer: ["liest", "du liest"], tag: konj_stem_change}
+  - {prompt: "Chia **lesen** với ihr", answer: ["lest", "ihr lest"], tag: konj_stem_change}
+  - {prompt: "Chia **sprechen** với ich", answer: ["spreche", "ich spreche"], tag: konj_stem_change}
+  - {prompt: "Chia **sprechen** với du", answer: ["sprichst", "du sprichst"], tag: konj_stem_change}
+  - {prompt: "Chia **sprechen** với ihr", answer: ["sprecht", "ihr sprecht"], tag: konj_stem_change}
+  - {prompt: "Chia **arbeiten** với du", answer: ["arbeitest", "du arbeitest"], tag: konj_t_d_stem}
+  - {prompt: "Chia **arbeiten** với er/sie", answer: ["arbeitet", "er arbeitet", "sie arbeitet"], tag: konj_t_d_stem}
+  # Übungsbuch K2 (7f): đọc hiểu, Text B sửa lỗi
+  - {prompt: "Sửa lỗi sai. Leon Schöppe ist ~~Taxifahrer~~ von Beruf. Nghề đúng (gõ một từ):", answer: ["Kellner"], tag: funktion}
   # Kapiteltest K2, Aufgabe 2
   - {prompt: "Viết tiếp: **Montag, ...** (6 ngày còn lại, cách nhau bằng dấu phẩy)", answer: ["Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag"], tag: tage}
   # Kapiteltest K2, Aufgabe 3: Artikel + Plural (dạng "der Tag, die Tage")
@@ -342,3 +482,135 @@ qa:
   - {prompt: "Viết bằng chữ: **76**", answer: ["sechsundsiebzig"], tag: zahlen}
   - {prompt: "Viết bằng chữ: **94**", answer: ["vierundneunzig"], tag: zahlen}
   - {prompt: "Viết bằng chữ: **100**", answer: ["hundert", "einhundert"], tag: zahlen}
+
+# ---- Dạng bài mới theo kiểu Übungsbuch: nối cột, hộp từ, xếp nhóm, hội thoại, đọc hiểu ----
+# Các đoạn trong `reads` là bản tóm tắt viết lại theo đáp án Übungsbuch (7f), không phải nguyên văn Kursbuch.
+pairs:
+  - title: "Ordnen Sie zu: Wer macht was? (Übungsbuch K2 3a)"
+    tag: wortstellung
+    items:
+      - ["Sophie arbeitet", "am Wochenende."]
+      - ["Betty liest", "ein Buch von Daniel Kehlmann."]
+      - ["Kaan und Sophie kochen", "Spaghetti."]
+      - ["Sophie spricht", "Französisch."]
+      - ["Peter spielt", "Fußball."]
+  - title: "Ordnen Sie zu: Amina Mazin (Übungsbuch K2 7f, Text A)"
+    tag: lesen
+    items:
+      - ["Amina Mazin ist", "Studentin."]
+      - ["Die Universität ist", "sehr groß."]
+      - ["Sie lernt", "am Nachmittag."]
+      - ["Sie arbeitet am Samstag", "im Kino."]
+  - title: "Ordnen Sie zu: Fragen und Antworten (Übungsbuch K2 7f, Text C)"
+    tag: lesen
+    items:
+      - ["Was ist Fabian Höflinger von Beruf?", "Taxifahrer."]
+      - ["Wo arbeitet Herr Höflinger?", "Bei „Taxi Zentral“."]
+      - ["Wie viele Kilometer fährt er?", "68.000 pro Jahr."]
+      - ["Wann hat er frei?", "Am Freitag."]
+  - title: "Ordnen Sie zu: Abkürzung und Wochentag"
+    tag: tage
+    items:
+      - ["Mo", "Montag"]
+      - ["Di", "Dienstag"]
+      - ["Mi", "Mittwoch"]
+      - ["Do", "Donnerstag"]
+      - ["Fr", "Freitag"]
+      - ["Sa", "Samstag"]
+      - ["So", "Sonntag"]
+  - title: "Ordnen Sie zu: Beruf und Arbeitsort"
+    tag: vocab
+    items:
+      - ["der Arzt", "das Krankenhaus"]
+      - ["der Kellner", "das Restaurant"]
+      - ["die Lehrerin", "die Schule"]
+      - ["der Student", "die Universität"]
+      - ["der Taxifahrer", "das Taxi"]
+
+texts:
+  - title: "Ergänzen Sie (Übungsbuch K2 7f, Text D)"
+    tag: lesen
+    text: "Magda Donat ist ___.  Sie arbeitet im ___.  Das Krankenhaus hat 480 ___.  Ärzte arbeiten auch am ___ und nachts."
+    bank: ["Zimmer", "Wochenende", "Ärztin", "Krankenhaus"]
+    answers: ["Ärztin", "Krankenhaus", "Zimmer", "Wochenende"]
+
+sorts:
+  - title: "Arbeitstage oder Wochenende? (Übungsbuch K2 4b)"
+    tag: tage
+    cats: ["Arbeitstag", "Wochenende"]
+    items: {"Montag": "Arbeitstag", "Dienstag": "Arbeitstag", "Mittwoch": "Arbeitstag", "Donnerstag": "Arbeitstag", "Freitag": "Arbeitstag", "Samstag": "Wochenende", "Sonntag": "Wochenende"}
+  - title: "der, das oder die? (Übungsbuch K2 7a)"
+    tag: artikel_gender
+    cats: ["der", "das", "die"]
+    items: {"Arzt": "der", "Kurs": "der", "Tag": "der", "Zimmer": "das", "Jahr": "das", "Kino": "das", "Studentin": "die", "Stunde": "die", "Woche": "die"}
+
+dialogs:
+  - title: "Gehen wir ins Schwimmbad? (Übungsbuch K2 5c, Dialog A)"
+    tag: dialog
+    lines:
+      - "Gehen wir am Montag ins Schwimmbad?"
+      - "Am Montag? Das geht leider nicht. Am Dienstag?"
+      - "Ja, das geht."
+      - "Super."
+  - title: "Gehen wir ins Theater? (Übungsbuch K2 5c, Dialog B)"
+    tag: dialog
+    lines:
+      - "Gehen wir ins Theater?"
+      - "Ja, gern. Wann?"
+      - "Am Freitag?"
+      - "Am Freitag? Das geht leider nicht."
+      - "Am Samstag?"
+      - "Ja, super."
+
+reads:
+  - title: "Text A: Amina Mazin"
+    tag: lesen
+    text: "Amina Mazin ist Studentin. Die Universität ist sehr groß. Sie lernt am Nachmittag. Am Samstag arbeitet sie im Kino."
+    statements:
+      - {s: "Amina Mazin ist Studentin.", ok: true}
+      - {s: "Die Universität ist sehr klein.", ok: false, fix: "Richtig: Die Universität ist sehr groß."}
+      - {s: "Sie lernt am Nachmittag.", ok: true}
+      - {s: "Sie arbeitet am Sonntag im Kino.", ok: false, fix: "Richtig: Sie arbeitet am Samstag im Kino."}
+  - title: "Text B: Leon Schöppe"
+    tag: lesen
+    text: "Leon Schöppe ist Kellner von Beruf. Er arbeitet in zwei Restaurants. Er hat am Montag und am Dienstag frei. Am Abend und am Wochenende arbeitet er."
+    statements:
+      - {s: "Leon Schöppe ist Taxifahrer von Beruf.", ok: false, fix: "Richtig: Leon Schöppe ist Kellner."}
+      - {s: "Er arbeitet in drei Restaurants.", ok: false, fix: "Richtig: Er arbeitet in zwei Restaurants."}
+      - {s: "Er hat am Abend und am Wochenende frei.", ok: false, fix: "Richtig: Er hat am Montag und am Dienstag frei."}
+      - {s: "Er arbeitet am Montag und am Dienstag.", ok: false, fix: "Richtig: Am Montag und am Dienstag hat er frei; er arbeitet am Abend und am Wochenende."}
+      - {s: "Er arbeitet am Wochenende.", ok: true}
+  - title: "Text C: Fabian Höflinger"
+    tag: lesen
+    text: "Fabian Höflinger ist Taxifahrer. Er arbeitet bei „Taxi Zentral“. Er fährt 68.000 Kilometer pro Jahr. Am Freitag hat er frei."
+    statements:
+      - {s: "Fabian Höflinger ist Taxifahrer.", ok: true}
+      - {s: "Er arbeitet bei „Taxi Zentral“.", ok: true}
+      - {s: "Er fährt 68.000 Kilometer pro Monat.", ok: false, fix: "Richtig: 68.000 Kilometer pro Jahr."}
+      - {s: "Er hat am Samstag frei.", ok: false, fix: "Richtig: Er hat am Freitag frei."}
+  - title: "Text D: Magda Donat"
+    tag: lesen
+    text: "Magda Donat ist Ärztin. Sie arbeitet im Krankenhaus. Das Krankenhaus hat 480 Zimmer. Ärzte arbeiten auch am Wochenende und nachts."
+    statements:
+      - {s: "Magda Donat ist Lehrerin.", ok: false, fix: "Richtig: Magda Donat ist Ärztin."}
+      - {s: "Sie arbeitet im Krankenhaus.", ok: true}
+      - {s: "Das Krankenhaus hat 380 Zimmer.", ok: false, fix: "Richtig: 480 Zimmer."}
+      - {s: "Ärzte arbeiten auch nachts.", ok: true}
+
+writes:
+  - title: "Mein Tag"
+    tag: schreiben
+    prompt: "Viết 5–6 câu về một ngày làm việc của bạn: giờ giấc (um … Uhr), ít nhất một động từ tách (aufstehen, einkaufen, anrufen…)."
+    checks:
+      - {label: "Giờ giấc (um … Uhr)", any: ['\bum \d{1,2}([.:]\d\d)? Uhr\b', '\bum (ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf) Uhr\b']}
+      - {label: "Động từ tách (… auf / ein / an / mit)", any: ['\b(stehe|steht|stehen)\b.*\bauf\b', '\b(kaufe|kauft)\b.*\bein\b', '\b(rufe|ruft)\b.*\ban\b', '\b(fange|fängt)\b.*\ban\b', '\b(komme|kommt)\b.*\bmit\b']}
+      - {label: "Thứ trong tuần (am Montag…)", any: ['\bam (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\b', '\bjeden (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|tag)\b']}
+    sample: "Am Montag stehe ich um 6 Uhr auf. Um 7 Uhr frühstücke ich und um 8 Uhr fange ich die Arbeit an. Um 17 Uhr kaufe ich im Supermarkt ein."
+  - title: "Mein Wochenende"
+    tag: schreiben
+    prompt: "Viết 4–5 câu về cuối tuần của bạn: am Samstag / am Sonntag, giờ giấc, hai hoạt động."
+    checks:
+      - {label: "Am Samstag / am Sonntag / am Wochenende", any: ['\bam (samstag|sonntag|wochenende)\b']}
+      - {label: "Giờ giấc (um … Uhr)", any: ['\bum \d{1,2}([.:]\d\d)? Uhr\b', '\bum (ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf) Uhr\b']}
+      - {label: "Trật tự từ: động từ ở vị trí 2 sau am …", any: ['\bam (samstag|sonntag|wochenende) (stehe|schlafe|gehe|fahre|koche|besuche|spiele|treffe|kaufe|lerne|mache|habe|bin|arbeite|sehe|lese|höre)\b']}
+    sample: "Am Samstag schlafe ich lange. Um 11 Uhr frühstücke ich mit meiner Familie. Am Sonntag besuche ich Freunde und wir spielen Fußball."

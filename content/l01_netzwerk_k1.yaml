@@ -179,6 +179,38 @@ verbs:
   - {inf: schreiben, vi: "viết", forms: [schreibe, schreibst, schreibt, schreiben, schreibt, schreiben], tag: konj_regular}
 
 mcq:
+  # Übungsbuch K1 (4a): ghép câu hỏi - câu trả lời
+  - {q: "Wie heißen Sie? —", options: [Mein Name ist Victoria Kunze., "Aus Irland. Und Sie?", "In Stuttgart. Und Sie?", Englisch und Deutsch.], answer: Mein Name ist Victoria Kunze., tag: fragewort}
+  - {q: "Woher kommen Sie? —", options: ["Aus Irland. Und Sie?", Mein Name ist Victoria Kunze., "In Stuttgart. Und Sie?", Englisch und Deutsch.], answer: "Aus Irland. Und Sie?", tag: fragewort}
+  - {q: "Wo wohnen Sie? —", options: ["In Stuttgart. Und Sie?", "Aus Irland. Und Sie?", Emilia., Englisch und Deutsch.], answer: "In Stuttgart. Und Sie?", tag: fragewort}
+  - {q: "Welche Sprachen sprechen Sie? —", options: [Englisch und Deutsch., "In Stuttgart. Und Sie?", Emilia., "Aus Brasilien. Und du?"], answer: Englisch und Deutsch., tag: fragewort}
+  - {q: "Wer bist du? —", options: [Emilia., "Aus Brasilien. Und du?", "In Berlin. Und du?", Englisch und Deutsch.], answer: Emilia., tag: fragewort}
+  - {q: "Woher kommst du? —", options: ["Aus Brasilien. Und du?", Emilia., "In Berlin. Und du?", Englisch und Deutsch.], answer: "Aus Brasilien. Und du?", tag: fragewort}
+  - {q: "Wo wohnst du? —", options: ["In Berlin. Und du?", "Aus Brasilien. Und du?", Emilia., Englisch und Deutsch.], answer: "In Berlin. Und du?", tag: fragewort}
+  # Übungsbuch K1 (2c): hội thoại làm quen
+  - {q: "Hallo, ich heiße Nina. Wie ___ du?", options: [heißt, heiße, heißen, bist], answer: heißt, tag: konj_regular}
+  - {q: "Ich bin Julia. Und wer ___ du?", options: [bist, bin, ist, sind], answer: bist, tag: konj_sein_haben}
+  - {q: "Hallo Klara! Wie ___?", options: [geht's, heißt, bist, kommst], answer: geht's, tag: begruessung}
+  - {q: "Wie geht's? — Danke, ___. Und dir?", options: [gut, du, Sie, wo], answer: gut, tag: begruessung}
+  - {q: "Und dir? — ___ gut, danke!", options: [Auch, Wer, Wo, Wie], answer: Auch, tag: begruessung}
+  # Übungsbuch K1 (3a): chào theo thời điểm
+  - {q: "8:10 sáng, bạn vào lớp và chào:", options: [Guten Morgen!, Guten Tag!, Guten Abend!, Gute Nacht!], answer: Guten Morgen!, tag: begruessung}
+  - {q: "13:20 chiều, bạn vào cửa hàng và chào:", options: [Guten Tag!, Guten Morgen!, Guten Abend!, Gute Nacht!], answer: Guten Tag!, tag: begruessung}
+  - {q: "19:30 tối, bạn đến rạp phim và chào:", options: [Guten Abend!, Guten Tag!, Guten Morgen!, Gute Nacht!], answer: Guten Abend!, tag: begruessung}
+  - {q: "23:40, trước khi đi ngủ bạn nói:", options: [Gute Nacht!, Guten Abend!, Guten Tag!, Guten Morgen!], answer: Gute Nacht!, tag: begruessung}
+  - {q: "Chào tạm biệt trang trọng khi rời cửa hàng:", options: [Auf Wiedersehen!, Guten Tag!, Hallo!, Gute Nacht!], answer: Auf Wiedersehen!, tag: begruessung}
+  - {q: "Chào tạm biệt thân mật với bạn bè:", options: [Ciao!, Guten Tag!, Guten Abend!, Danke!], answer: Ciao!, tag: begruessung}
+  # Übungsbuch K1 (4e, 5d): heißen / wohnen / kommen / sein
+  - {q: "Ich ___ Pia und ich ___ aus Hamburg.", options: ["heiße; komme", "heißt; kommt", "heiße; kommen", "heißen; komme"], answer: "heiße; komme", tag: konj_regular}
+  - {q: "Hamburg ___ in Deutschland.", options: [ist, bin, sind, bist], answer: ist, tag: konj_sein_haben}
+  - {q: "Wo ___ du? — Ich ___ in Zürich.", options: ["wohnst; wohne", "wohnt; wohne", "wohnst; wohnen", "wohnen; wohnt"], answer: "wohnst; wohne", tag: konj_regular}
+  - {q: "Wer ___ Sie? — Mein Name ___ Nina Weber.", options: ["sind; ist", "bist; bin", "ist; sind", "sind; bin"], answer: "sind; ist", tag: konj_sein_haben}
+  - {q: "Woher ___ Sie, Frau Weber?", options: [kommen, kommst, komme, kommt], answer: kommen, tag: konj_regular}
+  - {q: "Ich heiße Beate Kutschera. Und wie ___ Sie?", options: [heißen, heißt, heiße, bist], answer: heißen, tag: konj_regular}
+  - {q: "Mein Name ___ Emma Reiter.", options: [ist, bin, bist, sind], answer: ist, tag: konj_sein_haben}
+  - {q: "Ich ___ in Berlin. Und wo wohnst du?", options: [wohne, wohnst, wohnt, wohnen], answer: wohne, tag: konj_regular}
+  - {q: "Woher kommen Sie? Aus England? — Nein, ich ___ aus Australien.", options: [komme, kommst, kommt, kommen], answer: komme, tag: konj_regular}
+  - {q: "Das ist Fabio. Er ___ aus Italien. Und wo ___ er? In Frankfurt.", options: ["kommt; wohnt", "kommst; wohnst", "komme; wohne", "kommen; wohnen"], answer: "kommt; wohnt", tag: konj_regular}
   # Kapiteltest K1, Aufgabe 4: aus + den/der/dem hoặc không mạo từ
   - {q: "Ich komme ___ USA. Und Sie?", options: ["aus den", "aus der", "aus dem", "aus"], answer: "aus den", tag: praeposition}
   - {q: "Ich komme ___ Libanon.", options: ["aus der", "aus dem", "aus den", "aus"], answer: "aus dem", tag: praeposition}
@@ -201,6 +233,23 @@ mcq:
   - {q: "Wir ___ aus Deutschland. (kommen)", options: [kommen, kommt, kommst, komme], answer: kommen, tag: konj_regular}
 
 cloze:
+  # Übungsbuch K1 (2c)
+  - {text: "Ich bin Julia. Und wer ___ du? — Ich bin Klara.", bank: [bist, bin, ist], answer: bist, tag: konj_sein_haben}
+  - {text: "Entschuldigung, wie ___ du? — Klara.", bank: [heißt, heiße, heißen], answer: heißt, tag: konj_regular}
+  - {text: "Hallo Klara! Wie ___? — Danke, gut. Und dir?", bank: [geht's, heißt, bist], answer: geht's, tag: begruessung}
+  # Übungsbuch K1 (4d, 5d): chia heißen / wohnen / kommen / sein
+  - {text: "Er/sie ___ in Innsbruck. (wohnen)", bank: [wohnt, wohne, wohnst, wohnen], answer: wohnt, tag: konj_regular}
+  - {text: "Du ___ aus Spanien. (kommen)", bank: [kommst, komme, kommt, kommen], answer: kommst, tag: konj_regular}
+  - {text: "Sie (Plural) ___ Julia und Klara. (heißen)", bank: [heißen, heißt, heiße, heißst], answer: heißen, tag: konj_regular}
+  - {text: "Wir ___ aus Deutschland. (sein)", bank: [sind, bin, ist, seid], answer: sind, tag: konj_sein_haben}
+  - {text: "Du ___ Emma. (sein)", bank: [bist, bin, ist, sind], answer: bist, tag: konj_sein_haben}
+  - {text: "Ich ___ in Berlin. Und wo wohnst du? (wohnen)", bank: [wohne, wohnst, wohnt], answer: wohne, tag: konj_regular}
+  - {text: "Woher ___ Sie? Aus England? (kommen)", bank: [kommen, kommt, kommst], answer: kommen, tag: konj_regular}
+  - {text: "Das ist Fabio. Er ___ aus Italien. (kommen)", bank: [kommt, kommst, komme], answer: kommt, tag: konj_regular}
+  - {text: "Und wo ___ er? — In Frankfurt. (wohnen)", bank: [wohnt, wohnst, wohnen], answer: wohnt, tag: konj_regular}
+  # Übungsbuch K1 (4c): đại từ
+  - {text: "Niko kommt aus Österreich. ___ wohnt in Innsbruck.", bank: [Er, Sie, Du, Ich], answer: Er, tag: pronomen}
+  - {text: "Das ist Vanessa. ___ kommt aus Deutschland, aus Bonn.", bank: [Sie, Er, Du, Ich], answer: Sie, tag: pronomen}
   # Kapiteltest K1, Aufgabe 3
   - {text: "Mein Name ist Bauer. Und wer ___ Sie?", bank: [bin, bist, ist, sind], answer: sind, tag: konj_sein_haben}
   - {text: "Tufong Thrang. Ich ___ aus Vietnam. Und Sie?", bank: [komme, kommst, kommt, kommen], answer: komme, tag: konj_regular}
@@ -235,6 +284,29 @@ sentences:
   - {de: "Sehr gut, danke. Und dir?", vi: "Rất tốt, cảm ơn. Còn bạn?"}
 
 qa:
+  # Übungsbuch K1 (5c): viết câu hỏi với du cho câu trả lời
+  - {prompt: "Viết câu hỏi (du) cho câu trả lời **Fabio.**", answer: ["Wie heißt du?"], tag: fragewort}
+  - {prompt: "Viết câu hỏi (du) cho câu trả lời **Aus Rom.**", answer: ["Woher kommst du?"], tag: fragewort}
+  - {prompt: "Viết câu hỏi (du) cho câu trả lời **In Frankfurt.**", answer: ["Wo wohnst du?"], tag: fragewort}
+  # Übungsbuch K1 (4d): bảng chia động từ
+  - {prompt: "Chia **heißen** với du", answer: ["heißt", "du heißt"], tag: konj_s_stem}
+  - {prompt: "Chia **heißen** với sie/Sie (số nhiều)", answer: ["heißen", "sie heißen", "Sie heißen"], tag: konj_s_stem}
+  - {prompt: "Chia **wohnen** với du", answer: ["wohnst", "du wohnst"], tag: konj_regular}
+  - {prompt: "Chia **wohnen** với er/sie", answer: ["wohnt", "er wohnt", "sie wohnt"], tag: konj_regular}
+  - {prompt: "Chia **kommen** với ich", answer: ["komme", "ich komme"], tag: konj_regular}
+  - {prompt: "Chia **kommen** với sie/Sie (số nhiều)", answer: ["kommen", "sie kommen", "Sie kommen"], tag: konj_regular}
+  - {prompt: "Chia **sein** với ich", answer: ["bin", "ich bin"], tag: konj_sein_haben}
+  - {prompt: "Chia **sein** với du", answer: ["bist", "du bist"], tag: konj_sein_haben}
+  - {prompt: "Chia **sein** với er/sie", answer: ["ist", "er ist", "sie ist"], tag: konj_sein_haben}
+  # Übungsbuch K1 (6b): số
+  - {prompt: "Viết số bằng chữ: **3**", answer: ["drei"], tag: zahlen}
+  - {prompt: "Viết số bằng chữ: **8**", answer: ["acht"], tag: zahlen}
+  - {prompt: "Viết số bằng chữ: **14**", answer: ["vierzehn"], tag: zahlen}
+  - {prompt: "Viết số bằng chữ: **20**", answer: ["zwanzig"], tag: zahlen}
+  - {prompt: "Viết bằng chữ số: **elf**", answer: ["11"], tag: zahlen}
+  - {prompt: "Viết bằng chữ số: **sechs**", answer: ["6"], tag: zahlen}
+  - {prompt: "Viết bằng chữ số: **siebzehn**", answer: ["17"], tag: zahlen}
+  - {prompt: "Viết bằng chữ số: **null**", answer: ["0"], tag: zahlen}
   # Kapiteltest K1, Aufgabe 2: nghe/đọc đánh vần rồi viết số điện thoại hay e-mail
   - {prompt: "Viết số điện thoại (viết liền hoặc tách bằng dấu -, không dấu cách): **Null, eins, fünf, neun, acht, sechs, eins, null, vier, drei**", answer: ["0159861043"], tag: zahlen}
   - {prompt: "Viết số điện thoại (viết liền hoặc tách bằng dấu -, không dấu cách): **Null, acht, neun, zwanzig, zwölf, siebzehn, null**", answer: ["0892012170"], tag: zahlen}
@@ -253,3 +325,86 @@ qa:
   - {prompt: "Chia **sein**: du ___", answer: ["bist"], tag: konj_sein_haben}
   - {prompt: "Chia **sein**: wir ___", answer: ["sind"], tag: konj_sein_haben}
   - {prompt: "Chia **sein**: ihr ___", answer: ["seid"], tag: konj_sein_haben}
+
+# ---- Dạng bài mới theo kiểu Übungsbuch: nối cột, hộp từ, hội thoại ----
+pairs:
+  - title: "Ordnen Sie zu: Fragen und Antworten (Übungsbuch K1 4a)"
+    tag: fragewort
+    items:
+      - ["Wie heißen Sie?", "Mein Name ist Victoria Kunze."]
+      - ["Woher kommen Sie?", "Aus Irland. Und Sie?"]
+      - ["Wo wohnen Sie?", "In Stuttgart. Und Sie?"]
+      - ["Welche Sprachen sprechen Sie?", "Englisch und Deutsch."]
+      - ["Wer bist du?", "Emilia."]
+      - ["Woher kommst du?", "Aus Brasilien. Und du?"]
+      - ["Wo wohnst du?", "In Berlin. Und du?"]
+  - title: "Ordnen Sie zu: Uhrzeit und Gruß (Übungsbuch K1 3a)"
+    tag: begruessung
+    items:
+      - ["8:10 Uhr", "Guten Morgen!"]
+      - ["13:20 Uhr", "Guten Tag!"]
+      - ["19:30 Uhr", "Guten Abend!"]
+      - ["23:40 Uhr", "Gute Nacht!"]
+  - title: "Ordnen Sie zu: Land und Sprache"
+    tag: vocab
+    items:
+      - ["Deutschland", "Deutsch"]
+      - ["Frankreich", "Französisch"]
+      - ["Italien", "Italienisch"]
+      - ["Spanien", "Spanisch"]
+      - ["Polen", "Polnisch"]
+      - ["Portugal", "Portugiesisch"]
+      - ["Griechenland", "Griechisch"]
+
+texts:
+  - title: "Wer? Wie? Wo? Woher? Ergänzen Sie (Übungsbuch K1 4b)"
+    tag: fragewort
+    text: "Ich bin Emma Reiter. Und ___ sind Sie? — Ich bin Beate Kutschera.  Ich wohne in Salzburg. ___ wohnen Sie? — Auch in Salzburg.  Ich bin Peter. ___ heißt du? — Michaela.  ___ kommst du? — Ich komme aus Deutschland."
+    bank: ["wer", "Wo", "Wie", "Woher"]
+    answers: ["wer", "Wo", "Wie", "Woher"]
+  - title: "ich, du, er, sie oder Sie? Ergänzen Sie (Übungsbuch K1 4c)"
+    tag: pronomen
+    text: "Niko kommt aus Österreich. ___ wohnt in Innsbruck.  Wie heißt ___? — ___ heiße Maria.  Das ist Vanessa. ___ kommt aus Deutschland, aus Bonn.  Wo wohnen ___? — In Bern."
+    bank: ["Er", "du", "Ich", "Sie", "Wir"]
+    answers: ["Er", "du", "Ich", "Sie", "Sie"]
+  - title: "Ergänzen Sie die Verben (Übungsbuch K1 5d)"
+    tag: konj_regular
+    text: "Ich heiße Beate Kutschera. Und wie ___ Sie? — Mein Name ___ Emma Reiter.  Ich ___ in Berlin. Und wo ___ du? — In Salzburg.  Woher ___ Sie? Aus England? — Nein, ich ___ aus Australien.  Das ist Fabio. Er ___ aus Italien. Und wo ___ er? — In Frankfurt."
+    bank: ["heißen", "ist", "wohne", "wohnst", "kommen", "komme", "kommt", "wohnt", "bin"]
+    answers: ["heißen", "ist", "wohne", "wohnst", "kommen", "komme", "kommt", "wohnt"]
+
+dialogs:
+  - title: "Hallo, ich heiße Valentin (Übungsbuch K1 2b, Dialog 1)"
+    tag: dialog
+    lines:
+      - "Hallo, ich heiße Valentin. Und wer bist du?"
+      - "Hallo, Valentin, ich bin Kilian."
+      - "Entschuldigung. Wie heißt du?"
+      - "Kilian."
+  - title: "Hallo Conny! (Übungsbuch K1 2b, Dialog 2)"
+    tag: dialog
+    lines:
+      - "Hallo Conny!"
+      - "Hallo Jakob! Wie geht's?"
+      - "Sehr gut, danke. Und dir?"
+      - "Auch gut, danke."
+
+writes:
+  - title: "Stellen Sie sich vor"
+    tag: schreiben
+    prompt: "Viết 4–5 câu giới thiệu bản thân: tên, quê quán, nơi ở, ngôn ngữ bạn nói."
+    checks:
+      - {label: "Tên (ich heiße / ich bin)", any: ['\bich (heiße|bin)\b']}
+      - {label: "Quê quán (komme aus)", any: ['\bkomme aus\b']}
+      - {label: "Nơi ở (wohne in)", any: ['\bwohne in\b']}
+      - {label: "Ngôn ngữ (sprechen)", any: ['\bsprech\w*\b']}
+    sample: "Hallo, ich heiße Minh. Ich komme aus Vietnam und wohne in Berlin. Ich spreche Vietnamesisch und ein bisschen Deutsch."
+  - title: "Eine Freundin vorstellen"
+    tag: schreiben
+    prompt: "Viết 4–5 câu giới thiệu một người bạn (sie/er): tên, quê quán, nơi ở, ngôn ngữ."
+    checks:
+      - {label: "Tên (sie/er heißt)", any: ['\b(sie|er) (heißt|ist)\b', '\bdas ist\b']}
+      - {label: "Quê quán (sie/er kommt aus)", any: ['\b(sie|er) kommt aus\b']}
+      - {label: "Nơi ở (sie/er wohnt in)", any: ['\b(sie|er)\b.*\bwohnt in\b']}
+      - {label: "Ngôn ngữ (sie/er spricht)", any: ['\b(sie|er) spricht\b']}
+    sample: "Das ist Lara. Sie kommt aus Spanien und wohnt in Hamburg. Sie spricht Spanisch, Englisch und ein bisschen Deutsch."

@@ -49,7 +49,8 @@ def start(n, only_tags=None, kinds=None):
             tag = core.tag_of(k, it)
             if only_tags is None or tag in only_tags:
                 pool.append((k, it, tag))
-    _reset([core.make_question(k, it, c) for k, it in core.pick(pool, df, n, weak=True)])
+    hist = core.part_hist(df)  # ô (từ/cặp) hay sai được chọn nhiều hơn khi dựng bài nhiều ô
+    _reset([core.make_question(k, it, c, hist=hist) for k, it in core.pick(pool, df, n, weak=True)])
 
 
 def _finish(q, ok, given, **extra):
@@ -58,24 +59,40 @@ def _finish(q, ok, given, **extra):
     S.streak = S.streak + 1 if ok else 0
     S.best = max(S.best, S.streak)
     if not ok and not q.get("retry"):  # sai thì hỏi lại đúng câu đó sau vài câu (một lần)
-        S.qs.insert(min(S.i + 4, len(S.qs)), {**q, "retry": True})
+        S.qs.insert(min(S.i + 4, len(S.qs)), core.retry_question(q, extra.get("picks")))  # bài nhiều ô: chỉ hỏi lại ô sai
 
 
 def check(q):
     if S.fb is not None:
         return
     secs = time.time() - S.t0
-    if q["type"] == "match":
-        given = [S.get(f"ans{S.i}_{j}") for j in range(len(q["pairs"]))]
-        if None in given:
+    if q["type"] in ("match", "table"):
+        n = len(q["pairs"]) if q["type"] == "match" else len(core.PRONOUNS)
+        given = [S.get(f"ans{S.i}_{j}") for j in range(n)]
+        if any(g in (None, "") for g in given):
             return
-        for p, g in zip(q["pairs"], given):  # log từng cặp để thống kê từ vựng chính xác
-            db.log(dict(id=f"vocab_match:{p['de']}", tag="vocab", kind="vocab_match", lektion=p["lektion"], topic=p["topic"],
-                        prompt=f"Nối: {p['de']}", type="text", answer=p["vi"]), g == p["vi"], g, secs / len(given), run=S.run)
-        _finish(q, core.grade(q, given), "; ".join(f"{p['de']} = {g}" for p, g in zip(q["pairs"], given)), picks=given)
+        if q["type"] == "match" and not q.get("single"):
+            for p, g in zip(q["pairs"], given):  # log từng cặp để thống kê từ vựng chính xác
+                db.log(dict(id=f"vocab_match:{p['de']}", tag="vocab", kind="vocab_match", lektion=p["lektion"], topic=p["topic"],
+                            prompt=f"Nối: {p['de']}", type="text", answer=p["vi"]), g == p["vi"], g, secs / len(given), run=S.run)
+            _finish(q, core.grade(q, given), "; ".join(f"{p['de']} = {g}" for p, g in zip(q["pairs"], given)), picks=given)
+            return
+        ok = core.grade(q, given)  # nối cột / xếp nhóm / hộp từ / bảng chia: chấm cả bộ, nhưng log từng ô để biết nhóm/đoạn nào sai
+        rows = core.part_attempts(q, given)
+        for sub, pok, g in rows:
+            db.log(sub, pok, g, secs / len(rows), run=S.run)
+        _finish(q, ok, "; ".join(map(str, given)), picks=given)
         return
     given = S.get(f"ans{S.i}")
     if given in (None, "", []):
+        return
+    if q["type"] == "write":  # chấm một lần (LanguageTool chậm): log từng mục checklist + ngữ pháp/chính tả
+        with st.spinner("Đang chấm…"):
+            rep = core.check_writing(q, given)
+        rows = core.write_attempts(q, rep)
+        for sub, pok, g in rows:
+            db.log(sub, pok, g, secs / len(rows), run=S.run)
+        _finish(q, rep["ok"], given, rep=rep)
         return
     ok = core.grade(q, given)
     db.log(q, ok, given, secs, run=S.run)
@@ -104,7 +121,7 @@ w.__keyH = e => {
   const t = e.target, typing = ['INPUT', 'TEXTAREA'].includes(t.tagName) && t.type !== 'radio';
   const btn = names => [...d.querySelectorAll('button')].find(x => names.includes(x.innerText.trim()));
   if (e.key === 'Enter') {
-    if (t.tagName === 'BUTTON' || (t.closest && t.closest('[data-baseweb="select"]'))) return;
+    if (t.tagName === 'TEXTAREA' || t.tagName === 'BUTTON' || (t.closest && t.closest('[data-baseweb="select"]'))) return;
     const b = btn(['Kiểm tra', 'Câu tiếp', 'Xem kết quả', 'Hiện đáp án', '✅ Nhớ rồi']);
     if (!b) return;
     e.preventDefault();
@@ -129,14 +146,28 @@ def render_input(q, key):
             a, b = st.columns([1, 2])
             a.markdown(f"**{p['de']}**")
             b.selectbox(p["de"], q["options"], index=None, placeholder="Chọn nghĩa", key=f"{key}_{j}", label_visibility="collapsed")
+    elif t == "table":
+        for j, p in enumerate(core.PRONOUNS):
+            a, b = st.columns([1, 3])
+            a.markdown(f"**{p}**")
+            if j in q["prefill"]:
+                b.text_input(p, value=q["answer"][j], disabled=True, key=f"{key}_{j}", label_visibility="collapsed")
+            else:
+                b.text_input(p, key=f"{key}_{j}", label_visibility="collapsed", placeholder="Gõ dạng chia", autocomplete="off")
+    elif t == "write":
+        st.text_area("Bài viết", key=key, height=180, label_visibility="collapsed", placeholder=f"Viết ít nhất {q['min_words']} từ…")
+        cols = st.columns(len(UML) + 5)
+        for col, ch in zip(cols, UML):
+            col.button(ch, key=f"c{ch}", on_click=add_char, args=(ch,), help="Chèn ký tự")
     elif t == "choice":
         st.radio("Chọn", q["options"], index=None, key=key, label_visibility="collapsed", horizontal=bool(q.get("inline")))
     elif t == "order":
         got = S.get(key) if isinstance(S.get(key), list) else []
-        shown = " ".join(got) or "<span style='opacity:.5'>Bấm các từ bên dưới theo đúng thứ tự…</span>"
+        lines = bool(q.get("lines"))
+        shown = ("<br>".join(f"{k + 1}. {x}" for k, x in enumerate(got)) if lines else " ".join(got)) or "<span style='opacity:.5'>Bấm theo đúng thứ tự…</span>"
         st.markdown(f"<div class='sentence'>{shown}</div>", unsafe_allow_html=True)
         left = [o for o in q["options"] if o not in got]
-        cols = st.columns(min(len(left), 6) or 1)
+        cols = st.columns(1 if lines else min(len(left), 6) or 1)
         for i, tok in enumerate(left):
             cols[i % len(cols)].button(tok, key=f"tile{S.i}_{tok}", on_click=add_tile, args=(tok,), width="stretch")
         a, b, _ = st.columns([1, 1, 4])
@@ -154,11 +185,28 @@ def render_feedback(q, r):
         st.success("✅ Đúng!" + (f"  🔥 {S.streak} câu liên tiếp" if S.streak >= 3 else ""))
     else:
         st.error("❌ Chưa đúng")
+    if q["type"] == "write":
+        rep = r["rep"]
+        st.markdown(f"**{rep['words']} từ**" + ("" if rep["long_enough"] else f" ❌ (cần ≥ {q['min_words']})"))
+        st.markdown("\n".join(f"- {'✅' if ok else '❌'} {lab}" for lab, ok in rep["checks"]))
+        if not rep["lt"]:
+            st.warning("LanguageTool không chạy được (cần Java + `pip install language_tool_python`): chỉ chấm checklist, chưa kiểm tra chính tả/ngữ pháp.")
+        elif rep["errors"]:
+            st.markdown("**LanguageTool:**\n" + "\n".join(f"- ❌ **{e['bad']}** → {', '.join(e['fix']) or '?'} · _{e['msg']}_" for e in rep["errors"]))
+        else:
+            st.markdown("- ✅ LanguageTool: không thấy lỗi chính tả/ngữ pháp")
+        st.info("💡 " + q["note"])
+        return
     if q["type"] == "match":
-        st.dataframe(pd.DataFrame([{"": "✅" if g == p["vi"] else "❌", "Từ": p["de"], "Bạn chọn": g, "Đáp án": p["vi"]}
+        st.dataframe(pd.DataFrame([{"": "✅" if g == p["vi"] else "❌", "Mục" if q.get("single") else "Từ": p["de"], "Bạn chọn": g, "Đáp án": p["vi"]}
                                    for p, g in zip(q["pairs"], r["picks"])]), hide_index=True, width="stretch")
         return
-    mine = f"**{r['given']}**" if r["ok"] or q["type"] == "choice" else core.diff_html(q, r["given"])
+    if q["type"] == "table":
+        st.dataframe(pd.DataFrame([{"": "✅" if core.normalize(g) == core.normalize(a) else "❌", "Ngôi": p, "Bạn nhập": g, "Đáp án": a}
+                                   for p, g, a in zip(core.PRONOUNS, r["picks"], q["answer"])]), hide_index=True, width="stretch")
+        return
+    plain = r["ok"] or q["type"] in ("choice", "words") or q.get("lines")
+    mine = f"**{r['given']}**" if plain else core.diff_html(q, r["given"])
     st.markdown(f"Bạn trả lời: {mine}  \nĐáp án: **{core.show_answer(q)}**" + (f"  \nNghĩa: *{q['vi']}*" if q.get("vi") else ""), unsafe_allow_html=True)
     if q.get("note"):
         st.info("💡 " + q["note"])
@@ -196,6 +244,8 @@ def practice():
     st.progress(S.i / len(S.qs), text=f"Câu {S.i + 1}/{len(S.qs)}")
     with st.container(border=True):
         st.markdown(f"### {q['prompt']}")
+        if q.get("body"):
+            st.markdown(q["body"])
         if S.fb is None:
             render_input(q, key)
         else:
@@ -220,13 +270,13 @@ def done():
     c.metric("Chuỗi đúng dài nhất", S.best)
     d.metric("Thời gian", f"{(time.time() - S.started) / 60:.1f} phút")
 
-    wrong = list({x["q"]["id"]: x["q"] for x in S.res if not x["ok"]}.values())
+    wrong = list({x["q"]["id"]: x for x in S.res if not x["ok"]}.values())
     l, rr = st.columns(2)
     if l.button("▶ Lượt mới", type="primary", width="stretch"):
         del S["qs"]
         st.rerun()
     if rr.button(f"🔁 Luyện lại {len(wrong)} câu sai", width="stretch", disabled=not wrong):
-        _reset([{**q, "retry": True} for q in wrong])
+        _reset([core.retry_question(x["q"], x.get("picks")) for x in wrong])
         st.rerun()
 
     st.subheader("Theo kỹ năng")
@@ -340,6 +390,18 @@ def metrics():
             st.bar_chart((v.groupby("topic")["correct"].mean() * 100).round(0))
         else:
             st.caption("Chưa có dữ liệu từ vựng.")
+
+    m = df[df["kind"].isin(["pairs", "sort", "wortkasten", "conj_table", "write"])]
+    if len(m):
+        st.subheader("Bài nhiều ô: nhóm / phần hay sai")
+        a, b = st.columns(2)
+        srt = m[m["kind"] == "sort"].groupby("answer")["correct"].agg(lần="size", acc="mean")
+        srt["acc"] = (srt["acc"] * 100).round(0)
+        a.caption("Xếp vào nhóm: acc theo từng nhóm đích")
+        a.dataframe(srt.sort_values("acc"), width="stretch", column_config={"acc": st.column_config.ProgressColumn("acc (%)", min_value=0, max_value=100, format="%d")})
+        g = m.groupby("prompt").agg(lần=("correct", "size"), sai=("correct", lambda x: int((1 - x).sum())))
+        b.caption("Phần/ô sai nhiều nhất (nối cột, hộp từ, bảng chia, mục checklist bài viết)")
+        b.dataframe(g[g["sai"] > 0].sort_values(["sai", "lần"], ascending=False).head(15), width="stretch")
 
     pt = core.num_part_table(df)
     if len(pt):

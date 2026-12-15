@@ -64,6 +64,8 @@ vocab:
   - {de: Arm, vi: "cánh tay", art: der, pl: Arme, topic: nomen}
   - {de: Tisch, vi: "cái bàn", art: der, pl: Tische, topic: nomen}
   # Verkehrsmittel, Kein Glück
+  - {de: Moped, vi: "xe máy", art: das, pl: Mopeds, topic: verkehr}
+  - {de: Flughafen, vi: "sân bay", art: der, pl: Flughäfen, topic: ort}
   - {de: Bildgeschichte, vi: "truyện tranh", art: die, pl: Bildgeschichten, topic: nomen}
   - {de: Bus, vi: "xe buýt", art: der, pl: Busse, topic: verkehr}
   - {de: Fahrrad, vi: "xe đạp", art: das, pl: Fahrräder, topic: verkehr}
@@ -163,7 +165,50 @@ verbs:
   - {inf: aufstehen, vi: "thức dậy", forms: [stehe auf, stehst auf, steht auf, stehen auf, steht auf, stehen auf], tag: trennbar}
 
 mcq:
+  # Übungsbuch K3 (2b): hội thoại taxi, chọn câu đáp của khách
+  - {q: "Taxi. Tài xế: «Guten Tag!» Khách đáp:", options: ["Hallo, zum Bahnhof, bitte.", "Nein, leider nicht.", "Hier, bitte.", "Auf Wiedersehen."], answer: "Hallo, zum Bahnhof, bitte.", tag: dialog}
+  - {q: "Taxi. Tài xế: «Ja, gern. Kennen Sie Bremen?» Khách đáp:", options: ["Nein, leider nicht.", "Hallo, zum Bahnhof, bitte.", "Hier, bitte.", "Sind wir schon da?"], answer: "Nein, leider nicht.", tag: dialog}
+  - {q: "Taxi. Tài xế: «Hier ist das Theater.» Khách đáp:", options: ["Ah, das ist schön.", "Hier, bitte.", "Nein, leider nicht.", "Auf Wiedersehen."], answer: "Ah, das ist schön.", tag: dialog}
+  - {q: "Taxi. Tài xế: «Das Theater ist 110 Jahre alt.» Khách đáp:", options: ["Und das? Ist das ein Museum?", "Hier, bitte.", "Hallo, zum Bahnhof, bitte.", "Auf Wiedersehen."], answer: "Und das? Ist das ein Museum?", tag: dialog}
+  - {q: "Taxi. Tài xế: «Nein, das ist ein Kino, das Kino am Bahnhof.» Khách hỏi:", options: ["Sind wir schon da?", "Nein, leider nicht.", "Ah, das ist schön.", "Hallo, zum Bahnhof, bitte."], answer: "Sind wir schon da?", tag: dialog}
+  - {q: "Taxi. Tài xế: «Ja. Da vorne ist der Bahnhof. Das macht 11 Euro.» Khách đáp:", options: ["Hier, bitte.", "Sind wir schon da?", "Nein, leider nicht.", "Ah, das ist schön."], answer: "Hier, bitte.", tag: dialog}
+  # Übungsbuch K3 (4b): ein / eine / (không mạo từ)
+  - {q: "Das „Metropol“ ist ___ Kino.", options: [ein, eine, "(kein Artikel)"], answer: ein, tag: artikel_unbestimmt}
+  - {q: "Im Hafen sind ___ Schiffe.", options: [ein, eine, "(kein Artikel)"], answer: "(kein Artikel)", tag: artikel_unbestimmt}
+  - {q: "Bremen ist ___ Stadt.", options: [ein, eine, "(kein Artikel)"], answer: eine, tag: artikel_unbestimmt}
+  - {q: "Taxifahrer ist ___ Beruf.", options: [ein, eine, "(kein Artikel)"], answer: ein, tag: artikel_unbestimmt}
+  - {q: "Nina ist ___ Name.", options: [ein, eine, "(kein Artikel)"], answer: ein, tag: artikel_unbestimmt}
+  - {q: "Die Schweiz ist ___ Land.", options: [ein, eine, "(kein Artikel)"], answer: ein, tag: artikel_unbestimmt}
+  # Übungsbuch K3 (4c): ein/eine/– rồi der/das/die (câu thứ hai nhắc lại)
+  - {q: "Das sind ___ Türme. ___ Türme sind sehr hoch. Chọn cặp đúng:", options: ["– ; Die", "ein ; Die", "– ; Der", "eine ; Die"], answer: "– ; Die", tag: artikel_bestimmt}
+  - {q: "Der Michel ist ___ Kirche. ___ Kirche ist das Symbol von Hamburg. Chọn cặp đúng:", options: ["eine ; Die", "ein ; Die", "eine ; Der", "– ; Die"], answer: "eine ; Die", tag: artikel_bestimmt}
+  - {q: "Die Elbe und die Weser sind ___ Flüsse. ___ Flüsse sind sehr breit. Chọn cặp đúng:", options: ["– ; Die", "ein ; Die", "– ; Der", "eine ; Das"], answer: "– ; Die", tag: artikel_bestimmt}
+  # Übungsbuch K3 (6g): ein/eine/–, kein/keine hoặc der/das/die
+  - {q: "Berlin ist ___ Land. (không phải nước, mà là thành phố)", options: [kein, keine, ein, eine], answer: kein, tag: negation_kein}
+  - {q: "Auf der Straße fahren Autos, aber ___ Züge.", options: [kein, keine, ein, eine], answer: keine, tag: negation_kein}
+  - {q: "Ist das ein Hotel? — Nein, das ist leider ___ Hotel.", options: [kein, keine, ein, eine], answer: kein, tag: negation_kein}
+  - {q: "Wie heißt der Fluss? — Isar. Hier fahren leider ___ Schiffe.", options: [kein, keine, ein, eine], answer: keine, tag: negation_kein}
   # Kapiteltest K3, Aufgabe 3: ein/eine, der/das/die
+  # Buổi 13: fahren mit + Dativ, zum/zur, kein, số đo (nguồn: nhật ký lớp T126)
+  - {q: "Ich fahre mit ___ U-Bahn zur Schule.", options: [der, dem, die, das], answer: der, tag: praeposition}
+  - {q: "Ich fahre mit ___ Auto zum Bahnhof.", options: [der, dem, die, den], answer: dem, tag: praeposition}
+  - {q: "Ich fahre mit ___ Straßenbahn zum Kino.", options: [der, dem, die, das], answer: der, tag: praeposition}
+  - {q: "Wir fahren mit ___ Bus zum Flughafen.", options: [der, dem, die, das], answer: dem, tag: praeposition}
+  - {q: "Anna fährt mit ___ Moped zur Universität.", options: [der, dem, die, das], answer: dem, tag: praeposition}
+  - {q: "Ich fahre zu___ Schule. (die Schule)", options: [m, r, s, n], answer: r, tag: praeposition}
+  - {q: "Ich fahre zu___ Bahnhof. (der Bahnhof)", options: [m, r, s, n], answer: m, tag: praeposition}
+  - {q: "Wie fahren Sie zu___ Restaurant? (das Restaurant)", options: [m, r, s, n], answer: m, tag: praeposition}
+  - {q: "Quy tắc: fahren mit + phương tiện giống die dùng mạo từ nào?", options: [der, dem, die, das], answer: der, tag: praeposition}
+  - {q: "Quy tắc: zu + giống der hoặc das thì zum = zu + ?", options: [dem, der, die, das], answer: dem, tag: praeposition}
+  - {q: "Đi bộ tới trường nói thế nào?", options: ["Ich gehe zu Fuß zur Schule.", "Ich fahre mit Fuß zur Schule.", "Ich gehe mit dem Fuß zur Schule.", "Ich fahre zu Fuß Schule."], answer: "Ich gehe zu Fuß zur Schule.", tag: praeposition}
+  - {q: "Ist das ein Fluss? — Nein, das ist ___ Fluss. Das ist ein See.", options: [kein, keine], answer: kein, tag: negation_kein}
+  - {q: "Das sind ___ Schulen. Das sind Kirchen.", options: [kein, keine], answer: keine, tag: negation_kein}
+  - {q: "Hỏi chiều cao của nhà thờ:", options: ["Wie hoch ist die Kirche?", "Wie lang ist die Kirche?", "Wie breit ist die Kirche?", "Wie alt ist die Kirche?"], answer: "Wie hoch ist die Kirche?", tag: masse}
+  - {q: "Hỏi độ dài của con sông:", options: ["Wie hoch ist der Fluss?", "Wie lang ist der Fluss?", "Wie breit ist der Fluss?", "Wie alt ist der Fluss?"], answer: "Wie lang ist der Fluss?", tag: masse}
+  - {q: "Hỏi độ rộng của tòa thị chính:", options: ["Wie hoch ist das Rathaus?", "Wie lang ist das Rathaus?", "Wie breit ist das Rathaus?", "Wie alt ist das Rathaus?"], answer: "Wie breit ist das Rathaus?", tag: masse}
+  - {q: "Hỏi tuổi của bảo tàng:", options: ["Wie hoch ist das Museum?", "Wie lang ist das Museum?", "Wie breit ist das Museum?", "Wie alt ist das Museum?"], answer: "Wie alt ist das Museum?", tag: masse}
+  - {q: "Das Museum ist 100 ___ alt.", options: [Jahre, Meter, Kilometer, Tage], answer: Jahre, tag: masse}
+  - {q: "Der Fluss ist 500 ___ lang.", options: [Kilometer, Jahre, Tage, Stunden], answer: Kilometer, tag: masse}
   - {q: "Köln ist ___ Stadt in Deutschland.", options: [ein, eine], answer: eine, tag: artikel_unbestimmt}
   - {q: "Das hier ist ___ Markt.", options: [ein, eine], answer: ein, tag: artikel_unbestimmt}
   - {q: "Der Markt heißt Fischmarkt. Chọn mạo từ đầu câu: ___ Markt heißt Fischmarkt.", options: [Der, Das], answer: Der, tag: artikel_bestimmt}
@@ -199,7 +244,41 @@ mcq:
   - {q: "Tháng tư trong tiếng Đức:", options: [April, August, Juni, März], answer: April, tag: vocab}
 
 cloze:
+  # Übungsbuch K3 (1a): Bremen, điền từ cho sẵn
+  - {text: "In Bremen ist, wie in Hamburg, ein Hafen. Der ___ ist sehr wichtig.", bank: [Hafen, Fluss, Bahnhof], answer: Hafen, tag: vocab}
+  - {text: "Pro Jahr kommen 6.000 ___ nach Bremen.", bank: [Schiffe, Züge, Städte], answer: Schiffe, tag: vocab}
+  - {text: "Der ___ in Bremen heißt Weser.", bank: [Fluss, Hafen, Zug], answer: Fluss, tag: vocab}
+  - {text: "Das ist der ___ von Bremen. Täglich fahren 530 Züge nach Hamburg und München.", bank: [Bahnhof, Hafen, Fluss], answer: Bahnhof, tag: vocab}
+  - {text: "Täglich fahren 530 ___ nach Hamburg, München und in andere Städte.", bank: [Züge, Schiffe, Menschen], answer: Züge, tag: vocab}
+  - {text: "Täglich fahren 530 Züge nach Hamburg, München und in andere ___.", bank: [Städte, Flüsse, Menschen], answer: Städte, tag: vocab}
+  - {text: "Am Bahnhof arbeiten 350 ___.", bank: [Menschen, Städte, Schiffe], answer: Menschen, tag: vocab}
+  # Übungsbuch K3 (1b): Rathaus von Bremen
+  - {text: "Das Rathaus von Bremen ist 600 Jahre ___.", bank: [alt, lang, breit, hoch], answer: alt, tag: adjektiv}
+  - {text: "Es ist nicht groß: Es ist 41 Meter ___ und 16 Meter breit.", bank: [alt, lang, hoch, klein], answer: lang, tag: adjektiv}
+  - {text: "Es ist 41 Meter lang und 16 Meter ___.", bank: [alt, breit, hoch, kurz], answer: breit, tag: adjektiv}
+  - {text: "Das Rathaus von Bremen ist circa 20 Meter ___.", bank: [alt, lang, breit, hoch], answer: hoch, tag: adjektiv}
+  # Übungsbuch K3 (4c): ein/eine/– và der/das/die
+  - {text: "Das ist ___ Schiff. Das Schiff heißt Maria.", bank: [ein, eine, der], answer: ein, tag: artikel_unbestimmt}
+  - {text: "Das ist ein Schiff. ___ Schiff heißt Maria.", bank: [Das, Der, Die], answer: Das, tag: artikel_bestimmt}
+  - {text: "Das ist ___ Zug. Der Zug fährt nach Berlin.", bank: [ein, eine, das], answer: ein, tag: artikel_unbestimmt}
+  - {text: "Das ist ein Zug. ___ Zug fährt nach Berlin.", bank: [Der, Das, Die], answer: Der, tag: artikel_bestimmt}
+  - {text: "Bremen ist ___ Stadt in Deutschland. Die Stadt ist sehr interessant.", bank: [ein, eine, die], answer: eine, tag: artikel_unbestimmt}
+  - {text: "Der Michel ist eine Kirche. ___ Kirche ist das Symbol von Hamburg.", bank: [Die, Eine, Der], answer: Die, tag: artikel_bestimmt}
+  - {text: "Das „Capitol“ ist ___ Kino. Das Kino ist sehr alt und schön.", bank: [ein, eine, der], answer: ein, tag: artikel_unbestimmt}
+  - {text: "Das „Capitol“ ist ein Kino. ___ Kino ist sehr alt und schön.", bank: [Das, Der, Die], answer: Das, tag: artikel_bestimmt}
+  # Übungsbuch K3 (6g)
+  - {text: "In Bremen ist ___ Hafen. Der Hafen ist sehr groß.", bank: [ein, eine, kein], answer: ein, tag: artikel_unbestimmt}
+  - {text: "Ist hier ___ Restaurant? — Ja, das Restaurant „Berna“. Es ist sehr schön.", bank: [ein, eine, der], answer: ein, tag: artikel_unbestimmt}
+  - {text: "Ist hier ein Restaurant? — Ja, ___ Restaurant „Berna“. Es ist sehr schön.", bank: [das, der, ein], answer: das, tag: artikel_bestimmt}
   # Kursbuch K3 (6c) và Übungsbuch K3 (R2, R3)
+  # Buổi 13
+  - {text: "Ich fahre mit ___ U-Bahn zur Schule.", bank: [der, dem, die], answer: der, tag: praeposition}
+  - {text: "Ich fahre mit ___ Taxi zum Flughafen.", bank: [der, dem, das], answer: dem, tag: praeposition}
+  - {text: "Wie fahren Sie ___ Universität?", bank: [zum, zur, mit], answer: zur, tag: praeposition}
+  - {text: "Wie fährst du ___ Kino?", bank: [zum, zur, mit], answer: zum, tag: praeposition}
+  - {text: "Ich gehe ___ Fuß zur Kirche.", bank: [zu, mit, zur], answer: zu, tag: praeposition}
+  - {text: "Wie ___ ist der Turm? — Der Turm ist 120 Meter hoch.", bank: [hoch, lang, alt], answer: hoch, tag: masse}
+  - {text: "Wie ___ ist das Museum? — Das Museum ist 100 Jahre alt.", bank: [hoch, breit, alt], answer: alt, tag: masse}
   - {text: "Nein, das ist kein Bus, das ist ___ U-Bahn.", bank: [eine, ein, der], answer: eine, tag: artikel_unbestimmt}
   - {text: "Ist das ein Bahnhof? — Nein, das ist ___ Kirche.", bank: [eine, ein, der], answer: eine, tag: artikel_unbestimmt}
   - {text: "Ist das ein Hotel? — Nein, das ist ___ Hotel. Das ist ein Restaurant.", bank: [kein, keine, ein], answer: kein, tag: negation_kein}
@@ -215,6 +294,22 @@ cloze:
 
 sentences:
   # Kapiteltest K3, Aufgabe 6 (Imperativ Sie) và Übungsbuch K3 (8d, R3)
+  # Buổi 13
+  - {de: "Wie fahren Sie zur Schule?", vi: "Ngài đi tới trường bằng gì?"}
+  - {de: "Wie fährst du zum Bahnhof?", vi: "Bạn đi tới nhà ga bằng gì?"}
+  - {de: "Ich fahre mit der U-Bahn zur Schule.", vi: "Tôi đi tới trường bằng tàu điện ngầm."}
+  - {de: "Ich fahre mit dem Auto zum Bahnhof.", vi: "Tôi đi tới nhà ga bằng ô tô."}
+  - {de: "Ich fahre mit dem Moped zum Museum.", vi: "Tôi đi tới bảo tàng bằng xe máy."}
+  - {de: "Anna fährt mit dem Bus zur Universität.", vi: "Anna đi tới trường đại học bằng xe buýt."}
+  - {de: "Wir fahren mit dem Taxi zum Flughafen.", vi: "Chúng tôi đi tới sân bay bằng taxi."}
+  - {de: "Ich gehe zu Fuß zur Kirche.", vi: "Tôi đi bộ tới nhà thờ."}
+  - {de: "Das ist kein See. Das ist ein Fluss.", vi: "Đây không phải hồ. Đây là một con sông."}
+  - {de: "Das sind keine Schulen.", vi: "Đây không phải trường học."}
+  - {de: "Wie hoch ist die Kirche?", vi: "Nhà thờ cao bao nhiêu?"}
+  - {de: "Die Kirche ist 173 Meter hoch.", vi: "Nhà thờ cao 173 mét."}
+  - {de: "Der Fluss ist 500 Kilometer lang.", vi: "Con sông dài 500 km."}
+  - {de: "Das Rathaus ist 345 Meter breit.", vi: "Tòa thị chính rộng 345 mét."}
+  - {de: "Das Museum ist 100 Jahre alt.", vi: "Bảo tàng 100 năm tuổi."}
   - {de: "Nehmen Sie ein Taxi.", vi: "Hãy đi taxi."}
   - {de: "Fahren Sie zum Bahnhof.", vi: "Hãy đến nhà ga."}
   - {de: "Besuchen Sie das Museum.", vi: "Hãy thăm bảo tàng."}
@@ -244,6 +339,29 @@ sentences:
   - {de: "Der Zug fährt nach Warschau.", vi: "Tàu đi Warszawa."}
 
 qa:
+  # Übungsbuch K3 (4a): mạo từ xác định + ein/eine
+  - {prompt: "Mạo từ xác định + danh từ: **Sprache** (ngôn ngữ)", answer: ["die Sprache"], tag: artikel_gender}
+  - {prompt: "Mạo từ xác định + danh từ: **Freund** (bạn nam)", answer: ["der Freund"], tag: artikel_gender}
+  - {prompt: "Mạo từ xác định + danh từ: **Freundin** (bạn nữ)", answer: ["die Freundin"], tag: artikel_gender}
+  - {prompt: "Mạo từ xác định + danh từ: **Foto** (ảnh)", answer: ["das Foto"], tag: artikel_gender}
+  # Übungsbuch K3 (6b, 6c): phương tiện + số nhiều
+  - {prompt: "Dịch, viết mạo từ + số ít, mạo từ + số nhiều: **taxi**", answer: ["das Taxi, die Taxis", "das Taxi die Taxis"], tag: plural}
+  # Buổi 13: Hausaufgaben (dịch, gõ cả câu)
+  - {prompt: "Dịch sang tiếng Đức (du): **Bạn đi bằng phương tiện gì tới nhà thờ?**", answer: ["Wie fährst du zur Kirche?"], tag: praeposition}
+  - {prompt: "Dịch sang tiếng Đức: **Tôi đi bằng tàu điện ngầm tới nhà thờ.**", answer: ["Ich fahre mit der U-Bahn zur Kirche."], tag: praeposition}
+  - {prompt: "Dịch sang tiếng Đức (Sie): **Ngài đi tới sân vận động thế nào?**", answer: ["Wie fahren Sie zum Stadion?"], tag: praeposition}
+  - {prompt: "Dịch sang tiếng Đức: **Tôi đi tới sân vận động bằng ô tô.**", answer: ["Ich fahre mit dem Auto zum Stadion."], tag: praeposition}
+  - {prompt: "Dịch sang tiếng Đức: **Tôi đi bằng xe máy tới bảo tàng.**", answer: ["Ich fahre mit dem Moped zum Museum."], tag: praeposition}
+  - {prompt: "Dịch sang tiếng Đức: **Cô ấy đi bằng xe buýt tới trường đại học.**", answer: ["Sie fährt mit dem Bus zur Universität."], tag: praeposition}
+  - {prompt: "Dịch sang tiếng Đức: **Chúng tôi đi bộ tới triển lãm nghệ thuật.**", answer: ["Wir gehen zu Fuß zur Kunstausstellung."], tag: praeposition}
+  - {prompt: "Sắp xếp thành câu: **du / fahren / wie / Bahnhof**", answer: ["Wie fährst du zum Bahnhof?"], tag: praeposition}
+  - {prompt: "Sắp xếp thành câu: **sie (Plural) / gehen / Schule / zu Fuß**", answer: ["Sie gehen zu Fuß zur Schule."], tag: praeposition}
+  - {prompt: "Hỏi chiều cao: **Turm**", answer: ["Wie hoch ist der Turm?"], tag: masse}
+  - {prompt: "Hỏi độ dài: **Fluss**", answer: ["Wie lang ist der Fluss?"], tag: masse}
+  - {prompt: "Hỏi độ rộng: **Rathaus**", answer: ["Wie breit ist das Rathaus?"], tag: masse}
+  - {prompt: "Hỏi tuổi: **Museum**", answer: ["Wie alt ist das Museum?"], tag: masse}
+  - {prompt: "Phủ định: **Das ist ein See.** (nói đây không phải hồ)", answer: ["Das ist kein See."], tag: negation_kein}
+  - {prompt: "Phủ định: **Das sind Schulen.**", answer: ["Das sind keine Schulen."], tag: negation_kein}
   # Kapiteltest K3, Aufgabe 1: phương tiện (mạo từ + số ít + số nhiều)
   - {prompt: "Dịch sang tiếng Đức, viết mạo từ + số ít, mạo từ + số nhiều (dạng: der Tisch, die Tische): **xe buýt**", answer: ["der Bus, die Busse", "der Bus die Busse"], tag: plural}
   - {prompt: "Dịch sang tiếng Đức, viết mạo từ + số ít, mạo từ + số nhiều (dạng: der Tisch, die Tische): **xe đạp**", answer: ["das Fahrrad, die Fahrräder", "das Fahrrad die Fahrräder"], tag: plural}
@@ -276,3 +394,113 @@ qa:
   - {prompt: "Hội thoại taxi: tài xế chào «Guten Tag.» Khách nhờ tài xế chở mình đến Hotel Pollinger, lịch sự (Imperativ Sie, có bitte). Chỉ gõ lời nhờ, không cần lời chào", answer: ["Hallo. Fahren Sie mich zum Hotel Pollinger, bitte.", "Fahren Sie mich zum Hotel Pollinger, bitte."], tag: dialog}
   # Wo ist...? (Übungsbuch R3)
   - {prompt: "Hỏi đường đến nhà ga (lịch sự): **Entschuldigung, ___ ist der Bahnhof?** Gõ từ còn thiếu", answer: ["wo"], tag: fragewort}
+
+# ---- Dạng bài mới theo kiểu Übungsbuch: nối cột, hộp từ, xếp nhóm, hội thoại, đọc hiểu ----
+pairs:
+  - title: "Ordnen Sie zu: Wie hoch / lang / breit / alt? (Buổi 13)"
+    tag: masse
+    items:
+      - ["Wie hoch ist die Kirche?", "Die Kirche ist 173 Meter hoch."]
+      - ["Wie lang ist der Fluss?", "Der Fluss ist 500 Kilometer lang."]
+      - ["Wie breit ist das Rathaus?", "Das Rathaus ist 345 Meter breit."]
+      - ["Wie alt ist das Museum?", "Das Museum ist 100 Jahre alt."]
+  - title: "Ordnen Sie zu: Frage und Antwort (Weg und Verkehrsmittel)"
+    tag: funktion
+    items:
+      - ["Entschuldigung, wo ist der Bahnhof?", "Gehen Sie rechts, dann links und dann rechts."]
+      - ["Wo ist der Markt, bitte?", "Gehen Sie geradeaus, dann rechts und dann links."]
+      - ["Wie fährst du zur Schule?", "Ich fahre mit der U-Bahn."]
+      - ["Ist das ein Hotel?", "Nein, das ist kein Hotel. Das ist ein Restaurant."]
+
+texts:
+  - title: "Bremen: Ergänzen Sie die Wörter (Übungsbuch K3 1a)"
+    tag: vocab
+    text: "In Bremen ist, wie in Hamburg, ein Hafen.  Der ___ ist sehr wichtig.  Pro Jahr kommen 6.000 ___ nach Bremen.  Der ___ in Bremen heißt Weser.  Das ist der ___ von Bremen.  Täglich fahren 530 ___ nach Hamburg, München und in andere ___.  Hier arbeiten 350 ___."
+    bank: ["Städte", "Menschen", "Züge", "Fluss", "Schiffe", "Hafen", "Bahnhof"]
+    answers: ["Hafen", "Schiffe", "Fluss", "Bahnhof", "Züge", "Städte", "Menschen"]
+  - title: "Das Rathaus von Bremen (Übungsbuch K3 1b)"
+    tag: adjektiv
+    text: "Das ist das Rathaus von Bremen.  Es ist 600 Jahre ___.  Es ist nicht groß: Es ist 41 Meter ___ und 16 Meter ___.  Das Rathaus von Bremen ist circa 20 Meter ___."
+    bank: ["hoch", "alt", "breit", "lang"]
+    answers: ["alt", "lang", "breit", "hoch"]
+  - title: "mit dem oder mit der? (Buổi 13)"
+    tag: praeposition
+    text: "Anna fährt ___ Bus zur Universität.  Ich fahre ___ U-Bahn zur Schule.  Wir fahren ___ Taxi zum Flughafen.  Du fährst ___ Straßenbahn zum Kino."
+    bank: ["mit dem", "mit der"]
+    answers: ["mit dem", "mit der", "mit dem", "mit der"]
+
+sorts:
+  - title: "Verkehrsmittel: der, das oder die?"
+    tag: artikel_gender
+    cats: ["der", "das", "die"]
+    items: {"Bus": "der", "Zug": "der", "Fahrrad": "das", "Auto": "das", "Taxi": "das", "Flugzeug": "das", "U-Bahn": "die", "S-Bahn": "die", "Straßenbahn": "die"}
+  - title: "Ort oder Verkehrsmittel?"
+    tag: vocab
+    cats: ["Ort", "Verkehrsmittel"]
+    items: {"Kirche": "Ort", "Hotel": "Ort", "Bahnhof": "Ort", "Rathaus": "Ort", "Museum": "Ort", "Bus": "Verkehrsmittel", "Taxi": "Verkehrsmittel", "Zug": "Verkehrsmittel", "Fahrrad": "Verkehrsmittel", "Flugzeug": "Verkehrsmittel"}
+  - title: "kein oder keine? (Übungsbuch K3 6d–6g)"
+    tag: negation_kein
+    cats: ["kein", "keine"]
+    items: {"Das ist ___ Hotel.": "kein", "Das ist ___ Kirche.": "keine", "Das ist ___ Bus.": "kein", "Das ist ___ U-Bahn.": "keine", "Das sind ___ Schulen.": "keine", "Das ist ___ Auto.": "kein"}
+
+dialogs:
+  - title: "Die Taxifahrt (Übungsbuch K3 2b)"
+    tag: dialog
+    lines:
+      - "Guten Tag!"
+      - "Hallo, zum Bahnhof, bitte."
+      - "Ja, gern. Kennen Sie Bremen?"
+      - "Nein, leider nicht."
+      - "Hier ist das Theater."
+      - "Ah, das ist schön."
+      - "Das Theater ist 110 Jahre alt."
+      - "Und das? Ist das ein Museum?"
+      - "Nein, das ist ein Kino, das Kino am Bahnhof."
+      - "Sind wir schon da?"
+      - "Ja. Da vorne ist der Bahnhof. Das macht 11 Euro."
+      - "Hier, bitte."
+      - "Vielen Dank. Auf Wiedersehen."
+      - "Auf Wiedersehen."
+  - title: "Wo ist der Bahnhof? (Übungsbuch K3 R3)"
+    tag: dialog
+    lines:
+      - "Entschuldigung, wo ist der Bahnhof?"
+      - "Gehen Sie rechts, dann links und dann rechts. Da ist der Bahnhof."
+      - "Vielen Dank!"
+      - "Bitte!"
+  - title: "Wo ist der Markt? (Übungsbuch K3 R3)"
+    tag: dialog
+    lines:
+      - "Wo ist der Markt, bitte?"
+      - "Gehen Sie geradeaus, dann rechts und dann links. Da ist der Markt."
+      - "Danke."
+      - "Bitte, gern."
+
+reads:
+  - title: "Bremen"
+    tag: lesen
+    text: "Bremen ist eine Stadt in Deutschland. In Bremen ist ein Hafen. Der Fluss in Bremen heißt Weser. Das Rathaus von Bremen ist 600 Jahre alt. Es ist 41 Meter lang und 16 Meter breit."
+    statements:
+      - {s: "In Bremen ist ein Hafen.", ok: true}
+      - {s: "Der Fluss in Bremen heißt Elbe.", ok: false, fix: "Richtig: Der Fluss in Bremen heißt Weser."}
+      - {s: "Das Rathaus von Bremen ist 60 Jahre alt.", ok: false, fix: "Richtig: 600 Jahre alt."}
+      - {s: "Das Rathaus ist 41 Meter lang.", ok: true}
+      - {s: "Das Rathaus ist 16 Meter lang.", ok: false, fix: "Richtig: 41 Meter lang und 16 Meter breit."}
+
+writes:
+  - title: "Wie kommst du zur Arbeit?"
+    tag: schreiben
+    prompt: "Viết 4–5 câu: bạn đi làm / đi học bằng phương tiện gì (mit dem/der), đi đâu (zum/zur), và một thứ bạn không có (kein/keine)."
+    checks:
+      - {label: "Phương tiện (mit dem / mit der / zu Fuß)", any: ['\bmit dem (bus|auto|fahrrad|zug|moped|taxi|motorrad|flugzeug|schiff)\b', '\bmit der (u-bahn|s-bahn|straßenbahn|bahn)\b', '\bzu fuß\b']}
+      - {label: "Chỉ hướng (zum / zur)", any: ['\b(zum|zur)\b']}
+      - {label: "Phủ định (kein / keine)", any: ['\bkein(e|en)?\b']}
+    sample: "Ich fahre mit dem Bus zur Arbeit. Mein Bruder fährt mit dem Fahrrad zum Bahnhof. Ich habe kein Auto und keine Zeit für lange Wege."
+  - title: "Den Weg beschreiben"
+    tag: schreiben
+    prompt: "Viết 3–4 câu chỉ đường cho khách hỏi đường tới nhà ga (Bahnhof): dùng câu mệnh lệnh (Sie), links/rechts/geradeaus, zum/zur."
+    checks:
+      - {label: "Câu mệnh lệnh (Gehen/Fahren/Nehmen Sie)", any: ['\b(gehen|fahren|nehmen|biegen) sie\b']}
+      - {label: "Hướng (links / rechts / geradeaus)", any: ['\b(links|rechts|geradeaus)\b']}
+      - {label: "Đích (zum / zur)", any: ['\b(zum|zur)\b']}
+    sample: "Gehen Sie hier geradeaus und dann links. Nehmen Sie die zweite Straße rechts. Dann gehen Sie zum Bahnhof."

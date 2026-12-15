@@ -3,8 +3,10 @@ import collections
 import difflib
 import html
 import math
+import os
 import random
 import re
+import shutil
 from pathlib import Path
 
 import pandas as pd
@@ -30,6 +32,18 @@ KINDS = {
     "odd_one": "Chọn từ khác nhóm",
     "num_to_word": "Số → chữ",
     "word_to_num": "Chữ → số",
+    "conj_table": "Bảng chia động từ (Tabelle ergänzen)",
+    "pairs": "Nối hai cột (Ordnen Sie zu)",
+    "wortkasten": "Điền từ từ hộp từ (Wortkasten)",
+    "ending": "Điền đuôi động từ",
+    "letters": "Điền nguyên âm thiếu",
+    "sort": "Xếp vào nhóm (Sortieren)",
+    "dialog_order": "Sắp xếp hội thoại",
+    "read_tf": "Đọc hiểu: richtig / falsch",
+    "punct": "Dấu câu: câu hỏi hay câu kể",
+    "word_chain": "Wortschlange: tách từ",
+    "word_search": "Wortsuche: tìm từ trong bảng",
+    "write": "Viết tự do (checklist + LanguageTool)",
 }
 TAG_VI = {
     "adjektiv": "Tính từ", "artikel_bestimmt": "Mạo từ xác định", "artikel_gender": "Giống der/die/das",
@@ -37,9 +51,9 @@ TAG_VI = {
     "formular": "Điền biểu mẫu", "fragewort": "Từ để hỏi", "funktion": "Mẫu câu chức năng", "imperativ": "Câu mệnh lệnh",
     "konj_regular": "Chia động từ thường", "konj_s_stem": "Chia động từ gốc -s/ß", "konj_sein_haben": "Chia sein/haben",
     "konj_stem_change": "Động từ đổi nguyên âm", "konj_t_d_stem": "Động từ gốc -t/-d", "modalverb": "Động từ khuyết thiếu",
-    "negation_kein": "Phủ định kein", "plural": "Số nhiều", "praeposition": "Giới từ", "pronomen": "Đại từ",
+    "negation_kein": "Phủ định kein", "masse": "Hỏi số đo (hoch/lang/breit/alt)", "plural": "Số nhiều", "praeposition": "Giới từ", "pronomen": "Đại từ",
     "richtung": "Chỉ hướng", "tage": "Thứ trong tuần", "trennbar": "Động từ tách", "vocab": "Từ vựng",
-    "wortstellung": "Trật tự từ", "fehlersuche": "Tìm lỗi sai", "satz_luecke": "Điền từ trong câu", "zahlen": "Số đếm", "translate": "Dịch câu",
+    "lesen": "Đọc hiểu", "schreiben": "Viết tự do", "satzzeichen": "Dấu câu", "wortstellung": "Trật tự từ", "fehlersuche": "Tìm lỗi sai", "satz_luecke": "Điền từ trong câu", "zahlen": "Số đếm", "translate": "Dịch câu",
 }
 
 
@@ -115,9 +129,61 @@ def grade(q: dict, given) -> bool:
         return normalize(" ".join(given)) in {normalize(" ".join(a)) for a in [q["answer"], *q.get("alts", [])]}
     if q["type"] in ("choice", "match"):
         return given == q["answer"]
+    if q["type"] == "write":
+        return check_writing(q, given)["ok"]
+    if q["type"] == "table":  # bảng chia: đủ mọi ô
+        return len(given) == len(q["answer"]) and all(normalize(g or "") == normalize(a) for g, a in zip(given, q["answer"]))
+    if q["type"] == "words":  # tập từ, không phân biệt thứ tự (Wortschlange / Wortsuche)
+        toks = given.split() if isinstance(given, str) else given
+        return len(toks) == len(q["answer"]) and {normalize(t) for t in toks} == {normalize(a) for a in q["answer"]}
     answers = q["answer"] if isinstance(q["answer"], list) else [q["answer"]]
     norm = (lambda x: normalize(x).replace("-", "").replace(" ", "")) if q.get("tag") == "zahlen" else normalize  # số: cho phép tách bằng "-"
     return norm(given or "") in {norm(a) for a in answers}
+
+
+_LT = []  # [tool | None]: khởi động một lần (Java server), None nếu không chạy được
+
+
+def _lt():
+    if not _LT:
+        try:
+            if not shutil.which("java"):  # winget cài Temurin nhưng PATH của tiến trình đang chạy có thể chưa cập nhật
+                for d in sorted(Path("C:/Program Files/Eclipse Adoptium").glob("jdk-*/bin"), reverse=True)[:1]:
+                    os.environ["PATH"] = f"{d}{os.pathsep}{os.environ['PATH']}"
+            import language_tool_python
+            _LT.append(language_tool_python.LanguageTool("de-DE"))
+        except Exception:  # thiếu package / Java / tải model lỗi: chỉ chấm checklist
+            _LT.append(None)
+    return _LT[0]
+
+
+def check_writing(q: dict, text: str, lt=None) -> dict:
+    """Chấm bài viết tự do: checklist regex (ngữ pháp mục tiêu + đủ ý) và LanguageTool (chính tả, viết hoa, một số lỗi ngữ pháp).
+    lt=False: bỏ LanguageTool. Đạt = đủ số từ + mọi mục checklist + không còn lỗi LanguageTool (nếu chạy được)."""
+    text = (text or "").strip()
+    words = len(re.findall(r"\w+", text))
+    checks = [(c["label"], any(re.search(r, text, re.I) for r in c["any"])) for c in q["checks"]]
+    tool = _lt() if lt is None else lt or None
+    errors = []
+    if tool and text:
+        for m in tool.check(text):
+            bad = text[m.offset:m.offset + m.error_length]
+            at_start = not text[:m.offset].strip() or text[:m.offset].rstrip()[-1:] in ".!?"
+            if m.category == "TYPOS" and bad[:1].isupper() and not at_start:
+                continue  # từ viết hoa giữa câu mà không có trong từ điển: coi là tên riêng (Minh, Hanoi)
+            errors.append(dict(rule=m.rule_id, msg=m.message, bad=bad, fix=m.replacements[:3]))
+    long_enough = words >= q["min_words"]
+    return dict(words=words, checks=checks, errors=errors, lt=bool(tool), long_enough=long_enough,
+                ok=long_enough and all(ok for _, ok in checks) and not errors)
+
+
+def write_attempts(q: dict, rep: dict) -> list[tuple[dict, bool, str]]:
+    """Mỗi mục checklist + 'Ngữ pháp/chính tả' (nếu có LanguageTool) là một lần thử riêng (id write:tiêu đề#ô)."""
+    parts = [(lab, ok, "" if ok else "thiếu") for lab, ok in rep["checks"]]
+    if rep["lt"]:
+        parts.append(("Chính tả / ngữ pháp (LanguageTool)", not rep["errors"], "; ".join(e["bad"] for e in rep["errors"])))
+    return [(dict(id=f"{q['id']}#{k}", tag=q["tag"], kind="write", lektion=q["lektion"], topic=q["topic"], prompt=f"{q['title']}: {lab}",
+                  type="text", answer="đạt"), ok, g) for k, (lab, ok, g) in enumerate(parts)]
 
 
 def show_answer(q: dict) -> str:
@@ -125,7 +191,9 @@ def show_answer(q: dict) -> str:
     if q["type"] == "match":
         return "; ".join(f"{p['de']} = {p['vi']}" for p in q["pairs"])
     if q["type"] == "order":
-        return " / ".join(" ".join(x) for x in [a, *q.get("alts", [])])
+        return " / ".join((" | " if q.get("lines") else " ").join(x) for x in [a, *q.get("alts", [])])
+    if q["type"] == "words":
+        return " ".join(a)
     return " / ".join(a) if isinstance(a, list) else str(a)
 
 
@@ -216,6 +284,83 @@ def _shuffled(toks: list[str], bad: set, rng, k: int, verbs=()) -> list[str]:
     return out
 
 
+# ---------- dạng bài tự sinh từ từ vựng / động từ / câu mẫu ----------
+_END = ("e", "st", "t", "en", "est", "et")
+
+
+def _ending_item(v: dict, verbs: list[dict]):
+    """Câu mẫu có động từ chia đều (gốc + đuôi) -> (vị trí, gốc, đuôi, tag). Bỏ động từ đổi nguyên âm (fährt, liest...)."""
+    for i, tok in enumerate(v["de"].split()):
+        b = _bare(tok)
+        hit = [x for x in verbs if b.casefold() in [f.casefold() for f in x["forms"]]]
+        if len(hit) != 1 or not b.isalpha():
+            continue
+        inf = hit[0]["inf"]
+        stem = inf[:-2] if inf.endswith("en") else inf[:-1]
+        if b.casefold().startswith(stem) and b[len(stem):].casefold() in _END:
+            return i, b[:len(stem)], b[len(stem):], hit[0]["tag"]
+    return None
+
+
+def _word_groups(vocab: list[dict], k: int, max_len: int, seed: int) -> list[dict]:
+    """Nhóm k từ cùng chủ đề (chủ đề rõ nghĩa), không từ nào nằm trong từ khác để chuỗi/bảng chỉ có một cách đọc."""
+    by = {}
+    for v in vocab:
+        if v["topic"] in ODD_VI and v["full"] not in ODD_BAD and v["de"].isalpha() and "ß" not in v["de"] and 3 <= len(v["de"]) <= max_len:
+            by.setdefault(v["topic"], []).append(v)
+    rng, out = random.Random(seed), []
+    for t, vs in sorted(by.items()):
+        rng.shuffle(vs)
+        for i in range(0, len(vs) - k + 1, k):
+            ws = [x["de"] for x in vs[i:i + k]]
+            low = [w.casefold() for w in ws]
+            if len(set(low)) == k and not any(a != b and a in b for a in low for b in low):
+                out.append({"topic": t, "words": ws, "key": "|".join(ws), "lektion": max(x["lektion"] for x in vs[i:i + k]), "tag": "vocab"})
+    return out
+
+
+def _auto_items(items: dict):
+    items["conj_table"] = list(items["verb"])
+    nouns = sorted(items["artikel"], key=lambda v: v["full"])
+    random.Random(0).shuffle(nouns)
+    for i in range(0, len(nouns) - 5, 6):  # 6 danh từ mỗi nhóm, phải có ≥2 giống
+        ch = {v["de"]: v["art"] for v in nouns[i:i + 6]}
+        if len(ch) == 6 and len(set(ch.values())) > 1:
+            items["sort"].append({"lektion": max(v["lektion"] for v in nouns[i:i + 6]), "topic": "vocab", "tag": "artikel_gender", "key": "auto:" + "|".join(ch),
+                                  "title": "Xếp mỗi danh từ vào đúng mạo từ", "cats": ["der", "die", "das"], "items": ch})
+    items["ending"] = []
+    for v in items["translate"]:
+        e = _ending_item(v, items["verb"])
+        if e:
+            items["ending"].append({**v, "tag": e[3], "idx": e[0], "stem": e[1], "ending": e[2]})
+    items["letters"] = [{**v, "tag": "plural"} for v in items["plural"] if v.get("art") and v["de"].isalpha() and len(v["de"]) >= 4]
+    one = [v for v in items["translate"] if v["de"].strip()[-1] in ".?" and sum(v["de"].count(c) for c in ".?!") == 1]
+    items["punct"] = [{**v, "tag": "satzzeichen"} for v in random.Random(0).sample(one, min(60, len(one)))]
+    items["word_chain"] = _word_groups(items["vocab_de_vi"], 4, 9, 1)
+    items["word_search"] = _word_groups(items["vocab_de_vi"], 5, 8, 2)
+
+
+def _word_grid(words: list[str], rng, n=9) -> list[list[str]]:
+    """Bảng n×n: từ đặt ngang → hoặc dọc ↓ (có thể giao nhau ở chữ giống nhau), ô còn lại điền chữ ngẫu nhiên."""
+    for _ in range(300):
+        g = [[None] * n for _ in range(n)]
+        for w in sorted(words, key=len, reverse=True):
+            W = w.upper()
+            for _ in range(100):
+                dr, dc = rng.choice([(0, 1), (1, 0)])
+                r, c = rng.randrange(n - (len(W) - 1) * dr), rng.randrange(n - (len(W) - 1) * dc)
+                cells = [(r + dr * k, c + dc * k) for k in range(len(W))]
+                if all(g[a][b] in (None, ch) for (a, b), ch in zip(cells, W)):
+                    for (a, b), ch in zip(cells, W):
+                        g[a][b] = ch
+                    break
+            else:
+                break
+        else:
+            return [[x or rng.choice("ABCDEFGHIKLMNORSTUW") for x in row] for row in g]
+    raise RuntimeError(f"không xếp được {words}")
+
+
 # ---------- nạp + kiểm tra nội dung ----------
 def _need(cond, where, msg):
     if not cond:
@@ -295,11 +440,59 @@ def load(folder: Path = CONTENT) -> dict:
             v["answer"] = v["answer"] if isinstance(v["answer"], list) else [v["answer"]]
             if new("qa", v["prompt"]):
                 items["qa"].append(v)
+
+        for v in d.get("pairs", []):  # Ordnen Sie zu: nối cột trái với cột phải
+            w = f"{f.name} pairs {v.get('title')}"
+            _need(v.get("title") and v.get("tag") and len(v.get("items", [])) >= 3, w, "cần title, tag, ≥3 cặp")
+            _need(all(len(p) == 2 for p in v["items"]) and len({p[0] for p in v["items"]}) == len(v["items"]), w, "mỗi cặp [trái, phải]; vế trái không trùng")
+            if new("pairs", v["title"]):
+                items["pairs"].append({**base, "topic": "buch", **v})
+
+        for v in d.get("texts", []):  # Wortkasten: đoạn văn nhiều chỗ ___ + hộp từ chung
+            w = f"{f.name} texts {v.get('title')}"
+            _need(v.get("title") and v.get("tag") and v.get("text"), w, "cần title, text, tag")
+            _need(v["text"].count("___") == len(v.get("answers", [])) >= 2, w, "số ___ phải bằng số answers (≥2)")
+            _need(all(a in v.get("bank", []) for a in v["answers"]), w, "mọi answer phải nằm trong bank")
+            if new("wortkasten", v["title"]):
+                items["wortkasten"].append({**base, "topic": "buch", **v})
+
+        for v in d.get("sorts", []):  # Sortieren: xếp từ vào nhóm
+            w = f"{f.name} sorts {v.get('title')}"
+            _need(v.get("title") and v.get("tag") and len(v.get("cats", [])) >= 2 and len(v.get("items", {})) >= 3, w, "cần title, tag, ≥2 cats, ≥3 items")
+            _need(all(c in v["cats"] for c in v["items"].values()), w, "giá trị của items phải nằm trong cats")
+            if new("sort", v["title"]):
+                items["sort"].append({**base, "topic": "buch", "key": v["title"], **v})
+
+        for v in d.get("dialogs", []):  # sắp xếp các dòng hội thoại
+            w = f"{f.name} dialogs {v.get('title')}"
+            _need(v.get("title") and v.get("tag") and len(v.get("lines", [])) >= 3, w, "cần title, tag, ≥3 lines")
+            _need(len(set(v["lines"])) == len(v["lines"]), w, "các dòng không được trùng nhau")
+            if new("dialog_order", v["title"]):
+                items["dialog_order"].append({**base, "topic": "buch", **v})
+
+        for v in d.get("reads", []):  # đoạn văn + các câu richtig/falsch
+            w = f"{f.name} reads {v.get('title')}"
+            _need(v.get("title") and v.get("tag") and v.get("text") and v.get("statements"), w, "cần title, text, tag, statements")
+            for st_ in v["statements"]:
+                _need(st_.get("s") and isinstance(st_.get("ok"), bool), w, "mỗi statement cần s và ok (true/false)")
+                if new("read_tf", f"{v['title']}:{st_['s']}"):
+                    items["read_tf"].append({**base, "topic": "buch", "title": v["title"], "text": v["text"], "tag": v["tag"], **st_})
+        for v in d.get("writes", []):  # bài viết tự do: đề + checklist regex + bài mẫu
+            w = f"{f.name} writes {v.get('title')}"
+            _need(v.get("title") and v.get("tag") and v.get("prompt") and v.get("sample") and v.get("checks"), w, "cần title, tag, prompt, sample, checks")
+            for c in v["checks"]:
+                _need(c.get("label") and c.get("any"), w, "mỗi check cần label và any (danh sách regex)")
+                for r in c["any"]:
+                    re.compile(r)
+                _need(any(re.search(r, v["sample"], re.I) for r in c["any"]), w, f"bài mẫu không đạt check '{c['label']}'")
+            if new("write", v["title"]):
+                items["write"].append({**base, "topic": "buch", "min_words": 15, **v})
     sents = items["translate"]
     items["spot_sentence"] = [v for v in sents if len(v["de"].split()) >= 4]
     items["find_error"] = [{**v, "tag": "fehlersuche"} for v in sents if verb_error(v["de"].split(), items["verb"])]
     items["cloze_type"] = [{**v, "tag": "satz_luecke"} for v in sents if blank_candidates(v["de"].split(), items["verb"])]
     items["odd_one"] = [v for v in items["vocab_de_vi"] if v["topic"] in ODD_VI and v["full"] not in ODD_BAD]
+    _auto_items(items)
     vi_of = {normalize(x["de"]): x["vi"] for x in items["translate"]}  # nghĩa Việt cho đáp án qa trùng một câu mẫu (vd. Imperativ)
     for x in items["qa"]:
         x.setdefault("vi", next((vi_of[normalize(a)] for a in x["answer"] if normalize(a) in vi_of), None))
@@ -314,7 +507,7 @@ def _choices(correct, pool, k=3):
     return opts
 
 
-def make_question(kind: str, it: dict, content: dict, rng=random) -> dict:
+def make_question(kind: str, it: dict, content: dict, rng=random, hist: dict | None = None) -> dict:
     q = {"kind": kind, "lektion": it.get("lektion", 0), "topic": it.get("topic", ""), "options": []}
     allv = content["items"]["vocab_de_vi"]
     if kind == "vocab_de_vi":
@@ -398,13 +591,147 @@ def make_question(kind: str, it: dict, content: dict, rng=random) -> dict:
     elif kind == "word_to_num":
         n = it["n"]
         q |= dict(tag="zahlen", type="text", id=f"{kind}:{n}", prompt=f"Số nào? **{number_to_german(n)}**", answer=str(n))
+    elif kind in ("pairs", "sort", "wortkasten"):  # nhiều ô chọn: một câu, mỗi ô là một lần thử riêng (xem part_attempts)
+        base = f"{kind}:{it.get('key', it['title'])}"
+        body = gaps = None
+        if kind == "wortkasten":
+            rows = [(j, f"({j + 1})", a) for j, a in enumerate(it["answers"])]
+            src = it["bank"]
+            gaps = dict(parts=it["text"].replace("  ", "\n\n").split("___"), answers=it["answers"])  # hai dấu cách trong YAML = xuống dòng
+            body = _gap_body(gaps, set(range(len(rows))))
+        else:
+            lst = [tuple(x) for x in it["items"]] if kind == "pairs" else list(it["items"].items())
+            rows = [(j, *lst[j]) for j in _pick_parts(lst, kind, base, rng, hist)]
+            rng.shuffle(rows)
+            src = [b for _, _, b in rows] if kind == "pairs" else it["cats"]
+        opts = list(dict.fromkeys(src))
+        if kind != "sort":
+            rng.shuffle(opts)
+        q |= dict(tag=it["tag"], type="match", single=True, id=base, prompt=it["title"], body=body, gaps=gaps,
+                  pairs=[dict(de=a, vi=b) for _, a, b in rows], answer=[b for _, _, b in rows], options=opts,
+                  part_idx=[j for j, _, _ in rows], part_prompts=[f"{it['title']} — {a}" for _, a, _ in rows])
+    elif kind == "conj_table":
+        q |= dict(tag=it["tag"], type="table", id=f"{kind}:{it['inf']}", prompt=f"Hoàn thành bảng chia **{it['inf']}** ({it.get('vi', '')})",
+                  answer=it["forms"], prefill=sorted(rng.sample(range(6), 2)),
+                  part_idx=list(range(6)), part_prompts=[f"{it['inf']}: {pr} ___" for pr in PRONOUNS])
+    elif kind == "dialog_order":
+        q |= dict(tag=it["tag"], type="order", lines=True, id=f"{kind}:{it['title']}", prompt=f"Sắp xếp các dòng thành hội thoại: **{it['title']}**",
+                  answer=it["lines"], alts=[], options=rng.sample(it["lines"], len(it["lines"])))
+    elif kind == "read_tf":
+        q |= dict(tag=it["tag"], type="choice", inline=True, id=f"{kind}:{it['title']}:{it['s']}", prompt=f"Câu này **richtig** hay **falsch**? _{it['s']}_",
+                  body="> " + it["text"].replace("\n", "\n> "), answer="richtig" if it["ok"] else "falsch", options=["richtig", "falsch"],
+                  note=it.get("fix") or None)
+    elif kind == "write":
+        q |= dict(tag=it["tag"], type="write", id=f"{kind}:{it['title']}", title=it["title"], prompt=f"Viết: **{it['title']}**", body=it["prompt"],
+                  answer=it["sample"], checks=it["checks"], min_words=it["min_words"], note="Bài mẫu (không phải đáp án duy nhất): " + it["sample"])
+    elif kind == "punct":
+        toks = it["de"].split()
+        mark = "." if toks[-1].endswith(".") else "?"
+        q |= dict(tag="satzzeichen", type="choice", inline=True, id=f"{kind}:{it['de']}",
+                  prompt=f"Câu này kết thúc bằng dấu nào? **{' '.join(toks)[:-1]}＿**  \n_{it['vi']}_",
+                  answer=". (câu kể / mệnh lệnh)" if mark == "." else "? (câu hỏi)", options=[". (câu kể / mệnh lệnh)", "? (câu hỏi)"], note=f"Câu đầy đủ: {it['de']}")
+    elif kind == "ending":
+        toks = it["de"].split()
+        b = _bare(toks[it["idx"]])
+        shown = toks[:it["idx"]] + [toks[it["idx"]].replace(b, it["stem"] + "＿＿", 1)] + toks[it["idx"] + 1:]
+        q |= dict(tag=it["tag"], type="text", id=f"{kind}:{it['de']}", answer=[it["ending"]], note=f"Câu đầy đủ: {it['de']}",
+                  prompt=f"Điền đuôi động từ: **{' '.join(shown)}**  \n_{it['vi']}_")
+    elif kind == "letters":
+        masked = re.sub("[aeiouäöüAEIOUÄÖÜ]", "＿", it["de"]).upper()  # không dùng * vì Markdown hiểu là in đậm
+        ans = f"{it['art']} {it['de']}, die {it['pl']}"
+        q |= dict(tag="plural", type="text", id=f"{kind}:{it['de']}", answer=[ans],
+                  prompt=f"Điền nguyên âm còn thiếu, viết mạo từ + từ + số nhiều (dạng: der Tisch, die Tische): **{masked}**  \n_{it['vi']}_")
+    elif kind == "word_chain":
+        ws = rng.sample(it["words"], len(it["words"]))
+        q |= dict(tag="vocab", type="words", id=f"{kind}:{it['key']}", answer=it["words"],
+                  prompt=f"Wortschlange: tách thành {len(ws)} từ thuộc chủ đề **{ODD_VI[it['topic']]}** (gõ các từ cách nhau bằng khoảng trắng): **{''.join(ws).upper()}**")
+    elif kind == "word_search":
+        grid = _word_grid(it["words"], rng)
+        q |= dict(tag="vocab", type="words", id=f"{kind}:{it['key']}", answer=it["words"], body="```\n" + "\n".join(" ".join(r) for r in grid) + "\n```",
+                  prompt=f"Wortsuche: tìm {len(it['words'])} từ thuộc chủ đề **{ODD_VI[it['topic']]}** (nằm ngang → hoặc dọc ↓; gõ các từ cách nhau bằng khoảng trắng)")
     else:
         raise KeyError(kind)
     return q
 
 
+def _gap_body(g: dict, blank: set) -> str:
+    """Đoạn văn hộp từ: chỗ trống đánh số (ô cần làm), ô đã đúng hiện sẵn đáp án in đậm."""
+    n = len(g["parts"]) - 1
+    return "".join(x + ((f"**({i + 1})** ＿＿＿" if i in blank else f"**{g['answers'][i]}**") if i < n else "") for i, x in enumerate(g["parts"]))
+
+
+def _pick_parts(lst: list, kind: str, base: str, rng, hist: dict | None, k=6) -> list[int]:
+    """Tối đa k ô mỗi câu; ô (từ/cặp) từng sai nhiều được chọn nhiều hơn. Xếp nhóm cần ≥2 nhóm khác nhau."""
+    idx = list(range(len(lst)))
+    if len(idx) <= k:
+        return idx
+    for _ in range(30):
+        pick = sorted(sorted(idx, key=lambda j: rng.random() ** (1 / (0.15 + (hist or {}).get(f"{base}#{j}", 0.5))), reverse=True)[:k])
+        if kind != "sort" or len({lst[j][1] for j in pick}) > 1:
+            return pick
+    return idx[:k]
+
+
+def part_attempts(q: dict, given: list) -> list[tuple[dict, bool, str]]:
+    """Bài nhiều ô (nối cột, xếp nhóm, hộp từ, bảng chia) -> mỗi ô là một lần thử riêng (id kind:key#ô) để biết đúng ô/nhóm nào sai.
+    Ô có sẵn đáp án (bảng chia) không tính."""
+    rows = []
+    for k, g in enumerate(given):
+        if q["type"] == "table" and k in q["prefill"]:
+            continue
+        a = q["answer"][k]
+        ok = normalize(g or "") == normalize(a) if q["type"] == "table" else g == a
+        sub = dict(id=f"{q['id']}#{q['part_idx'][k]}", tag=q["tag"], kind=q["kind"], lektion=q["lektion"], topic=q["topic"],
+                   prompt=q["part_prompts"][k], type="text", answer=a)
+        rows.append((sub, ok, g))
+    return rows
+
+
+def retry_question(q: dict, picks=None, rng=random) -> dict:
+    """Câu làm sai -> câu hỏi lại. Bài nhiều ô chỉ hỏi lại các ô sai: hộp từ/bảng chia hiện sẵn đáp án các ô đã đúng,
+    nối cột/xếp nhóm giữ ô sai kèm thêm tối đa 2 ô đúng làm ngữ cảnh."""
+    r = {**q, "retry": True}
+    if not picks or q["type"] not in ("match", "table") or (q["type"] == "match" and not q.get("single")):
+        return r
+    if q["type"] == "table":
+        right = {k for k, g in enumerate(picks) if normalize(g or "") == normalize(q["answer"][k])}
+        return {**r, "prefill": sorted(set(q["prefill"]) | right)}
+    wrong = [k for k, g in enumerate(picks) if g != q["answer"][k]]
+    keep = list(wrong)
+    if q["kind"] != "wortkasten":
+        ok = [k for k in range(len(picks)) if k not in wrong]
+        keep += rng.sample(ok, min(max(0, 3 - len(wrong)), len(ok)))
+    keep.sort()
+    ans = [q["answer"][k] for k in keep]
+    r |= dict(pairs=[q["pairs"][k] for k in keep], answer=ans, part_idx=[q["part_idx"][k] for k in keep],
+              part_prompts=[q["part_prompts"][k] for k in keep], prompt=q["prompt"] + "  \n_(chỉ các phần bạn làm sai)_")
+    if q["kind"] == "pairs":
+        r["options"] = rng.sample(list(dict.fromkeys(ans)), len(set(ans)))
+    if q["kind"] == "wortkasten":
+        r["body"] = _gap_body(q["gaps"], {q["part_idx"][k] for k in wrong})
+    return r
+
+
+def part_hist(df: pd.DataFrame) -> dict:
+    """{id ô: tỉ lệ sai làm mượt trên RECENT lần gần nhất} cho các ô của bài nhiều ô."""
+    if df.empty:
+        return {}
+    p = df[df["item_id"].str.contains("#", regex=False)]
+    if p.empty:
+        return {}
+    p = p.sort_values("ts").groupby("item_id").tail(RECENT)
+    g = p.groupby("item_id")["correct"].agg(n="size", w=lambda x: int((1 - x).sum()))
+    return {k: _err(r.w, r.n) for k, r in g.iterrows()}
+
+
+def _base_ids(s: pd.Series) -> pd.Series:
+    """item_id -> khóa câu: verb: gộp mọi ngôi; bài nhiều ô gộp mọi ô (#ô) để tỉ lệ sai của câu = tỉ lệ ô sai."""
+    s = s.where(~s.str.startswith("verb:"), s.str.rsplit(":", n=1).str[0] + ":")
+    return s.where(~s.str.match(r"^(pairs|sort|wortkasten|conj_table|write):"), s.str.rsplit("#", n=1).str[0])
+
+
 _FIXED_TAG = {"spot_sentence": "wortstellung", "find_error": "fehlersuche", "cloze_type": "satz_luecke", "odd_one": "vocab", "vocab_match": "vocab", "vocab_de_vi": "vocab", "vocab_vi_de": "vocab", "artikel": "artikel_gender", "plural": "plural", "translate": "translate",
-              "num_to_word": "zahlen", "word_to_num": "zahlen"}
+              "num_to_word": "zahlen", "word_to_num": "zahlen", "punct": "satzzeichen", "letters": "plural", "word_chain": "vocab", "word_search": "vocab"}
 
 
 def pron_hint(vi: str) -> str:
@@ -462,8 +789,7 @@ def pick(pool: list[tuple[str, dict, str]], df: pd.DataFrame, n: int, weak=False
     use = weak and not df.empty
     seen = set()
     if not df.empty:  # câu chưa từng làm luôn được đưa lên trước, cả khi weak=False
-        ids0 = df["item_id"].where(~df["item_id"].str.startswith("verb:"), df["item_id"].str.rsplit(":", n=1).str[0] + ":")
-        seen = set(ids0)
+        seen = set(_base_ids(df["item_id"]))
     if use:
         d = df.sort_values("ts").assign(kind=lambda x: x["item_id"].str.split(":").str[0])  # id luôn bắt đầu bằng kind
         if "topic" not in d:
@@ -472,7 +798,7 @@ def pick(pool: list[tuple[str, dict, str]], df: pd.DataFrame, n: int, weak=False
         rec = lambda cols: {k: _err(r.w, r.n) for k, r in d.groupby(cols).tail(RECENT).groupby(cols).apply(agg).iterrows()}
         t_n = {t: r.n for t, r in d.groupby("tag").tail(RECENT).groupby("tag").apply(agg).iterrows()}
         t_err, k_err, tp_err = rec("tag"), rec(["tag", "kind"]), rec(["tag", "topic"])
-        ids = d["item_id"].where(~d["item_id"].str.startswith("verb:"), d["item_id"].str.rsplit(":", n=1).str[0] + ":")  # verb: gộp mọi ngôi
+        ids = _base_ids(d["item_id"])
         i_err = {k: _err(r.w, r.n) for k, r in d.assign(k=ids).groupby("k").apply(agg).iterrows()}
         n_unseen = lambda c: sum(_item_key(k, it) not in i_err for k, it in c)
         unseen = lambda c: n_unseen(c) / len(c)
@@ -566,6 +892,18 @@ def _item_key(kind: str, it: dict) -> str:
         return f"{kind}:{it['de']}"
     if kind == "odd_one":
         return f"odd_one:{it['full']}"
+    if kind == "conj_table":
+        return f"conj_table:{it['inf']}"
+    if kind in ("pairs", "wortkasten", "dialog_order"):
+        return f"{kind}:{it['title']}"
+    if kind in ("sort", "word_chain", "word_search"):
+        return f"{kind}:{it.get('key', it.get('title'))}"
+    if kind == "read_tf":
+        return f"read_tf:{it['title']}:{it['s']}"
+    if kind == "write":
+        return f"write:{it['title']}"
+    if kind in ("ending", "punct", "letters"):
+        return f"{kind}:{it['de']}"
     if kind == "qa":
         return f"qa:{it['prompt']}"
     return f"{kind}:{it['n']}"
