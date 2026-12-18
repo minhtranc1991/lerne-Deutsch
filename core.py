@@ -634,7 +634,7 @@ def make_question(kind: str, it: dict, content: dict, rng=random, hist: dict | N
         toks = it["de"].split()
         b = _bare(toks[it["idx"]])
         shown = toks[:it["idx"]] + [toks[it["idx"]].replace(b, it["stem"] + "＿＿", 1)] + toks[it["idx"] + 1:]
-        q |= dict(tag=it["tag"], type="text", id=f"{kind}:{it['de']}", answer=[it["ending"]], note=f"Câu đầy đủ: {it['de']}",
+        q |= dict(tag=it["tag"], type="text", id=f"{kind}:{it['de']}", answer=[it["ending"], b], note=f"Đáp án: -{it['ending']} (gõ '{it['ending']}' hoặc cả từ '{b}'). Câu đầy đủ: {it['de']}",  # chấp nhận cả từ đầy đủ
                   prompt=f"Điền đuôi động từ: **{' '.join(shown)}**  \n_{it['vi']}_")
     elif kind == "letters":
         masked = re.sub("[aeiouäöüAEIOUÄÖÜ]", "＿", it["de"]).upper()  # không dùng * vì Markdown hiểu là in đậm

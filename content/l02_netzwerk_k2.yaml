@@ -398,15 +398,15 @@ mcq:
   - {q: "___ Sie gern, Frau Grams?", options: [Tanzen, Tanzt], answer: Tanzen, tag: konj_s_stem}
   - {q: "___ ihr gern?", options: [Fotografierst, Fotografiert], answer: Fotografiert, tag: konj_regular}
   # Übungsbuch K2 (7f): đọc hiểu, Text A: Amina Mazin
-  - {q: "Amina Mazin ist ___.", options: [Studentin, Lehrerin, Ärztin, Köchin], answer: Studentin, tag: funktion}
-  - {q: "Die Universität ist ___.", options: [sehr groß, im Kino, am Nachmittag, Studentin], answer: sehr groß, tag: funktion}
-  - {q: "Amina lernt ___.", options: [am Nachmittag, im Kino, sehr groß, Studentin], answer: am Nachmittag, tag: funktion}
-  - {q: "Amina arbeitet am Samstag ___.", options: [im Kino, am Nachmittag, sehr groß, Studentin], answer: im Kino, tag: funktion}
+  - {q: "Text A: _Amina Mazin lernt an der Universität. Die Universität ist sehr groß._ — Amina Mazin ist ___.", options: [Studentin, Lehrerin, Ärztin, Köchin], answer: Studentin, tag: funktion}
+  - {q: "Text A: _Amina Mazin ist Studentin. Die Universität ist sehr groß. Sie lernt am Nachmittag. Am Samstag arbeitet sie im Kino._ — Die Universität ist ___.", options: [sehr groß, im Kino, am Nachmittag, Studentin], answer: sehr groß, tag: funktion}
+  - {q: "Text A: _Amina Mazin ist Studentin. Die Universität ist sehr groß. Sie lernt am Nachmittag. Am Samstag arbeitet sie im Kino._ — Amina lernt ___.", options: [am Nachmittag, im Kino, sehr groß, Studentin], answer: am Nachmittag, tag: funktion}
+  - {q: "Text A: _Amina Mazin ist Studentin. Die Universität ist sehr groß. Sie lernt am Nachmittag. Am Samstag arbeitet sie im Kino._ — Amina arbeitet am Samstag ___.", options: [im Kino, am Nachmittag, sehr groß, Studentin], answer: im Kino, tag: funktion}
   # Übungsbuch K2 (7f): Text C, Fabian Höflinger
-  - {q: "Was ist Fabian Höflinger von Beruf?", options: [Taxifahrer, Kellner, Arzt, Lehrer], answer: Taxifahrer, tag: funktion}
-  - {q: "Wo arbeitet Herr Höflinger?", options: [Bei „Taxi Zentral“, Im Krankenhaus, Im Restaurant, Am Freitag], answer: Bei „Taxi Zentral“, tag: funktion}
-  - {q: "Wie viele Kilometer fährt er?", options: [68.000 pro Jahr, Am Freitag, Bei „Taxi Zentral“, Taxifahrer], answer: 68.000 pro Jahr, tag: funktion}
-  - {q: "Wann hat er frei?", options: [Am Freitag, 68.000 pro Jahr, Bei „Taxi Zentral“, Taxifahrer], answer: Am Freitag, tag: funktion}
+  - {q: "Text C: _Fabian Höflinger arbeitet bei „Taxi Zentral“. Er fährt 68.000 Kilometer pro Jahr. Am Freitag hat er frei._ — Was ist Fabian Höflinger von Beruf?", options: [Taxifahrer, Kellner, Arzt, Lehrer], answer: Taxifahrer, tag: funktion}
+  - {q: "Text C: _Fabian Höflinger ist Taxifahrer. Er arbeitet bei „Taxi Zentral“. Er fährt 68.000 Kilometer pro Jahr. Am Freitag hat er frei._ — Wo arbeitet Herr Höflinger?", options: [Bei „Taxi Zentral“, Im Krankenhaus, Im Restaurant, Am Freitag], answer: Bei „Taxi Zentral“, tag: funktion}
+  - {q: "Text C: _Fabian Höflinger ist Taxifahrer. Er arbeitet bei „Taxi Zentral“. Er fährt 68.000 Kilometer pro Jahr. Am Freitag hat er frei._ — Wie viele Kilometer fährt er?", options: [68.000 pro Jahr, Am Freitag, Bei „Taxi Zentral“, Taxifahrer], answer: 68.000 pro Jahr, tag: funktion}
+  - {q: "Text C: _Fabian Höflinger ist Taxifahrer. Er arbeitet bei „Taxi Zentral“. Er fährt 68.000 Kilometer pro Jahr. Am Freitag hat er frei._ — Wann hat er frei?", options: [Am Freitag, 68.000 pro Jahr, Bei „Taxi Zentral“, Taxifahrer], answer: Am Freitag, tag: funktion}
   # Übungsbuch K2 (11a): der / das / die
   - {q: "Mạo từ của Ärztin:", options: [der, die, das], answer: die, tag: artikel_gender}
   - {q: "Mạo từ của Kino:", options: [der, die, das], answer: das, tag: artikel_gender}
@@ -598,7 +598,7 @@ qa:
   - {prompt: "Chia **arbeiten** với du", answer: ["arbeitest", "du arbeitest"], tag: konj_t_d_stem}
   - {prompt: "Chia **arbeiten** với er/sie", answer: ["arbeitet", "er arbeitet", "sie arbeitet"], tag: konj_t_d_stem}
   # Übungsbuch K2 (7f): đọc hiểu, Text B sửa lỗi
-  - {prompt: "Sửa lỗi sai. Leon Schöppe ist ~~Taxifahrer~~ von Beruf. Nghề đúng (gõ một từ):", answer: ["Kellner"], tag: funktion}
+  - {prompt: "Text B: _Leon Schöppe arbeitet in zwei Restaurants. Am Abend und am Wochenende arbeitet er._ Sửa lỗi sai: Leon Schöppe ist ~~Taxifahrer~~ von Beruf. Nghề đúng (phục vụ bàn, gõ một từ):", answer: ["Kellner"], tag: funktion}
   # Kapiteltest K2, Aufgabe 2
   - {prompt: "Viết tiếp: **Montag, ...** (6 ngày còn lại, cách nhau bằng dấu phẩy)", answer: ["Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag"], tag: tage}
   # Kapiteltest K2, Aufgabe 3: Artikel + Plural (dạng "der Tag, die Tage")
