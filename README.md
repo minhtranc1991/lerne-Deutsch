@@ -48,7 +48,7 @@ Mỗi lượt gồm 10, 20 hoặc 50 câu. Kết quả từng câu được ghi 
 
 - Nghĩa tiếng Việt trong các file `*_netzwerk_*.yaml` do AI dịch từ danh sách từ của sách, chưa được người bản ngữ kiểm tra.
 - Đáp án bài tập khi sách không kèm lời giải lấy theo kiến thức ngữ pháp A1, có thể sai sót.
-- Nội dung mới chỉ gồm Lektion 1–3.
+- Nội dung mới chỉ gồm Lektion 1–4.
 - Các đoạn đọc hiểu (`reads`) viết lại theo đáp án Übungsbuch, không phải nguyên văn Kursbuch. Chưa có Kreuzworträtsel; Wortsuche chỉ đặt từ ngang hoặc dọc.
 - Bài viết tự do: LanguageTool bỏ sót nhiều lỗi của người mới học (ví dụ `mit der Bus`, `in der Berlin` không bị báo), nên ngữ pháp mục tiêu dựa vào checklist regex; checklist chỉ kiểm tra có/không có mẫu câu, không hiểu nghĩa. Từ viết hoa giữa câu không có trong từ điển được coi là tên riêng và bỏ qua. Lần chấm đầu chậm vài giây vì khởi động Java. Chưa có bài dựa trên tranh/bản đồ/âm thanh.
 - Chưa có spaced repetition theo lịch; ưu tiên điểm yếu dựa trên tỉ lệ sai gần đây, độ phủ và lịch sử từng câu.

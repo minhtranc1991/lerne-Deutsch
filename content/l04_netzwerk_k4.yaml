@@ -1,0 +1,359 @@
+# Netzwerk neu A1, Kapitel 4 "Guten Appetit!" = Lektion 4. Nguồn: Lösungen Übungsbuch K4 (1–11) và transkript audio Kursbuch K4.
+# Nghĩa tiếng Việt do AI dịch. Lớp chưa học K4 (Buổi 15 mới ở Lektion 3), nên chưa có mục "Buổi NN".
+lektion: 4
+buoi: "Netzwerk K4"
+
+vocab:
+  # Lebensmittel (Übungsbuch 1a, 1b, 3c, 10b)
+  - {de: Gurke, vi: "quả dưa leo", art: die, pl: Gurken, topic: essen}
+  - {de: Fleisch, vi: "thịt", art: das, topic: essen}
+  - {de: Wurst, vi: "xúc xích, thịt nguội", art: die, pl: Würste, topic: essen}
+  - {de: Würstchen, vi: "xúc xích nhỏ", art: das, pl: Würstchen, topic: essen}
+  - {de: Ei, vi: "quả trứng", art: das, pl: Eier, topic: essen}
+  - {de: Butter, vi: "bơ", art: die, topic: essen}
+  - {de: Joghurt, vi: "sữa chua", art: der, pl: Joghurts, topic: essen}
+  - {de: Milch, vi: "sữa", art: die, topic: essen}
+  - {de: Schinken, vi: "giăm bông", art: der, topic: essen}
+  - {de: Tomate, vi: "quả cà chua", art: die, pl: Tomaten, topic: essen}
+  - {de: Apfel, vi: "quả táo", art: der, pl: Äpfel, topic: essen}
+  - {de: Birne, vi: "quả lê", art: die, pl: Birnen, topic: essen}
+  - {de: Banane, vi: "quả chuối", art: die, pl: Bananen, topic: essen}
+  - {de: Obst, vi: "trái cây", art: das, topic: essen}
+  - {de: Gemüse, vi: "rau", art: das, topic: essen}
+  - {de: Salat, vi: "xà lách, salad", art: der, pl: Salate, topic: essen}
+  - {de: Kartoffel, vi: "khoai tây", art: die, pl: Kartoffeln, topic: essen}
+  - {de: Nudel, vi: "sợi mì", art: die, pl: Nudeln, topic: essen}
+  - {de: Reis, vi: "gạo, cơm", art: der, topic: essen}
+  - {de: Fisch, vi: "cá", art: der, pl: Fische, topic: essen}
+  - {de: Hähnchen, vi: "thịt gà", art: das, pl: Hähnchen, topic: essen}
+  - {de: Suppe, vi: "món súp", art: die, pl: Suppen, topic: essen}
+  - {de: Käse, vi: "phô mai", art: der, topic: essen}
+  - {de: Sahne, vi: "kem tươi", art: die, topic: essen}
+  - {de: Brot, vi: "bánh mì (ổ)", art: das, pl: Brote, topic: essen}
+  - {de: Brötchen, vi: "bánh mì nhỏ", art: das, pl: Brötchen, topic: essen}
+  - {de: Kuchen, vi: "bánh ngọt", art: der, pl: Kuchen, topic: essen}
+  - {de: Keks, vi: "bánh quy", art: der, pl: Kekse, topic: essen}
+  - {de: Müsli, vi: "ngũ cốc muesli", art: das, topic: essen}
+  - {de: Marmelade, vi: "mứt", art: die, pl: Marmeladen, topic: essen}
+  - {de: Schokolade, vi: "sô cô la", art: die, pl: Schokoladen, topic: essen}
+  - {de: Zucker, vi: "đường", art: der, topic: essen}
+  - {de: Salz, vi: "muối", art: das, topic: essen}
+  - {de: Pfeffer, vi: "hạt tiêu", art: der, topic: essen}
+  - {de: Essig, vi: "giấm", art: der, topic: essen}
+  - {de: Öl, vi: "dầu ăn", art: das, topic: essen}
+  - {de: Olive, vi: "quả ô liu", art: die, pl: Oliven, topic: essen}
+  - {de: "Pommes frites", vi: "khoai tây chiên", topic: essen}
+  # Getränke
+  - {de: Wasser, vi: "nước", art: das, topic: trinken}
+  - {de: Saft, vi: "nước ép", art: der, pl: Säfte, topic: trinken}
+  - {de: Tee, vi: "trà", art: der, pl: Tees, topic: trinken}
+  - {de: Kaffee, vi: "cà phê", art: der, topic: trinken}
+  - {de: Getränk, vi: "đồ uống", art: das, pl: Getränke, topic: trinken}
+  - {de: Cola, vi: "cô ca", art: die, topic: trinken}
+  - {de: Orangensaft, vi: "nước cam", art: der, topic: trinken}
+  # Einkaufen (Kursbuch 1.41–1.52)
+  - {de: Supermarkt, vi: "siêu thị", art: der, pl: Supermärkte, topic: einkaufen}
+  - {de: Markt, vi: "chợ", art: der, pl: Märkte, topic: einkaufen}
+  - {de: Bäckerei, vi: "tiệm bánh mì", art: die, pl: Bäckereien, topic: einkaufen}
+  - {de: Metzgerei, vi: "tiệm thịt", art: die, pl: Metzgereien, topic: einkaufen}
+  - {de: Angebot, vi: "hàng khuyến mãi", art: das, pl: Angebote, topic: einkaufen}
+  - {de: Kassenzettel, vi: "hóa đơn thanh toán", art: der, pl: Kassenzettel, topic: einkaufen}
+  - {de: Einkaufswagen, vi: "xe đẩy mua hàng", art: der, pl: Einkaufswagen, topic: einkaufen}
+  - {de: Tüte, vi: "túi", art: die, pl: Tüten, topic: einkaufen}
+  - {de: Stück, vi: "miếng, cái", art: das, pl: Stücke, topic: einkaufen}
+  - {de: Cent, vi: "xu (cent)", art: der, pl: Cent, topic: einkaufen}
+  - {de: Gramm, vi: "gam", art: das, topic: einkaufen}
+  - {de: Kilo, vi: "ký", art: das, pl: Kilos, topic: einkaufen}
+  - {de: Liter, vi: "lít", art: der, pl: Liter, topic: einkaufen}
+  - {de: Glas, vi: "hũ, ly", art: das, pl: Gläser, topic: einkaufen}
+  - {de: Flasche, vi: "chai", art: die, pl: Flaschen, topic: einkaufen}
+  - {de: Becher, vi: "cốc, hộp (sữa chua)", art: der, pl: Becher, topic: einkaufen}
+  - {de: Packung, vi: "gói, hộp", art: die, pl: Packungen, topic: einkaufen}
+  - {de: Dose, vi: "lon", art: die, pl: Dosen, topic: einkaufen}
+  - {de: Frühstück, vi: "bữa sáng", art: das, topic: essen}
+  - {de: Abendbrot, vi: "bữa tối", art: das, topic: essen}
+  # Tính từ, động từ, mẫu câu
+  - {de: süß, vi: "ngọt", topic: adj}
+  - {de: lecker, vi: "ngon", topic: adj}
+  - {de: frisch, vi: "tươi", topic: adj}
+  - {de: billig, vi: "rẻ", topic: adj}
+  - {de: teuer, vi: "đắt", topic: adj}
+  - {de: satt, vi: "no", topic: adj}
+  - {de: essen, vi: "ăn", topic: verb}
+  - {de: trinken, vi: "uống", topic: verb}
+  - {de: kaufen, vi: "mua", topic: verb}
+  - {de: brauchen, vi: "cần", topic: verb}
+  - {de: kosten, vi: "có giá", topic: verb}
+  - {de: schmecken, vi: "có vị, ngon miệng", topic: verb}
+  - {de: möchten, vi: "muốn (lịch sự)", topic: verb}
+  - {de: mögen, vi: "thích", topic: verb}
+  - {de: probieren, vi: "thử, nếm", topic: verb}
+  - {de: gern, vi: "thích (làm gì)", topic: funktion}
+  - {de: "Guten Appetit!", vi: "Chúc ăn ngon!", topic: funktion}
+  - {de: "Was darf's sein?", vi: "Bạn cần gì ạ?", topic: funktion}
+  - {de: "Sonst noch etwas?", vi: "Còn gì nữa không ạ?", topic: funktion}
+  - {de: "Das macht zusammen ...", vi: "Tổng cộng là ...", topic: funktion}
+
+verbs:
+  - {inf: essen, vi: "ăn", forms: [esse, isst, isst, essen, esst, essen], tag: konj_stem_change}
+  - {inf: trinken, vi: "uống", forms: [trinke, trinkst, trinkt, trinken, trinkt, trinken], tag: konj_regular}
+  - {inf: kaufen, vi: "mua", forms: [kaufe, kaufst, kauft, kaufen, kauft, kaufen], tag: konj_regular}
+  - {inf: brauchen, vi: "cần", forms: [brauche, brauchst, braucht, brauchen, braucht, brauchen], tag: konj_regular}
+  - {inf: kosten, vi: "có giá", forms: [koste, kostest, kostet, kosten, kostet, kosten], tag: konj_t_d_stem}
+  - {inf: möchten, vi: "muốn (lịch sự)", forms: [möchte, möchtest, möchte, möchten, möchtet, möchten], tag: modalverb}
+  - {inf: mögen, vi: "thích", forms: [mag, magst, mag, mögen, mögt, mögen], tag: modalverb}
+
+mcq:
+  # Übungsbuch 4, 6a: ein/eine/einen và kein/keine/keinen (Akkusativ)
+  - {q: "Ich kaufe ___ Salat.", options: [ein, eine, einen, keine], answer: einen, tag: artikel_unbestimmt}
+  - {q: "Wir brauchen ___ Gurke.", options: [ein, eine, einen, kein], answer: eine, tag: artikel_unbestimmt}
+  - {q: "Kilian kauft ___ Brot.", options: [ein, eine, einen, keinen], answer: ein, tag: artikel_unbestimmt}
+  - {q: "Tamara kauft ___ Kuchen.", options: [ein, eine, einen, keine], answer: einen, tag: artikel_unbestimmt}
+  - {q: "Tamara kauft ___ Salat. (không mua)", options: [kein, keine, keinen, keiner], answer: keinen, tag: negation_kein}
+  - {q: "Ich esse ___ Gurken. (không ăn)", options: [kein, keine, keinen, keiner], answer: keine, tag: negation_kein}
+  - {q: "Wir haben ___ Käse mehr.", options: [kein, keine, keinen, keiner], answer: keinen, tag: negation_kein}
+  - {q: "Wir haben ___ Getränke mehr.", options: [kein, keine, keinen, keiner], answer: keine, tag: negation_kein}
+  - {q: "Kilian kauft ___ Butter. (không mua)", options: [kein, keine, keinen, keiner], answer: keine, tag: negation_kein}
+  # Übungsbuch 8a, 9a: möchten và mögen
+  - {q: "Ich ___ einen Kaffee, bitte.", options: [möchte, möchtest, möchten, möchtet], answer: möchte, tag: modalverb}
+  - {q: "___ du auch ein Stück Schokolade?", options: [Möchte, Möchtest, Möchten, Möchtet], answer: Möchtest, tag: modalverb}
+  - {q: "Was ___ Sie, bitte?", options: [möchte, möchtest, möchten, möchtet], answer: möchten, tag: modalverb}
+  - {q: "Möchtet ihr noch ein Würstchen? — Ja, wir ___ gern noch eins.", options: [möchte, möchtest, möchten, möchtet], answer: möchten, tag: modalverb}
+  - {q: "Ich ___ Schokolade sehr gern.", options: [mag, magst, mögen, mögt], answer: mag, tag: modalverb}
+  - {q: "___ du Orangensaft?", options: [Mag, Magst, Mögen, Mögt], answer: Magst, tag: modalverb}
+  - {q: "Meine Kinder ___ keine Tomaten.", options: [mag, magst, mögen, mögt], answer: mögen, tag: modalverb}
+  - {q: "Ihr ___ Fisch nicht, oder?", options: [mag, magst, mögen, mögt], answer: mögt, tag: modalverb}
+  # Übungsbuch 7a, 7b: Zeitangaben am / um / von … bis
+  - {q: "Der Kurs beginnt ___ Montag.", options: [am, um, von, bis], answer: am, tag: praeposition}
+  - {q: "Der Kurs beginnt um 9 Uhr. ___ 9 ___ 12 Uhr ist Unterricht.", options: ["Von ... bis", "Am ... um", "Um ... bis", "Von ... um"], answer: "Von ... bis", tag: praeposition}
+  - {q: "Wir essen ___ halb eins.", options: [am, um, von, auf], answer: um, tag: praeposition}
+  - {q: "Wann ist das Konzert? — ___ Samstag um 20 Uhr.", options: [Am, Um, Im, Von], answer: Am, tag: praeposition}
+  # Übungsbuch 5b, 6: Uhrzeit (inoffiziell/offiziell)
+  - {q: "14:30 Uhr inoffiziell:", options: ["halb drei", "halb zwei", "Viertel nach zwei", "zwei Uhr dreißig nach"], answer: "halb drei", tag: zahlen}
+  - {q: "12:30 Uhr inoffiziell:", options: ["halb eins", "halb zwölf", "halb zwei", "Viertel nach zwölf"], answer: "halb eins", tag: zahlen}
+  - {q: "18:15 Uhr inoffiziell:", options: ["Viertel nach sechs", "Viertel vor sechs", "Viertel nach sieben", "halb sechs"], answer: "Viertel nach sechs", tag: zahlen}
+  - {q: "19:45 Uhr inoffiziell:", options: ["Viertel vor acht", "Viertel nach sieben", "Viertel vor sieben", "halb acht"], answer: "Viertel vor acht", tag: zahlen}
+  - {q: "Wie spät ist es? 16:00 Uhr offiziell lautet:", options: ["sechzehn Uhr", "sechs Uhr", "vierzehn Uhr", "sechzig Uhr"], answer: "sechzehn Uhr", tag: zahlen}
+  # Kursbuch: Gut gesagt / mẫu câu
+  - {q: "Bạn muốn hỏi giá của nước táo. Câu đúng:", options: ["Was kostet der Apfelsaft?", "Wo finde ich den Apfelsaft?", "Ich möchte den Apfelsaft.", "Was möchtest du?"], answer: "Was kostet der Apfelsaft?", tag: funktion}
+  - {q: "Bạn muốn hỏi chỗ để gạo trong siêu thị. Câu đúng:", options: ["Wo finde ich Reis?", "Was kostet Reis?", "Ich esse Reis.", "Möchten Sie Reis?"], answer: "Wo finde ich Reis?", tag: funktion}
+  - {q: "Người bán hỏi: „Sonst noch etwas?“ Bạn đã đủ, trả lời:", options: ["Nein, das ist alles, danke.", "Ja, ich bin satt.", "Guten Appetit!", "Das macht 7 Euro."], answer: "Nein, das ist alles, danke.", tag: funktion}
+  - {q: "Trước khi ăn, bạn nói:", options: ["Guten Appetit!", "Guten Abend!", "Auf Wiedersehen!", "Das macht zusammen 5 Euro."], answer: "Guten Appetit!", tag: funktion}
+
+cloze:
+  # Übungsbuch 1b, 3d: danh từ + mạo từ Akkusativ
+  - {text: "Ich esse ___ Brot mit Marmelade.", bank: [ein, eine, einen], answer: ein, tag: artikel_unbestimmt}
+  - {text: "Ich möchte ___ Apfelkuchen, bitte.", bank: [ein, eine, einen], answer: einen, tag: artikel_unbestimmt}
+  - {text: "Wir brauchen ___ Salat und ___ Gurke.", bank: [einen, eine, ein], answer: einen, tag: artikel_unbestimmt}
+  - {text: "Ich kaufe Kartoffeln, aber ich kaufe ___ Fleisch.", bank: [kein, keine, keinen], answer: kein, tag: negation_kein}
+  - {text: "Ich esse gern Tomaten, aber ich esse ___ Gurken.", bank: [kein, keine, keinen], answer: keine, tag: negation_kein}
+  # Übungsbuch 8a: möchten
+  - {text: "Was ___ Sie trinken?", bank: [möchte, möchten, möchtest], answer: möchten, tag: modalverb}
+  - {text: "Ich ___ ein Stück Käse, bitte.", bank: [möchte, möchten, möchtest], answer: möchte, tag: modalverb}
+  - {text: "___ du ein Glas Wasser?", bank: [Möchte, Möchten, Möchtest], answer: Möchtest, tag: modalverb}
+  # Übungsbuch 9a: mögen
+  - {text: "Ich ___ keinen Fisch.", bank: [mag, magst, mögen], answer: mag, tag: modalverb}
+  - {text: "Du ___ keine Schokolade?", bank: [mag, magst, mögen], answer: magst, tag: modalverb}
+  - {text: "Wir ___ gern Pizza.", bank: [mag, magst, mögen], answer: mögen, tag: modalverb}
+  # Übungsbuch 9b: Zeitangaben am Tag (Frühstück, Mittag, Abend)
+  - {text: "Zum Frühstück esse ich ein Brot ___ Marmelade.", bank: [mit, mit der, ohne], answer: mit, tag: praeposition}
+  - {text: "Mittags esse ich Nudeln ___ Gemüse.", bank: [mit, ohne, in], answer: mit, tag: praeposition}
+  - {text: "___ esse ich Brot und Käse. (buổi tối)", bank: [Abends, Morgens, Mittags], answer: Abends, tag: vocab}
+  - {text: "___ trinke ich Tee. (khoảng 10 giờ sáng)", bank: [Vormittags, Nachmittags, Abends], answer: Vormittags, tag: vocab}
+  # Kursbuch 1.57–1.59
+  - {text: "Ich esse nicht gern Fisch. Ich nehme ___ das Steak.", bank: [lieber, gern, nicht], answer: lieber, tag: funktion}
+  - {text: "Mensch, habe ich ___! Ich möchte etwas trinken.", bank: [Durst, Hunger, satt], answer: Durst, tag: vocab}
+  - {text: "Nein, danke, ich bin ___.", bank: [satt, lecker, frisch], answer: satt, tag: adjektiv}
+  - {text: "Du magst keine Schokolade? — Doch, ich esse sehr ___ Schokolade.", bank: [gern, lieber, nicht], answer: gern, tag: funktion}
+
+sentences:
+  # Übungsbuch 9b
+  - {de: "Zum Frühstück esse ich ein Brot mit Marmelade.", vi: "Bữa sáng tôi ăn bánh mì với mứt."}
+  - {de: "Ich trinke zum Frühstück einen Milchkaffee.", vi: "Bữa sáng tôi uống cà phê sữa."}
+  - {de: "Vormittags trinke ich Tee.", vi: "Buổi sáng (giữa buổi) tôi uống trà."}
+  - {de: "Mittags esse ich Nudeln mit Gemüse.", vi: "Buổi trưa tôi ăn mì với rau."}
+  - {de: "Brot und Käse esse ich abends.", vi: "Bánh mì và phô mai thì tôi ăn buổi tối."}
+  # Übungsbuch 6a, 8c
+  - {de: "Kilian kauft einen Salat und zwei Bananen.", vi: "Kilian mua một cây xà lách và hai quả chuối."}
+  - {de: "Tamara kauft keine Gurken und keine Tomaten.", vi: "Tamara không mua dưa leo và cà chua."}
+  # Kursbuch 1.41–1.58
+  - {de: "Was möchten Sie, bitte?", vi: "Bạn muốn gì ạ?"}
+  - {de: "Ich möchte ein Stück Emmentaler, bitte.", vi: "Tôi muốn một miếng phô mai Emmentaler."}
+  - {de: "Ich nehme noch 150 Gramm Schinken.", vi: "Tôi lấy thêm 150 gam giăm bông."}
+  - {de: "Wo finde ich Reis?", vi: "Tôi tìm gạo ở đâu ạ?"}
+  - {de: "Was kostet der Apfelsaft?", vi: "Nước táo giá bao nhiêu?"}
+  - {de: "Wir haben keinen Käse mehr.", vi: "Chúng ta hết phô mai rồi."}
+  - {de: "Ich esse nicht gern Fisch.", vi: "Tôi không thích ăn cá."}
+  - {de: "Magst du Orangensaft?", vi: "Bạn có thích nước cam không?"}
+  - {de: "Das Fleisch schmeckt sehr gut.", vi: "Thịt ăn rất ngon."}
+  - {de: "Das macht zusammen sieben Euro vierzig.", vi: "Tổng cộng bảy euro bốn mươi."}
+
+qa:
+  # Übungsbuch 1b: số nhiều
+  - {prompt: "Số nhiều (mạo từ + danh từ): **der Kuchen**", answer: ["die Kuchen"], tag: plural}
+  - {prompt: "Số nhiều (mạo từ + danh từ): **die Kartoffel**", answer: ["die Kartoffeln"], tag: plural}
+  - {prompt: "Số nhiều (mạo từ + danh từ): **die Nudel**", answer: ["die Nudeln"], tag: plural}
+  - {prompt: "Số nhiều (mạo từ + danh từ): **der Saft**", answer: ["die Säfte"], tag: plural}
+  - {prompt: "Số nhiều (mạo từ + danh từ): **das Brot**", answer: ["die Brote"], tag: plural}
+  - {prompt: "Số nhiều (mạo từ + danh từ): **die Marmelade**", answer: ["die Marmeladen"], tag: plural}
+  # Übungsbuch 3d: Akkusativ
+  - {prompt: "Điền mạo từ xác định Akkusativ: Ich esse ___ **Apfelkuchen** (der). Viết: mạo từ + danh từ", answer: ["den Apfelkuchen"], tag: artikel_bestimmt}
+  - {prompt: "Điền mạo từ xác định Akkusativ: Ich esse ___ **Fleisch** (das). Viết: mạo từ + danh từ", answer: ["das Fleisch"], tag: artikel_bestimmt}
+  - {prompt: "Điền mạo từ xác định Akkusativ: Ich esse ___ **Kartoffeln** (Plural). Viết: mạo từ + danh từ", answer: ["die Kartoffeln"], tag: artikel_bestimmt}
+  # Übungsbuch 9b, Kursbuch
+  - {prompt: "Dịch sang tiếng Đức: **Tôi muốn một ly cà phê.**", answer: ["Ich möchte einen Kaffee."], tag: modalverb}
+  - {prompt: "Dịch sang tiếng Đức: **Tôi không thích cá.**", answer: ["Ich mag keinen Fisch.", "Ich mag keinen Fisch"], tag: modalverb}
+  - {prompt: "Dịch sang tiếng Đức (du): **Bạn có muốn một miếng sô cô la không?**", answer: ["Möchtest du ein Stück Schokolade?"], tag: modalverb}
+  - {prompt: "Dịch sang tiếng Đức: **Tôi cần hai ký khoai tây.**", answer: ["Ich brauche zwei Kilo Kartoffeln."], tag: funktion}
+  - {prompt: "Hỏi giá (der Apfelsaft): **Nước táo giá bao nhiêu?**", answer: ["Was kostet der Apfelsaft?"], tag: funktion}
+  - {prompt: "Uhrzeit offiziell 15:00 viết bằng chữ", answer: ["fünfzehn Uhr"], tag: zahlen}
+
+pairs:
+  - title: "Ordnen Sie zu: Einkaufen (Kursbuch K4)"
+    tag: funktion
+    items:
+      - ["Was möchten Sie, bitte?", "Etwas Wurst, bitte."]
+      - ["Sonst noch etwas?", "Ja, noch drei Brötchen, bitte."]
+      - ["Wo finde ich Reis?", "Dort rechts."]
+      - ["Was kostet der Apfelsaft?", "99 Cent."]
+      - ["Brauchen Sie den Kassenzettel?", "Ja, bitte."]
+  - title: "Ordnen Sie zu: Beim Essen (Kursbuch K4)"
+    tag: funktion
+    items:
+      - ["Guten Appetit!", "Danke, gleichfalls!"]
+      - ["Schmeckt's?", "Mmh, ja, das Fleisch schmeckt sehr gut!"]
+      - ["Möchtest du Salat?", "Nein, danke. Ich esse keine Gurken."]
+      - ["Magst du Orangensaft?", "Ja, Orangensaft wäre super."]
+  - title: "Ordnen Sie zu: Packung und Lebensmittel (Übungsbuch 6d)"
+    tag: vocab
+    items:
+      - ["das Glas", "die Marmelade"]
+      - ["die Flasche", "die Milch"]
+      - ["der Becher", "der Joghurt"]
+      - ["die Packung", "der Zucker"]
+      - ["die Dose", "die Tomaten"]
+
+texts:
+  - title: "Ergänzen Sie: Wer kauft was? (Übungsbuch 6a)"
+    tag: negation_kein
+    text: "Kilian kauft ___ Brot, ___ Salat und zwei Bananen.  Er kauft ___ Schokolade und ___ Joghurts.  Tamara kauft ___ Salat und ___ Gurken."
+    bank: ["ein", "einen", "keine", "keinen"]
+    answers: ["ein", "einen", "keine", "keine", "keinen", "keine"]
+  - title: "möchten oder mögen? (Übungsbuch 8a, 9a)"
+    tag: modalverb
+    text: "Ich ___ Fisch nicht.  Was ___ Sie trinken?  Du ___ Schokolade sehr gern.  Wir ___ zwei Kaffee, bitte."
+    bank: ["mag", "möchten", "magst"]
+    answers: ["mag", "möchten", "magst", "möchten"]
+  - title: "am, um oder von … bis? (Übungsbuch 7a, 7b)"
+    tag: praeposition
+    text: "Der Kurs ist ___ Montag.  Er beginnt ___ 9 Uhr.  Der Markt ist ___ 6 ___ 14 Uhr offen."
+    bank: ["am", "um", "von", "bis"]
+    answers: ["am", "um", "von", "bis"]
+
+sorts:
+  - title: "Obst, Gemüse, Milchprodukte oder Backwaren? (Übungsbuch 10b)"
+    tag: vocab
+    cats: ["Obst", "Gemüse", "Milchprodukte", "Backwaren"]
+    items: {"Apfel": "Obst", "Birne": "Obst", "Banane": "Obst", "Kartoffel": "Gemüse", "Salat": "Gemüse", "Gurke": "Gemüse", "Butter": "Milchprodukte", "Joghurt": "Milchprodukte", "Sahne": "Milchprodukte", "Käse": "Milchprodukte", "Milch": "Milchprodukte", "Brötchen": "Backwaren", "Keks": "Backwaren", "Kuchen": "Backwaren"}
+  - title: "süß oder nicht süß? (Übungsbuch 3c)"
+    tag: adjektiv
+    cats: ["süß", "nicht süß"]
+    items: {"Birne": "süß", "Keks": "süß", "Marmelade": "süß", "Banane": "süß", "Sahne": "süß", "Kuchen": "süß", "Schokolade": "süß", "Zucker": "süß", "Fleisch": "nicht süß", "Kartoffel": "nicht süß", "Käse": "nicht süß", "Schinken": "nicht süß", "Reis": "nicht süß", "Fisch": "nicht süß", "Brot": "nicht süß", "Salat": "nicht süß"}
+  - title: "Lebensmittel: der, das oder die?"
+    tag: artikel_gender
+    cats: ["der", "das", "die"]
+    items: {"Salat": "der", "Käse": "der", "Kuchen": "der", "Saft": "der", "Fleisch": "das", "Brot": "das", "Ei": "das", "Müsli": "das", "Butter": "die", "Milch": "die", "Banane": "die", "Gurke": "die", "Wurst": "die", "Nudel": "die"}
+  - title: "ein oder eine? (Akkusativ: einen / eine / ein)"
+    tag: artikel_unbestimmt
+    cats: ["einen", "eine", "ein"]
+    items: {"Ich kaufe ___ Salat.": "einen", "Ich kaufe ___ Kuchen.": "einen", "Ich kaufe ___ Gurke.": "eine", "Ich kaufe ___ Banane.": "eine", "Ich kaufe ___ Brot.": "ein", "Ich kaufe ___ Ei.": "ein"}
+
+dialogs:
+  - title: "Beim Metzger (Kursbuch 1.41)"
+    tag: dialog
+    lines:
+      - "Guten Tag. Was möchten Sie, bitte?"
+      - "Etwas Wurst, bitte."
+      - "Welche Wurst? Wir haben heute Schinken im Angebot."
+      - "Ja, dann nehme ich 100 Gramm, bitte."
+  - title: "Beim Bäcker (Kursbuch 1.43)"
+    tag: dialog
+    lines:
+      - "Guten Morgen."
+      - "Guten Morgen, Herr Förster. Was darf’s denn sein?"
+      - "Geben Sie mir doch bitte das Brot da links."
+      - "Gerne. Und sonst noch was?"
+      - "Ja, noch drei Brötchen, bitte."
+  - title: "Auf dem Markt (Kursbuch 1.44)"
+    tag: dialog
+    lines:
+      - "Ja, bitte, was kann ich für Sie tun?"
+      - "Wir brauchen Kartoffeln. Zwei Kilo, bitte."
+      - "Hier, bitte schön. Noch etwas?"
+      - "Ja, noch vier Bananen und ein Kilo Äpfel."
+      - "Haben Sie noch einen Wunsch?"
+      - "Nein, das ist alles, danke."
+      - "Das macht dann zusammen 7 Euro 40."
+  - title: "An der Kasse (Kursbuch 1.52)"
+    tag: dialog
+    lines:
+      - "Ich brauche noch eine Tüte, bitte."
+      - "Hier bitte. Die kostet 35 Cent."
+      - "Wie bitte? 35 Cent? Das ist aber teuer! Also gut …"
+      - "Das macht dann 18 Euro 65. Brauchen Sie den Kassenzettel?"
+      - "Ja, bitte."
+      - "Danke. Auf Wiedersehen."
+  - title: "Im Restaurant (Kursbuch 1.57)"
+    tag: dialog
+    lines:
+      - "Guten Tag. Was darf ich Ihnen bringen?"
+      - "Tja, ich weiß auch nicht."
+      - "Wir haben heute ganz frischen Fisch."
+      - "Ach nein, ich esse nicht gern Fisch. Ich nehme lieber das Steak."
+      - "Gerne. Und zu trinken?"
+      - "Eine Cola, bitte."
+  - title: "Bei Freunden (Kursbuch 1.58)"
+    tag: dialog
+    lines:
+      - "Hallo Maria, komm doch rein. Wie geht’s denn?"
+      - "Gut, ich komme gerade vom Sport. Mensch, habe ich Durst!"
+      - "Was möchtest du denn trinken? Magst du Orangensaft?"
+      - "Ja, Orangensaft wäre super."
+      - "Moment, bin gleich wieder da."
+
+reads:
+  - title: "Einkaufen für die Party (Kursbuch 1.45)"
+    tag: lesen
+    text: "Lukas und Katrin kaufen das Fleisch und die Würstchen. Der Sprecher kauft Eier, Tomaten, eine Gurke und ein Brot auf dem Markt. Die Frau geht zum Supermarkt und kauft Käse, Öl und Getränke. Der Käse auf dem Markt ist zu teuer. Danach gehen alle ins Café Amadeus und trinken einen Kaffee."
+    statements:
+      - {s: "Katrin und Lukas kaufen das Fleisch und die Würstchen.", ok: true}
+      - {s: "Der Käse ist auf dem Markt billig.", ok: false, fix: "Richtig: Der Käse ist auf dem Markt teuer."}
+      - {s: "Die Frau kauft Käse, Öl und Getränke im Supermarkt.", ok: true}
+      - {s: "Der Sprecher kauft das Brot im Supermarkt.", ok: false, fix: "Richtig: Er kauft ein Brot auf dem Markt."}
+      - {s: "Danach trinken sie einen Kaffee im Café Amadeus.", ok: true}
+  - title: "Angebote (Kursbuch 1.42)"
+    tag: lesen
+    text: "Heute besonders billig: Erdbeermarmelade, 450 Gramm für nur 1 Euro 49. Wir haben für Sie 100 Gramm Emmentaler für nur 1 Euro 19 oder 100 Gramm französischer Camembert für nur 99 Cent. Probieren Sie dazu auch unser Öko-Bauernbrot: 500 Gramm für nur 2 Euro 15."
+    statements:
+      - {s: "Die Erdbeermarmelade kostet 1,49 Euro.", ok: true}
+      - {s: "100 Gramm Camembert kosten 1,19 Euro.", ok: false, fix: "Richtig: Camembert 99 Cent; Emmentaler 1,19 Euro."}
+      - {s: "Das Bauernbrot wiegt 500 Gramm.", ok: true}
+      - {s: "Das Bauernbrot kostet 1,49 Euro.", ok: false, fix: "Richtig: 2,15 Euro."}
+
+writes:
+  - title: "Mein Frühstück"
+    tag: schreiben
+    prompt: "Viết 4–5 câu: bạn ăn và uống gì vào bữa sáng, bữa trưa; một món bạn không thích (mag/keinen/keine); dùng gern hoặc lieber."
+    checks:
+      - {label: "Động từ essen / trinken", any: ['\b(esse|isst|essen|trinke|trinkt|trinken)\b']}
+      - {label: "Buổi trong ngày (zum Frühstück / mittags / abends / morgens)", any: ['\b(zum frühstück|mittags|abends|morgens|vormittags|nachmittags)\b']}
+      - {label: "mögen hoặc phủ định (mag / kein / keine)", any: ['\b(mag|magst|mögen)\b', '\bkein(e|en)?\b']}
+    sample: "Zum Frühstück esse ich ein Brot mit Käse und trinke einen Tee. Mittags esse ich gern Nudeln mit Gemüse. Ich mag keinen Fisch und esse keine Wurst."
+  - title: "Im Supermarkt"
+    tag: schreiben
+    prompt: "Viết 4–5 câu: bạn đi mua đồ ở đâu, bạn mua gì (ein/eine/einen), bạn không mua gì (kein/keine/keinen), và dùng möchten."
+    checks:
+      - {label: "Động từ kaufen / brauchen / möchten", any: ['\b(kaufe|kaufst|kauft|kaufen|brauche|brauchst|braucht|brauchen|möchte|möchtest|möchten|möchtet)\b']}
+      - {label: "Mạo từ Akkusativ (einen / eine / ein)", any: ['\b(einen|eine|ein)\b']}
+      - {label: "Phủ định (kein / keine / keinen)", any: ['\bkein(e|en)?\b']}
+    sample: "Ich gehe zum Supermarkt. Ich kaufe einen Salat, eine Gurke und ein Brot. Auch Käse möchte ich, aber keinen Fisch."

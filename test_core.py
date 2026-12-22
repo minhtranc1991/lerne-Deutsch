@@ -73,7 +73,7 @@ def test_new_exercise_kinds():
 
 def test_content():
     c = core.load()
-    assert c["lektions"] == [1, 2, 3]
+    assert c["lektions"] == [1, 2, 3, 4]
     assert len(c["items"]["vocab_de_vi"]) > 400, len(c["items"]["vocab_de_vi"])
     random.seed(1)
     for kind, items in c["items"].items():
