@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Meine Stadt – luyện tiếng Đức A1</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#2b2233;color:#3b2a20;font:16px/1.45 system-ui,sans-serif}
+  main{max-width:720px;margin:0 auto;padding:8px}
+  header{display:flex;justify-content:space-between;gap:8px;color:#ffe9c2;font-weight:700;padding:4px 2px;flex-wrap:wrap}
+  canvas{width:100%;display:block;image-rendering:pixelated;border:4px solid #6b4a34;border-radius:8px;cursor:pointer}
+  #panel{background:#fbeacb;border:4px solid #6b4a34;border-radius:8px;margin-top:8px;padding:12px}
+  button,input,textarea{font:inherit;color:inherit}
+  button{background:#fff6e2;border:2px solid #6b4a34;border-bottom-width:4px;border-radius:8px;padding:8px 12px;min-height:44px;cursor:pointer}
+  button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #2f6fb0}
+  button.main{background:#e8934a;font-weight:700}
+  button:disabled{opacity:.4;cursor:default}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .col{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  input,textarea{width:100%;background:#fff;border:2px solid #6b4a34;border-radius:8px;padding:8px}
+  .prompt{font-size:1.15rem;font-weight:600;white-space:pre-line;margin:6px 0}
+  .built{min-height:48px;border:2px dashed #b08a66;border-radius:8px;padding:6px;margin-top:8px}
+  .ok{color:#1f6b2c;font-weight:700}.no{color:#a3281f;font-weight:700}
+  small{color:#7a5c46}
+  h2{font-size:1rem;margin:14px 0 4px}
+  table{width:100%;border-collapse:collapse;font-size:.85rem}
+  th,td{text-align:left;padding:4px;border-bottom:1px solid #d9bd94;vertical-align:top;white-space:pre-line}
+  progress{width:100%;min-width:110px;accent-color:#6f8f6a}
+</style>
+</head>
+<body>
+<main>
+  <header><span id="clock"></span><span id="stats"></span></header>
+  <canvas id="town" width="320" height="150" aria-label="Phố: chọn địa điểm bằng nút bên dưới"></canvas>
+  <section id="panel" aria-live="polite"></section>
+</main>
+<script src="data.js"></script>
+<script>
+"use strict";
+const PLACES = [
+  {id:"schule", name:"Sprachschule", npc:"Lena", du:true,  x:8,   wall:"#c9674f", vi:"từ vựng, der/die/das"},
+  {id:"buero",  name:"Büro",         npc:"Herr Weber", du:false, x:70,  wall:"#6f8f6a", vi:"chia động từ"},
+  {id:"cafe",   name:"Café",         npc:"Kilian", du:true, x:132, wall:"#d9a441", vi:"chào hỏi, hội thoại"},
+  {id:"bahnhof",name:"Bahnhof",      npc:"Frau Kunze", du:false, x:194, wall:"#5d7fa8", vi:"số, câu hỏi, giới từ"},
+  {id:"amt",    name:"Bürgeramt",    npc:"Frau Baum", du:false, x:256, wall:"#8d6a9f", vi:"giới thiệu, đánh vần"},
+];
+const TIMES = ["08:10","10:30","13:20","16:00","19:30"];
+const TASKS = 6, KEY = "meine-stadt-l01";
+const TAG_VI = {vocab:"Từ vựng",artikel_gender:"der/die/das",plural:"Số nhiều",konj_regular:"Chia động từ thường",konj_s_stem:"Động từ gốc -s/ß",konj_stem_change:"Động từ đổi nguyên âm",konj_sein_haben:"sein",modalverb:"Động từ khuyết thiếu",begruessung:"Chào hỏi",dialog:"Hội thoại",pronomen:"Đại từ",translate:"Đặt câu",fragewort:"Từ để hỏi",wortstellung:"Trật tự câu hỏi",praeposition:"Giới từ",zahlen:"Số đếm",buchstabieren:"Đánh vần",schreiben:"Viết"};
+
+const $ = s => document.querySelector(s);
+const panel = $("#panel");
+const el = (tag, props={}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const btn = (text, onclick, cls="") => el("button", {textContent:text, onclick, className:cls, type:"button"});
+const shuffle = a => { a = [...a]; for (let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const norm = s => s.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[.,!?;:"“”„|]/g," ").replace(/['’]/g,"").trim().replace(/\s+/g," ");
+const same = (q, given) => q.answer.some(a => { const f = q.tag==="zahlen" ? s => norm(s).replace(/[-\s]/g,"") : norm; return f(a)===f(given); });
+
+/* ---- lưu trên thiết bị ---- */
+let save = {day:1, done:[], stars:0, items:{}, tags:{}};
+try { save = {...save, ...JSON.parse(localStorage.getItem(KEY) || "{}")}; } catch {}
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {} };
+
+function record(item, ok){
+  const s = save.items[item.id] ||= {lvl:0, n:0, wrong:0};
+  s.n++; if (!ok) s.wrong++;
+  s.lvl = Math.max(0, Math.min(2, s.lvl + (ok ? 1 : -1)));
+  save.tags[item.tag] = [...(save.tags[item.tag]||[]), ok?1:0].slice(-20);
+  const day = new Date().toLocaleDateString("sv"), d = (save.days ||= {})[day] ||= [0,0];
+  d[0] += ok?1:0; d[1]++;
+  persist();
+}
+const errRate = tag => { const h = save.tags[tag]||[]; return (h.filter(x=>!x).length + 1) / (h.length + 2); };
+// trọng số: tag hay sai > câu từng sai > câu chưa gặp > câu đã vững
+function weight(it){ const s = save.items[it.id]; return errRate(it.tag) * (!s ? 1.5 : 1 + 3*s.wrong/s.n - 0.3*s.lvl); }
+function pick(place, n){
+  let pool = ITEMS.filter(i => i.place===place);
+  const out = [], tagCount = {};
+  while (out.length<n && pool.length){
+    // chia trọng số theo cỡ tag để 101 con số không lấn hết
+    const size = {}; pool.forEach(i => size[i.tag]=(size[i.tag]||0)+1);
+    const ws = pool.map(i => Math.max(.05, weight(i)) / size[i.tag] / (1 + (tagCount[i.tag]||0)));
+    let r = Math.random()*ws.reduce((a,b)=>a+b,0), k = 0;
+    while ((r -= ws[k]) > 0 && k < pool.length-1) k++;
+    out.push(pool[k]); tagCount[pool[k].tag]=(tagCount[pool[k].tag]||0)+1; pool.splice(k,1);
+  }
+  return out;
+}
+
+/* ---- giọng đọc ---- */
+function say(text){
+  if (!("speechSynthesis" in window) || !text) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/___|\(.*?\)/g," "));
+  u.lang = "de-DE"; u.rate = 0.85;
+  const v = speechSynthesis.getVoices().find(v => v.lang.startsWith("de")); if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+
+/* ---- vẽ phố ---- */
+const ctx = $("#town").getContext("2d");
+let px = 150, target = 150, onArrive = null;
+const rect = (c,x,y,w,h) => { ctx.fillStyle=c; ctx.fillRect(x|0,y|0,w,h); };
+const hour = () => save.done.length >= PLACES.length ? 23 : parseInt(TIMES[save.done.length]);
+function draw(t){
+  const h = hour();
+  rect(h>=23?"#1d1b3a":h>=18?"#d9785c":h<10?"#f7c8a0":"#9fd3e8",0,0,320,150);
+  rect(h>=18?"#fff4c2":"#ffd45e", 20+(h-8)*18, h>=18?10:14, 10,10);
+  rect("#7aa05a",0,112,320,38); rect("#b9a48a",0,122,320,18);
+  for (let x=4;x<320;x+=24) rect("#a58f76",x,130,10,2);
+  PLACES.forEach((p,i) => {
+    rect(p.wall,p.x,52,56,60); rect("#5a3b2e",p.x-2,46,60,8); rect("#6e4a38",p.x+6,40,44,6);
+    for (const wx of [8,36]) rect(h>=18?"#ffe27a":"#dff1f7",p.x+wx,66,12,12);
+    rect("#4a2f22",p.x+22,90,12,22);
+    ctx.fillStyle="#fff6e2"; ctx.font="8px monospace"; ctx.textAlign="center"; ctx.fillText(p.name,p.x+28,62);
+    if (save.done.includes(p.id)){ ctx.fillStyle="#fff27a"; ctx.font="12px monospace"; ctx.fillText("★",p.x+28,38); }
+  });
+  for (const x of [1,64,126,188,250,313]){ rect("#6b4a34",x+2,104,2,10); rect("#4f7d45",x-1,94,8,12); }
+  const moving = Math.abs(target-px) > 1;
+  if (moving) px += Math.sign(target-px)*Math.min(3, Math.abs(target-px));
+  else if (onArrive){ const f = onArrive; onArrive = null; f(); }
+  const bob = moving ? (t/120|0)%2 : 0;
+  rect("#e8b98a",px-4,112-bob,8,8); rect("#4a2f22",px-4,110-bob,8,3); rect("#c0392b",px-5,120-bob,10,10);
+  rect("#2c3e6b",px-4,130,3,6-bob*2); rect("#2c3e6b",px+1,130,3,4+bob*2);
+  requestAnimationFrame(draw);
+}
+$("#town").onclick = e => {
+  if (!panel.querySelector("#map")) return;
+  const r = e.target.getBoundingClientRect(), x = (e.clientX-r.left)*320/r.width;
+  const p = PLACES.find(p => x>=p.x && x<=p.x+56); if (p && !save.done.includes(p.id)) go(p);
+};
+
+/* ---- màn hình ---- */
+function hud(){
+  $("#clock").textContent = `Tag ${save.day} · ${save.done.length>=PLACES.length ? "23:40" : TIMES[save.done.length]} Uhr`;
+  $("#stats").textContent = `★ ${save.stars}`;
+}
+function show(...nodes){ panel.replaceChildren(...nodes); const f = panel.querySelector("input,textarea") || panel.querySelector("button"); f?.focus({preventScroll:true}); }
+
+/* ---- bảng chỉ số ---- */
+const pct = (a,b) => b ? Math.round(100*a/b) : 0;
+const light = (acc,n) => n<5 ? "⚪" : acc<60 ? "🔴" : acc<80 ? "🟡" : "🟢";
+const table = (head, rows) => el("table", {},
+  el("tr", {}, ...head.map(h => el("th",{textContent:h}))),
+  ...rows.map(r => el("tr", {}, ...r.map(c => el("td", {}, c instanceof Node ? c : String(c))))));
+function summary(items){
+  const st = items.map(i => save.items[i.id]).filter(Boolean);
+  return {total:items.length, seen:st.length, solid:st.filter(s=>s.lvl===2).length};
+}
+function stats(){
+  const all = Object.values(save.items), n = all.reduce((a,s)=>a+s.n,0), wrong = all.reduce((a,s)=>a+s.wrong,0), sum = summary(ITEMS);
+  const tags = [...new Set(ITEMS.map(i=>i.tag))].map(tag => {
+    const h = save.tags[tag]||[], acc = pct(h.filter(x=>x).length, h.length);
+    return {tag, acc, n:h.length, ...summary(ITEMS.filter(i=>i.tag===tag))};
+  }).sort((a,b) => (a.n?a.acc:101) - (b.n?b.acc:101));
+  const bad = ITEMS.filter(i => save.items[i.id]?.wrong).sort((a,b) => save.items[b.id].wrong - save.items[a.id].wrong).slice(0,20);
+  const days = Object.entries(save.days||{}).slice(-14).reverse();
+  show(el("div",{className:"row"}, btn("← Về phố", map, "main")),
+    el("div",{className:"prompt",textContent:`${n} lần trả lời · đúng ${pct(n-wrong,n)}% · đã gặp ${sum.seen}/${sum.total} câu · đã vững ${sum.solid}`}),
+    el("h2",{textContent:"Theo kỹ năng (yếu nhất lên đầu)"}),
+    table(["Kỹ năng","20 lần cuối","Đã gặp","Vững"], tags.map(t => [TAG_VI[t.tag]||t.tag, t.n ? `${light(t.acc,t.n)} ${t.acc}%` : "chưa luyện", `${t.seen}/${t.total}`, t.solid])),
+    el("small",{textContent:"🔴 dưới 60% · 🟡 60–80% · 🟢 từ 80% · ⚪ dưới 5 lần thử. Vững = đã lên bậc tự gõ."}),
+    el("h2",{textContent:"Theo địa điểm"}),
+    table(["Nơi","Đã gặp",""], PLACES.map(p => { const s = summary(ITEMS.filter(i=>i.place===p.id)); return [p.name, `${s.seen}/${s.total}`, el("progress",{max:s.total,value:s.seen})]; })),
+    el("h2",{textContent:"Câu sai nhiều nhất"}),
+    bad.length ? table(["Câu","Đáp án","Sai"], bad.map(i => [i.listen ? "🔊 Nghe số" : i.prompt, i.lines ? i.lines.join("\n") : i.answer[0], `${save.items[i.id].wrong}/${save.items[i.id].n}`])) : el("small",{textContent:"Chưa sai câu nào."}),
+    el("h2",{textContent:"Theo ngày"}),
+    days.length ? table(["Ngày","Số lần","Đúng"], days.map(([d,[ok,total]]) => [d, total, pct(ok,total)+"%"])) : el("small",{textContent:"Tính từ lần trả lời tiếp theo."}));
+  panel.scrollIntoView();
+}
+
+function map(){
+  hud();
+  if (save.done.length >= PLACES.length) return night();
+  const weak = Object.keys(save.tags).filter(t => save.tags[t].includes(0)).sort((a,b)=>errRate(b)-errRate(a)).slice(0,3);
+  show(el("div",{id:"map",className:"prompt",textContent:"Bạn muốn đi đâu?"}),
+    el("small",{textContent: weak.length ? "Đang yếu: " + weak.map(t=>TAG_VI[t]||t).join(", ") : "Ghé đủ 5 nơi là hết một ngày."}),
+    el("div",{className:"row"}, btn("📊 Bảng chỉ số", stats)),
+    el("div",{className:"col"}, ...PLACES.map(p => { const b = btn(`${save.done.includes(p.id)?"★ ":""}${p.name} — ${p.vi}`, ()=>go(p)); b.disabled = save.done.includes(p.id); b.id = "go-"+p.id; return b; })));
+}
+function go(p){ target = p.x+28; show(el("div",{className:"prompt",textContent:`Đang đi tới ${p.name}…`})); onArrive = () => greet(p); }
+
+// chào đúng theo giờ trong game thì người kia mới tiếp chuyện
+function greet(p){
+  const h = hour(), good = h<11 ? "Guten Morgen!" : h<18 ? "Guten Tag!" : "Guten Abend!";
+  const msg = el("div");
+  show(el("div",{className:"prompt",textContent:`${p.npc} ở ${p.name} nhìn lên. Đồng hồ: ${TIMES[save.done.length]}. Bạn chào:`}),
+    el("div",{className:"row"}, ...shuffle(["Guten Morgen!","Guten Tag!","Guten Abend!","Gute Nacht!"]).map(g => btn(g, () => {
+      record({id:"greet|"+good, tag:"begruessung"}, g===good);
+      if (g===good){ say(`${good} ${p.du?"Wie geht's?":"Wie geht es Ihnen?"}`); visit(p); }
+      else { msg.className="no"; msg.textContent = `${p.npc}: „Wie bitte?“ Lúc ${TIMES[save.done.length]} phải nói „${good}“.`; say(good); }
+    }))), msg);
+}
+
+function visit(p){
+  const queue = pick(p.id, TASKS), total = queue.length, retried = new Set();
+  let i = 0, right = 0;
+  const next = () => {
+    if (i >= queue.length) return farewell(p, right, total);
+    const item = queue[i++];
+    task(p, item, `${Math.min(i,total)}/${total}${i>total?" · hỏi lại":""}`, ok => {
+      if (ok && !retried.has(item.id)) right++;
+      if (!ok && !retried.has(item.id)){ retried.add(item.id); queue.push(item); }
+      next();
+    });
+  };
+  next();
+}
+
+// bậc 0: chọn, bậc 1: ghép, bậc 2: tự gõ
+function modeOf(item){
+  if (item.checks) return "write";
+  if (item.lines) return "tiles";
+  const lvl = save.items[item.id]?.lvl || 0;
+  if (lvl===0 && item.options.length) return "choice";
+  if (item.tag==="artikel_gender") return "choice";
+  if (lvl===1 && item.answer[0].length>1 && !item.listen) return "tiles";
+  return "type";
+}
+
+function task(p, item, progress, done){
+  const mode = modeOf(item), ans = item.answer[0];
+  const body = el("div"), feedback = el("div");
+  const head = el("div",{className:"row"}, el("small",{textContent:`${p.npc} · ${progress} · ${{choice:"chọn",tiles:"ghép",type:"gõ",write:"viết"}[mode]}`}));
+  if (item.listen) head.append(btn("🔊 Nghe lại", ()=>say(item.say)));
+  show(head, el("div",{className:"prompt",textContent:item.prompt}), body, feedback);
+  if (item.listen) say(item.say);
+  let answered = false;
+  const finish = (ok, note) => {
+    if (answered) return; answered = true;
+    record(item, ok);
+    body.querySelectorAll("button,input,textarea").forEach(n => n.disabled = true);
+    feedback.className = ok?"ok":"no";
+    const shown = item.lines ? item.lines.join("\n") : ans;
+    feedback.style.whiteSpace = "pre-line";
+    feedback.textContent = note || (ok ? "Richtig! ✔" : `${p.npc}: „Wie bitte?“\nĐáp án: ${shown}`);
+    const nextB = btn("Weiter →", ()=>done(ok), "main");
+    feedback.after(el("div",{className:"row"}, ...(item.say?[btn("🔊", ()=>say(item.say))]:[]), nextB));
+    nextB.focus({preventScroll:true});
+    if (item.say && !item.listen) say(item.say);
+  };
+
+  if (mode==="choice"){
+    const opts = item.tag==="artikel_gender" ? ["der","die","das"] : shuffle([ans, ...item.options]);
+    body.className="col";
+    opts.forEach((o,k) => { const b = btn(`${k+1}. ${o}`, ()=>finish(same(item,o))); b.dataset.key = k+1; body.append(b); });
+  } else if (mode==="tiles"){
+    const parts = item.lines || (ans.includes(" ") ? ans.split(" ") : [...ans]);
+    const glue = item.lines ? " | " : ans.includes(" ") ? " " : "";
+    const built = el("div",{className:"built row"}), bank = el("div",{className:"row"});
+    const chosen = [];
+    const render = () => built.replaceChildren(...chosen.map((c,k)=>btn(c.t, ()=>{ if(answered) return; chosen.splice(k,1); c.b.disabled=false; render(); })));
+    shuffle(parts).forEach(t => { const b = btn(t, ()=>{ chosen.push({t,b}); b.disabled = true; render(); if (chosen.length===parts.length) finish(same(item, chosen.map(c=>c.t).join(glue))); }); bank.append(b); });
+    if (item.lines) built.style.flexDirection = bank.style.flexDirection = "column";
+    body.append(built, bank);
+  } else {
+    const write = mode==="write";
+    const input = el(write?"textarea":"input", {autocomplete:"off", spellcheck:false, rows:5});
+    input.setAttribute("autocapitalize","off");
+    if (!write && !item.listen && ans.length>2) input.placeholder = `bắt đầu bằng “${ans[0]}”`;
+    if (item.listen) input.inputMode = "numeric";
+    const submit = () => {
+      if (!input.value.trim()) return;
+      if (!write) return finish(same(item, input.value));
+      const miss = item.checks.filter(c => !c.any.some(r => new RegExp(r,"i").test(input.value))).map(c=>c.label);
+      finish(!miss.length, (miss.length ? "Còn thiếu: " + miss.join("; ") : "Đủ ý! ✔ (chỉ kiểm tra mẫu câu, không kiểm tra ngữ pháp)") + "\nBài mẫu: " + ans);
+    };
+    input.onkeydown = e => { if (e.key==="Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); e.stopPropagation(); submit(); } };
+    const keys = el("div",{className:"row"}, ...[..."äöüßÄÖÜ"].map(c => btn(c, ()=>{ input.setRangeText(c, input.selectionStart, input.selectionEnd, "end"); input.focus(); })), btn("Gửi", submit, "main"));
+    body.append(input, ...(item.listen?[el("div",{className:"row"}, btn("Gửi", submit, "main"))]:[keys]));
+    input.focus({preventScroll:true});
+  }
+}
+
+function farewell(p, right, total){
+  const good = p.du ? "Tschüss!" : "Auf Wiedersehen!";
+  const leave = ok => {
+    record({id:"bye|"+good, tag:"begruessung"}, ok);
+    save.stars += right + (ok?1:0); save.done.push(p.id); persist(); say(good); map();
+  };
+  show(el("div",{className:"prompt",textContent:`Đúng ${right}/${total}. Bạn ${p.du?"và "+p.npc+" xưng du":"xưng Sie với "+p.npc}. Chào tạm biệt:`}),
+    el("div",{className:"row"}, ...shuffle(["Tschüss!","Auf Wiedersehen!"]).map(g => btn(g, ()=>leave(g===good)))));
+}
+
+function night(){
+  show(el("div",{className:"prompt",textContent:`Hết ngày ${save.day}. Đã 23:40, trước khi ngủ bạn nói:`}),
+    el("div",{className:"row"}, ...shuffle(["Gute Nacht!","Guten Abend!","Guten Morgen!"]).map(g => btn(g, () => {
+      const ok = g==="Gute Nacht!"; record({id:"night", tag:"begruessung"}, ok);
+      if (!ok) return say("Gute Nacht!");
+      say(g); save.day++; save.done = []; persist(); map();
+    }))));
+}
+
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input,textarea") || e.ctrlKey || e.metaKey) return;
+  const b = panel.querySelector(`button[data-key="${CSS.escape(e.key)}"]:not(:disabled)`); if (b) b.click();
+});
+
+requestAnimationFrame(draw);
+map();
+</script>
+</body>
+</html>
