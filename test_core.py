@@ -261,6 +261,42 @@ def test_writing():
         assert core.check_writing(q, q["answer"])["ok"]
 
 
+def test_new_kinds():
+    assert core.price_words(220) == ["zwei Euro zwanzig", "zwei Euro zwanzig Cent"]
+    assert core.price_words(109)[0] == "ein Euro neun" and core.price_words(99) == ["neunundneunzig Cent"] and core.price_words(100) == ["ein Euro"]
+    c = core.load()
+    for kind in ("anagram", "preis", "hoeren"):
+        assert c["items"][kind]
+        for it in c["items"][kind]:
+            q = core.make_question(kind, it, c)
+            assert core.grade(q, q["answer"][0] if isinstance(q["answer"], list) else q["answer"]) and not core.grade(q, "zzz")
+            assert core._item_key(kind, it) == q["id"] and core.tag_of(kind, it) == q["tag"]
+    q = core.make_question("hoeren", next(x for x in c["items"]["hoeren"] if x["topic"] == "telefon"), c)
+    assert core.grade(q, " ".join(q["answer"][0]))  # số điện thoại gõ cách nhau vẫn đúng
+    for it in c["items"]["cloze"]:
+        assert it["text"].count("___") == 1, it["text"]
+
+
+def test_game_server_auth():
+    import base64, threading, urllib.error, urllib.request
+    from game.serve import make_server
+    srv = make_server("127.0.0.1", 0, "mk")
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{srv.server_address[1]}/index.html"
+    try:
+        for method in ("GET", "HEAD"):
+            try:
+                urllib.request.urlopen(urllib.request.Request(url, method=method), timeout=5)
+                raise AssertionError("phải bị chặn khi thiếu mật khẩu")
+            except urllib.error.HTTPError as e:
+                assert e.code == 401
+        auth = {"Authorization": "Basic " + base64.b64encode(b"u:mk").decode()}
+        assert urllib.request.urlopen(urllib.request.Request(url, headers=auth), timeout=5).status == 200
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

@@ -139,12 +139,21 @@ mcq:
   - {q: "Bạn muốn hỏi chỗ để gạo trong siêu thị. Câu đúng:", options: ["Wo finde ich Reis?", "Was kostet Reis?", "Ich esse Reis.", "Möchten Sie Reis?"], answer: "Wo finde ich Reis?", tag: funktion}
   - {q: "Người bán hỏi: „Sonst noch etwas?“ Bạn đã đủ, trả lời:", options: ["Nein, das ist alles, danke.", "Ja, ich bin satt.", "Guten Appetit!", "Das macht 7 Euro."], answer: "Nein, das ist alles, danke.", tag: funktion}
   - {q: "Trước khi ăn, bạn nói:", options: ["Guten Appetit!", "Guten Abend!", "Auf Wiedersehen!", "Das macht zusammen 5 Euro."], answer: "Guten Appetit!", tag: funktion}
+  # --- Bổ sung từ Kursbuch / Übungsbuch ---
+  - {q: "Welches Wort passt nicht? Orange – Gurke – Apfel – Banane", options: [Orange, Gurke, Apfel, Banane], answer: Gurke, tag: vocab}
+  - {q: "Welches Wort passt nicht? Milch – Wasser – Apfelsaft – Müsli", options: [Milch, Wasser, Apfelsaft, Müsli], answer: Müsli, tag: vocab}
+  - {q: "Welches Wort passt nicht? Kuchen – Joghurt – Käse – Milch", options: [Kuchen, Joghurt, Käse, Milch], answer: Kuchen, tag: vocab}
+  - {q: "Welches Wort passt nicht? Gurke – Salat – Kartoffel – Birne", options: [Gurke, Salat, Kartoffel, Birne], answer: Birne, tag: vocab}
+  - {q: "Welches Wort passt nicht? Brot – Brötchen – Kuchen – Butter", options: [Brot, Brötchen, Kuchen, Butter], answer: Butter, tag: vocab}
+  - {q: "Welches Wort passt nicht? Fleisch – Käse – Wurst – Schinken", options: [Fleisch, Käse, Wurst, Schinken], answer: Käse, tag: vocab}
+  - {q: "Welches Wort passt nicht? Suppe – Tee – Keks – Wasser", options: [Suppe, Tee, Keks, Wasser], answer: Keks, tag: vocab}
+  - {q: "Welches Wort passt nicht? Nudeln – Kuchen – Schokolade – Keks", options: [Nudeln, Kuchen, Schokolade, Keks], answer: Nudeln, tag: vocab}
 
 cloze:
   # Übungsbuch 1b, 3d: danh từ + mạo từ Akkusativ
   - {text: "Ich esse ___ Brot mit Marmelade.", bank: [ein, eine, einen], answer: ein, tag: artikel_unbestimmt}
   - {text: "Ich möchte ___ Apfelkuchen, bitte.", bank: [ein, eine, einen], answer: einen, tag: artikel_unbestimmt}
-  - {text: "Wir brauchen ___ Salat und ___ Gurke.", bank: [einen, eine, ein], answer: einen, tag: artikel_unbestimmt}
+  - {text: "Wir brauchen ___ Salat.", bank: [einen, eine, ein], answer: einen, tag: artikel_unbestimmt}
   - {text: "Ich kaufe Kartoffeln, aber ich kaufe ___ Fleisch.", bank: [kein, keine, keinen], answer: kein, tag: negation_kein}
   - {text: "Ich esse gern Tomaten, aber ich esse ___ Gurken.", bank: [kein, keine, keinen], answer: keine, tag: negation_kein}
   # Übungsbuch 8a: möchten
@@ -232,6 +241,26 @@ pairs:
       - ["der Becher", "der Joghurt"]
       - ["die Packung", "der Zucker"]
       - ["die Dose", "die Tomaten"]
+  # --- Bổ sung từ Kursbuch / Übungsbuch ---
+  - title: "Was passt zusammen? Die Grillparty (Übungsbuch K4 7)"
+    tag: funktion
+    items:
+      - ["Guten …", "Appetit!"]
+      - ["Danke, das schmeckt …", "sehr gut."]
+      - ["Die Würstchen …", "sind wirklich lecker."]
+      - ["Ich esse …", "keine Tomaten."]
+      - ["Möchtest du …", "noch etwas?"]
+      - ["Nein, danke, ich …", "bin satt."]
+  - title: "Umlaut: Was gehört zusammen? (Übungsbuch K4 5a)"
+    tag: aussprache
+    items:
+      - ["Apfel", "Äpfel"]
+      - ["Wurst", "Würste"]
+      - ["Saft", "Säfte"]
+      - ["Wort", "Wörter"]
+      - ["Koch", "Köchin"]
+      - ["Mann", "männlich"]
+      - ["Brot", "Brötchen"]
 
 texts:
   - title: "Ergänzen Sie: Wer kauft was? (Übungsbuch 6a)"
@@ -249,6 +278,32 @@ texts:
     text: "Der Kurs ist ___ Montag.  Er beginnt ___ 9 Uhr.  Der Markt ist ___ 6 ___ 14 Uhr offen."
     bank: ["am", "um", "von", "bis"]
     answers: ["am", "um", "von", "bis"]
+  # --- Bổ sung từ Kursbuch / Übungsbuch ---
+  - title: "Wer macht was? den, das oder die? (Übungsbuch K4 3d)"
+    tag: artikel_bestimmt
+    text: "Leon macht ___ Salat und Moritz kauft ___ Fleisch.  Emma macht wieder ___ Apfelkuchen, so gut!  Laura bringt ___ Obst und ___ Wasser.  Und ich kaufe ___ Kartoffeln und ___ Würstchen."
+    bank: ["den", "das", "die"]
+    answers: ["den", "das", "den", "das", "das", "die", "die"]
+  - title: "Möchten Sie noch …? (Übungsbuch K4 8a)"
+    tag: modalverb
+    text: "Guten Tag, was ___ Sie?  Ich ___ bitte ein Hähnchen und er ___ eine Pizza.  Sehr gerne. Und was ___ Sie trinken?  Ich nehme ein Wasser und sie ___ einen Apfelsaft.  ___ Sie noch ein Getränk?  Nein, danke. Aber ___ du noch Salz und Pfeffer?  Wir ___ gern bezahlen."
+    bank: ["möchten", "möchte", "Möchten", "möchtest"]
+    answers: ["möchten", "möchte", "möchte", "möchten", "möchte", "Möchten", "möchtest", "möchten"]
+  - title: "Wer mag was? (Übungsbuch K4 9a)"
+    tag: modalverb
+    text: "Timo ___ gern Eis, aber keine Schokolade.  Sandra und Sarah ___ Pizza.  Lando ___ keinen Salat.  Meine Frau und ich, wir ___ keinen Fisch.  Welches Eis ___ ihr?  Elea, ___ du Brot?"
+    bank: ["mag", "mögen", "mögt", "magst"]
+    answers: ["mag", "mögen", "mag", "mögen", "mögt", "magst"]
+  - title: "ein, eine oder einen? (Übungsbuch K4 4a)"
+    tag: artikel_unbestimmt
+    text: "Wir haben nur noch ___ Gurke. Aber ich kaufe gleich ___ Cola.  Ist das ___ Apfel? — Nein! Das ist ___ Birne.  Ich brauche noch ___ Salat und ___ Brot.  Wo ist ___ Bäckerei? Ich brauche noch ___ Kuchen.  Ich koche ___ Suppe."
+    bank: ["ein", "eine", "einen"]
+    answers: ["eine", "eine", "ein", "eine", "einen", "ein", "eine", "einen", "eine"]
+  - title: "Was sagt der Kunde? (Übungsbuch K4 6e)"
+    tag: funktion
+    text: "Entschuldigung, ___ ein Becher Joghurt? — 1,19 Euro.  Entschuldigung, ___ Milch? — Dort links.  Brauchen Sie den Kassenzettel? — ___  Wer kommt dran? — ___  Was möchten Sie? — ___ 100 Gramm Schinken, bitte."
+    bank: ["was kostet", "wo finde ich", "Ja, bitte.", "Ich, bitte.", "Ich möchte"]
+    answers: ["was kostet", "wo finde ich", "Ja, bitte.", "Ich, bitte.", "Ich möchte"]
 
 sorts:
   - title: "Obst, Gemüse, Milchprodukte oder Backwaren? (Übungsbuch 10b)"
@@ -267,6 +322,11 @@ sorts:
     tag: artikel_unbestimmt
     cats: ["einen", "eine", "ein"]
     items: {"Ich kaufe ___ Salat.": "einen", "Ich kaufe ___ Kuchen.": "einen", "Ich kaufe ___ Gurke.": "eine", "Ich kaufe ___ Banane.": "eine", "Ich kaufe ___ Brot.": "ein", "Ich kaufe ___ Ei.": "ein"}
+  # --- Bổ sung từ Kursbuch / Übungsbuch ---
+  - title: "Kühlschrank oder Regal? (Übungsbuch K4 1a)"
+    tag: vocab
+    cats: ["Kühlschrank", "Regal"]
+    items: {"die Milch": "Kühlschrank", "die Butter": "Kühlschrank", "der Joghurt": "Kühlschrank", "das Fleisch": "Kühlschrank", "der Schinken": "Kühlschrank", "die Wurst": "Kühlschrank", "das Öl": "Regal", "der Essig": "Regal", "das Salz": "Regal", "der Pfeffer": "Regal", "der Zucker": "Regal", "der Reis": "Regal"}
 
 dialogs:
   - title: "Beim Metzger (Kursbuch 1.41)"
@@ -320,6 +380,20 @@ dialogs:
       - "Was möchtest du denn trinken? Magst du Orangensaft?"
       - "Ja, Orangensaft wäre super."
       - "Moment, bin gleich wieder da."
+  # --- Bổ sung từ Kursbuch / Übungsbuch ---
+  - title: "Einladung zur Grillparty (Übungsbuch K4 3b)"
+    tag: dialog
+    lines:
+      - "Hallo, wie geht es Ihnen?"
+      - "Danke, gut. Und Ihnen?"
+      - "Auch gut, vielen Dank. Wir machen am Samstag eine Grillparty. Kommen Sie auch?"
+      - "Vielen Dank für die Einladung. Ich komme sehr gern."
+      - "Das ist schön."
+      - "Was brauchen Sie noch für die Party? Ich mache gern etwas."
+      - "Das ist nett, danke. Vielleicht einen Kuchen?"
+      - "Klar, dann mache ich einen Apfelkuchen. Und ich kaufe Würstchen."
+      - "Super, dann bis Samstag."
+      - "Ja, bis Samstag."
 
 reads:
   - title: "Einkaufen für die Party (Kursbuch 1.45)"
@@ -339,6 +413,33 @@ reads:
       - {s: "100 Gramm Camembert kosten 1,19 Euro.", ok: false, fix: "Richtig: Camembert 99 Cent; Emmentaler 1,19 Euro."}
       - {s: "Das Bauernbrot wiegt 500 Gramm.", ok: true}
       - {s: "Das Bauernbrot kostet 1,49 Euro.", ok: false, fix: "Richtig: 2,15 Euro."}
+  # --- Bổ sung từ Kursbuch / Übungsbuch ---
+  - title: "Die Landwirtin vom Wochenmarkt (Übungsbuch K4 11a)"
+    tag: lesen
+    text: "Anna Küppers ist Landwirtin. Ihre Familie hat einen Bauernhof bei Aachen. Montags, mittwochs und freitags verkauft sie Obst und Gemüse auf dem Markt, von 6 Uhr bis 14:30 Uhr. Ihr Sohn Theo arbeitet auch dort, aber im Winter nicht so gern. Das Problem: Viele Leute kaufen im Supermarkt."
+    statements:
+      - {s: "Anna Küppers arbeitet jeden Tag auf dem Markt.", ok: false, fix: "Richtig: drei Mal pro Woche."}
+      - {s: "Die Familie produziert Obst und Gemüse.", ok: true}
+      - {s: "Theo ist ihr Mann.", ok: false, fix: "Richtig: Theo ist ihr Sohn."}
+      - {s: "Theo arbeitet im Winter nicht so gern auf dem Markt.", ok: true}
+      - {s: "Viele Leute kaufen Obst und Gemüse im Supermarkt.", ok: true}
+  - title: "Was essen Sie? Emma (Kursbuch K4 9a)"
+    tag: lesen
+    text: "Emma Baumeister isst zum Frühstück zwei Brötchen mit Butter, Käse und Wurst. Am Wochenende frühstückt sie nicht, sie schläft lang. Mittags kauft sie einen Döner oder eine Pizza. Abends kocht sie oft Fisch, manchmal macht sie auch Sushi."
+    statements:
+      - {s: "Emma isst zum Frühstück Müsli.", ok: false, fix: "Richtig: Brötchen mit Butter, Käse und Wurst."}
+      - {s: "Am Wochenende schläft sie lang.", ok: true}
+      - {s: "Mittags kocht sie Fisch.", ok: false, fix: "Richtig: Mittags kauft sie Döner oder Pizza."}
+      - {s: "Manchmal macht sie Sushi.", ok: true}
+  # --- Bổ sung từ Kursbuch / Übungsbuch ---
+  - title: "Koch am Bodensee (Kursbuch K4 11)"
+    tag: lesen
+    text: "Max Schmidt ist seit zwei Jahren Koch in einem Restaurant in Konstanz. Er plant mit dem Chef das Essen und kauft auf dem Markt Gemüse und frischen Fisch. Er mag seine Arbeit, aber die Arbeitszeiten findet er nicht toll: Am Wochenende arbeitet er oft lange und hat wenig Zeit für Freunde."
+    statements:
+      - {s: "Max arbeitet in Konstanz.", ok: true}
+      - {s: "Er kauft den Fisch im Supermarkt.", ok: false, fix: "Richtig: auf dem Markt."}
+      - {s: "Kochen ist für ihn nur ein Beruf, kein Hobby.", ok: false, fix: "Richtig: Kochen ist sein Beruf und auch sein Hobby."}
+      - {s: "Am Wochenende hat er wenig Freizeit.", ok: true}
 
 writes:
   - title: "Mein Frühstück"

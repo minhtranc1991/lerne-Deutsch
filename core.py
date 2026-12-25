@@ -44,6 +44,9 @@ KINDS = {
     "word_chain": "Wortschlange: tách từ",
     "word_search": "Wortsuche: tìm từ trong bảng",
     "write": "Viết tự do (checklist + LanguageTool)",
+    "anagram": "Buchstabensalat: xếp lại chữ cái",
+    "preis": "Đọc giá tiền (Preise sprechen)",
+    "hoeren": "Nghe và chép lại (giọng máy)",
 }
 TAG_VI = {
     "adjektiv": "Tính từ", "artikel_bestimmt": "Mạo từ xác định", "artikel_gender": "Giống der/die/das",
@@ -52,7 +55,7 @@ TAG_VI = {
     "konj_regular": "Chia động từ thường", "konj_s_stem": "Chia động từ gốc -s/ß", "konj_sein_haben": "Chia sein/haben",
     "konj_stem_change": "Động từ đổi nguyên âm", "konj_t_d_stem": "Động từ gốc -t/-d", "modalverb": "Động từ khuyết thiếu",
     "negation_kein": "Phủ định kein", "masse": "Hỏi số đo (hoch/lang/breit/alt)", "plural": "Số nhiều", "praeposition": "Giới từ", "pronomen": "Đại từ",
-    "richtung": "Chỉ hướng", "tage": "Thứ trong tuần", "trennbar": "Động từ tách", "vocab": "Từ vựng",
+    "richtung": "Chỉ hướng", "aussprache": "Phát âm", "hoeren": "Nghe", "tage": "Thứ trong tuần", "trennbar": "Động từ tách", "vocab": "Từ vựng",
     "lesen": "Đọc hiểu", "schreiben": "Viết tự do", "satzzeichen": "Dấu câu", "wortstellung": "Trật tự từ", "fehlersuche": "Tìm lỗi sai", "satz_luecke": "Điền từ trong câu", "zahlen": "Số đếm", "translate": "Dịch câu",
 }
 
@@ -98,6 +101,16 @@ def num_variants(n: int) -> list[str]:
     return out
 
 
+def price_words(cents: int) -> list[str]:
+    """220 -> 'zwei Euro zwanzig' (kèm biến thể có 'Cent'), 99 -> 'neunundneunzig Cent', 109 -> 'ein Euro neun'."""
+    e, c = divmod(cents, 100)
+    cw = "ein" if c == 1 else number_to_german(c)
+    if not e:
+        return [f"{cw} Cent"]
+    head = f"{'ein' if e == 1 else number_to_german(e)} Euro"
+    return [f"{head} {number_to_german(c)}", f"{head} {cw} Cent"] if c else [head]
+
+
 # ---------- chấm ----------
 _FOLD = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"})
 
@@ -137,7 +150,7 @@ def grade(q: dict, given) -> bool:
         toks = given.split() if isinstance(given, str) else given
         return len(toks) == len(q["answer"]) and {normalize(t) for t in toks} == {normalize(a) for a in q["answer"]}
     answers = q["answer"] if isinstance(q["answer"], list) else [q["answer"]]
-    norm = (lambda x: normalize(x).replace("-", "").replace(" ", "")) if q.get("tag") == "zahlen" else normalize  # số: cho phép tách bằng "-"
+    norm = (lambda x: normalize(x).replace("-", "").replace(" ", "")) if q.get("tag") == "zahlen" or q.get("digits") else normalize  # số: cho phép tách bằng "-" hoặc dấu cách
     return norm(given or "") in {norm(a) for a in answers}
 
 
@@ -338,6 +351,30 @@ def _auto_items(items: dict):
     items["punct"] = [{**v, "tag": "satzzeichen"} for v in random.Random(0).sample(one, min(60, len(one)))]
     items["word_chain"] = _word_groups(items["vocab_de_vi"], 4, 9, 1)
     items["word_search"] = _word_groups(items["vocab_de_vi"], 5, 8, 2)
+    items["anagram"] = [v for v in items["artikel"] if v["de"].isalpha() and 4 <= len(v["de"]) <= 10]
+    rng = random.Random(3)
+    cents = rng.sample(range(20, 100), 8) + [e * 100 + c for e, c in zip(rng.choices(range(1, 20), k=40), rng.choices(range(5, 100), k=40))] + [100, 109, 201, 300]
+    items["preis"] = [{"n": n, "lektion": 4, "topic": "preis"} for n in dict.fromkeys(cents)]
+    items["hoeren"] = _listening(items["translate"])
+
+
+_NAMES = "Weber Hansen Kowalski Maurer Schmidt Fischer Gruber Wagner Becker Hoffmann Yildirim Manzoni".split()  # tên trong sách
+
+
+def _listening(sents: list[dict]) -> list[dict]:
+    """Nghe chép: số điện thoại, đánh vần tên, giá tiền, câu ngắn. 'say' là văn bản cho giọng đọc của trình duyệt."""
+    rng = random.Random(4)
+    out = []
+    for _ in range(30):
+        num = "0" + "".join(rng.choices("0123456789", k=rng.randint(6, 9)))
+        out.append(dict(topic="telefon", lektion=1, say=", ".join(_ONES[int(d)] for d in num), answer=num, digits=True, ask="số điện thoại (chữ số)"))
+    out += [dict(topic="buchstabieren", lektion=1, say=", ".join(n.upper()), answer=n, ask="tên được đánh vần") for n in _NAMES]
+    for _ in range(30):
+        e, c = rng.randint(1, 20), rng.randrange(5, 100, 5)
+        out.append(dict(topic="preis", lektion=4, say=f"{e} Euro {c}", answer=f"{e},{c:02d}", ask="giá tiền (dạng 2,20)"))
+    out += [dict(topic="satz", lektion=v["lektion"], say=v["de"], answer=v["de"], ask="câu nghe được", vi=v["vi"])
+            for v in sents if len(v["de"].split()) <= 8 and not any(ch.isdigit() for ch in v["de"])]
+    return [{**x, "tag": "hoeren"} for x in out]
 
 
 def _word_grid(words: list[str], rng, n=9) -> list[list[str]]:
@@ -649,6 +686,21 @@ def make_question(kind: str, it: dict, content: dict, rng=random, hist: dict | N
         grid = _word_grid(it["words"], rng)
         q |= dict(tag="vocab", type="words", id=f"{kind}:{it['key']}", answer=it["words"], body="```\n" + "\n".join(" ".join(r) for r in grid) + "\n```",
                   prompt=f"Wortsuche: tìm {len(it['words'])} từ thuộc chủ đề **{ODD_VI[it['topic']]}** (nằm ngang → hoặc dọc ↓; gõ các từ cách nhau bằng khoảng trắng)")
+    elif kind == "anagram":
+        w = it["de"].upper()
+        mix = w
+        for _ in range(20):
+            mix = "".join(rng.sample(w, len(w)))
+            if mix != w:
+                break
+        q |= dict(tag="vocab", type="text", id=f"{kind}:{it['de']}", answer=it["full"],
+                  prompt=f"Xếp lại chữ cái, viết mạo từ + từ: **{mix}**  \n_{it['vi']}_")
+    elif kind == "preis":
+        e, c = divmod(it["n"], 100)
+        q |= dict(tag="zahlen", type="text", id=f"{kind}:{it['n']}", prompt=f"Đọc giá bằng chữ: **{e},{c:02d} €**", answer=price_words(it["n"]))
+    elif kind == "hoeren":
+        q |= dict(tag="hoeren", type="text", id=f"{kind}:{it['say']}", say=it["say"], answer=[it["answer"]], digits=it.get("digits", False), vi=it.get("vi"),
+                  prompt=f"🔊 Bấm nghe rồi gõ {it['ask']}", note=f"Đã đọc: {it['say']}")
     else:
         raise KeyError(kind)
     return q
@@ -731,7 +783,8 @@ def _base_ids(s: pd.Series) -> pd.Series:
 
 
 _FIXED_TAG = {"spot_sentence": "wortstellung", "find_error": "fehlersuche", "cloze_type": "satz_luecke", "odd_one": "vocab", "vocab_match": "vocab", "vocab_de_vi": "vocab", "vocab_vi_de": "vocab", "artikel": "artikel_gender", "plural": "plural", "translate": "translate",
-              "num_to_word": "zahlen", "word_to_num": "zahlen", "punct": "satzzeichen", "letters": "plural", "word_chain": "vocab", "word_search": "vocab"}
+              "num_to_word": "zahlen", "word_to_num": "zahlen", "punct": "satzzeichen", "letters": "plural", "word_chain": "vocab", "word_search": "vocab",
+              "anagram": "vocab", "preis": "zahlen", "hoeren": "hoeren"}
 
 
 def pron_hint(vi: str) -> str:
@@ -902,7 +955,9 @@ def _item_key(kind: str, it: dict) -> str:
         return f"read_tf:{it['title']}:{it['s']}"
     if kind == "write":
         return f"write:{it['title']}"
-    if kind in ("ending", "punct", "letters"):
+    if kind == "hoeren":
+        return f"hoeren:{it['say']}"
+    if kind in ("ending", "punct", "letters", "anagram"):
         return f"{kind}:{it['de']}"
     if kind == "qa":
         return f"qa:{it['prompt']}"

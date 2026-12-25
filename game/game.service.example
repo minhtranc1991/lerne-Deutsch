@@ -1,0 +1,18 @@
+# /etc/systemd/system/deutsch-game.service  ->  sudo systemctl enable --now deutsch-game
+# Mở thẳng http://<IP>:8081 (cần mở cổng 8081 trong security group / firewall). Sửa User, WorkingDirectory, mật khẩu.
+# Cần: sudo apt install python3-yaml python3-pandas (build_data.py import core.py). Cập nhật bài: git pull && sudo systemctl restart deutsch-game
+[Unit]
+Description=Meine Stadt (game/serve.py)
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/lerne-Deutsch
+Environment=GAME_HOST=0.0.0.0
+Environment=GAME_PASSWORD=doi-mat-khau-dai
+ExecStartPre=/usr/bin/python3 game/build_data.py
+ExecStart=/usr/bin/python3 game/serve.py 8081
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

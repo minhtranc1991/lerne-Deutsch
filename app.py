@@ -1,3 +1,4 @@
+import json
 import time
 
 import pandas as pd
@@ -139,6 +140,14 @@ d.addEventListener('keydown', w.__keyH, true);
 </script>"""
 
 
+def speak_button(text):
+    """Nút nghe bằng giọng tiếng Đức của trình duyệt (Web Speech API)."""
+    t = json.dumps(text).replace("<", "\\u003c")
+    st.iframe(f"""<button onclick="s(0.9)">🔊 Nghe</button> <button onclick="s(0.6)">🐢 Chậm</button>
+<script>function s(r){{const u=new SpeechSynthesisUtterance({t});u.lang='de-DE';u.rate=r;
+const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('de'));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}}</script>""", height=45)
+
+
 def render_input(q, key):
     t = q["type"]
     if t == "match":
@@ -246,6 +255,8 @@ def practice():
         st.markdown(f"### {q['prompt']}")
         if q.get("body"):
             st.markdown(q["body"])
+        if q.get("say"):
+            speak_button(q["say"])
         if S.fb is None:
             render_input(q, key)
         else:

@@ -678,6 +678,23 @@ pairs:
       - ["die Lehrerin", "die Schule"]
       - ["der Student", "die Universität"]
       - ["der Taxifahrer", "das Taxi"]
+  # --- Bổ sung từ Kursbuch / Übungsbuch ---
+  - title: "Ordnen Sie zu: Was sind Sie von Beruf? (Übungsbuch K2 R3)"
+    tag: fragewort
+    items:
+      - ["Was bist du von Beruf?", "Architektin."]
+      - ["Wann arbeitest du?", "Von Montag bis Freitag."]
+      - ["Wo arbeitest du?", "An der Universität in Berlin."]
+      - ["Wann hast du frei?", "Am Wochenende."]
+  - title: "Ordnen Sie zu: Persönliche Angaben (Kursbuch K2 12a)"
+    tag: formular
+    items:
+      - ["Vorname", "Jonathan"]
+      - ["Familienname", "Miller"]
+      - ["Geburtsdatum", "01.04.1994"]
+      - ["Geburtsort", "New York"]
+      - ["Adresse", "Goethestr. 7, 10711 Berlin"]
+      - ["Handynummer", "0171-12085614"]
 
 texts:
   - title: "Ergänzen Sie (Übungsbuch K2 7f, Text D)"
@@ -685,6 +702,17 @@ texts:
     text: "Magda Donat ist ___.  Sie arbeitet im ___.  Das Krankenhaus hat 480 ___.  Ärzte arbeiten auch am ___ und nachts."
     bank: ["Zimmer", "Wochenende", "Ärztin", "Krankenhaus"]
     answers: ["Ärztin", "Krankenhaus", "Zimmer", "Wochenende"]
+  # --- Bổ sung từ Kursbuch / Übungsbuch ---
+  - title: "haben oder sein? (Übungsbuch K2 9d)"
+    tag: konj_sein_haben
+    text: "Emily ___ Studentin.  Wann ___ Leon frei?  ___ du ein Hobby?  Sophie und Betty ___ Ärztinnen.  Ich ___ am Wochenende frei.  ___ ihr Freundinnen?  Wir ___ Lehrer."
+    bank: ["ist", "hat", "Hast", "sind", "habe", "Seid"]
+    answers: ["ist", "hat", "Hast", "sind", "habe", "Seid", "sind"]
+  - title: "Die Verben in der richtigen Form (Übungsbuch K2 3f)"
+    tag: konj_regular
+    text: "Ich ___ sehr gern Musik. (hören)  Aber ich ___ nicht so gern. (lesen)  Andrea ___ gern Fußball. (spielen)  Sophie und Tom ___ nicht gern. (joggen)  Tom ___ gern ins Kino. (gehen)  ___ ihr gern? (kochen)  Nina und ich, wir ___ gern. (reisen)  Wer ___ Spanisch? (sprechen)"
+    bank: ["höre", "lese", "spielt", "joggen", "geht", "Kocht", "reisen", "spricht"]
+    answers: ["höre", "lese", "spielt", "joggen", "geht", "Kocht", "reisen", "spricht"]
 
 sorts:
   - title: "Arbeitstage oder Wochenende? (Übungsbuch K2 4b)"
@@ -695,6 +723,11 @@ sorts:
     tag: artikel_gender
     cats: ["der", "das", "die"]
     items: {"Arzt": "der", "Kurs": "der", "Tag": "der", "Zimmer": "das", "Jahr": "das", "Kino": "das", "Studentin": "die", "Stunde": "die", "Woche": "die"}
+  # --- Bổ sung từ Kursbuch / Übungsbuch ---
+  - title: "Welche Angabe im Formular? (Übungsbuch K2 12a)"
+    tag: formular
+    cats: ["Name", "Adresse", "Arbeit / Lernen", "Geburt"]
+    items: {"Vorname": "Name", "Nachname": "Name", "Familienname": "Name", "Straße": "Adresse", "Hausnummer": "Adresse", "Postleitzahl": "Adresse", "Wohnort": "Adresse", "Firma": "Arbeit / Lernen", "Schule": "Arbeit / Lernen", "Geburtsdatum": "Geburt", "Geburtsort": "Geburt"}
 
 dialogs:
   - title: "Gehen wir ins Schwimmbad? (Übungsbuch K2 5c, Dialog A)"
@@ -748,6 +781,25 @@ reads:
       - {s: "Sie arbeitet im Krankenhaus.", ok: true}
       - {s: "Das Krankenhaus hat 380 Zimmer.", ok: false, fix: "Richtig: 480 Zimmer."}
       - {s: "Ärzte arbeiten auch nachts.", ok: true}
+  # --- Bổ sung từ Kursbuch / Übungsbuch ---
+  - title: "Neu im Club: Tobias (Übungsbuch K2 12b)"
+    tag: formular
+    text: "Das ist Tobias Gruber. Sein Geburtstag ist der 7. Dezember 1990, sein Geburtsort ist Berlin. Seit drei Jahren wohnt er in Wien. Er arbeitet als Informatiker in einem Krankenhaus."
+    statements:
+      - {s: "Sein Vorname ist Gruber.", ok: false, fix: "Richtig: Vorname Tobias, Nachname Gruber."}
+      - {s: "Sein Geburtsort ist Berlin.", ok: true}
+      - {s: "Sein Wohnort ist Berlin.", ok: false, fix: "Richtig: Er wohnt in Wien."}
+      - {s: "Er ist Arzt von Beruf.", ok: false, fix: "Richtig: Er ist Informatiker."}
+      - {s: "Er arbeitet in einem Krankenhaus.", ok: true}
+  - title: "Sportclub Fit (Kursbuch K2 12b)"
+    tag: lesen
+    text: "Sportclub Fit, Kurse: Basketball Dienstag und Donnerstag 19–21 Uhr. Fußball Mittwoch 20–21:30 Uhr. Karate Montag 18:30–20 Uhr. Tennis Samstag 15–17 Uhr. Yoga Freitag 18–20 Uhr. Zumba Montag und Mittwoch 10–11 Uhr."
+    statements:
+      - {s: "Karate ist am Montag.", ok: true}
+      - {s: "Tennis ist am Sonntag.", ok: false, fix: "Richtig: am Samstag."}
+      - {s: "Basketball ist zwei Mal pro Woche.", ok: true}
+      - {s: "Yoga ist am Vormittag.", ok: false, fix: "Richtig: am Freitag von 18 bis 20 Uhr."}
+      - {s: "Am Mittwoch gibt es Fußball und Zumba.", ok: true}
 
 writes:
   - title: "Mein Tag"

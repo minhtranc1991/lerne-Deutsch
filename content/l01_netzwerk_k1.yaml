@@ -429,6 +429,14 @@ qa:
   - {prompt: "Chia **sein**: ihr ___", answer: ["seid"], tag: konj_sein_haben}
 
 # ---- Dạng bài mới theo kiểu Übungsbuch: nối cột, hộp từ, hội thoại ----
+  # --- Bổ sung từ Kursbuch / Übungsbuch ---
+  - {prompt: "Nguyên âm bị sai, viết lại đúng (mạo từ + từ): **der Wog**", answer: ["der Weg"], tag: buchstabieren}
+  - {prompt: "Nguyên âm bị sai, viết lại đúng (mạo từ + từ): **das Jihr**", answer: ["das Jahr"], tag: buchstabieren}
+  - {prompt: "Nguyên âm bị sai, viết lại đúng (mạo từ + từ): **der Buhnhef**", answer: ["der Bahnhof"], tag: buchstabieren}
+  - {prompt: "Nguyên âm bị sai, viết lại đúng (mạo từ + từ): **der Bas**", answer: ["der Bus"], tag: buchstabieren}
+  - {prompt: "Nguyên âm bị sai, viết lại đúng (mạo từ + từ): **das Boch**", answer: ["das Buch"], tag: buchstabieren}
+  - {prompt: "Nguyên âm bị sai, viết lại đúng (mạo từ + từ): **die A-Behn**", answer: ["die U-Bahn"], tag: buchstabieren}
+
 pairs:
   - title: "Ordnen Sie zu: Fragen und Antworten (Übungsbuch K1 4a)"
     tag: fragewort
@@ -457,6 +465,35 @@ pairs:
       - ["Polen", "Polnisch"]
       - ["Portugal", "Portugiesisch"]
       - ["Griechenland", "Griechisch"]
+  # --- Bổ sung từ Kursbuch / Übungsbuch ---
+  - title: "Ordnen Sie zu: Länderkennzeichen (Übungsbuch K1 8a)"
+    tag: vocab
+    items:
+      - ["D", "Deutschland"]
+      - ["A", "Österreich"]
+      - ["CH", "Schweiz"]
+      - ["MX", "Mexiko"]
+      - ["TH", "Thailand"]
+      - ["PT", "Portugal"]
+      - ["GR", "Griechenland"]
+      - ["F", "Frankreich"]
+      - ["PL", "Polen"]
+      - ["I", "Italien"]
+  - title: "Ordnen Sie zu: E-Mail-Adresse sagen (Kursbuch K1 7)"
+    tag: buchstabieren
+    items:
+      - ["@", "ät"]
+      - [".", "Punkt"]
+      - ["-", "minus"]
+      - ["_", "Unterstrich"]
+  - title: "Ordnen Sie zu: Land und Sprache (Kursbuch K1 8b)"
+    tag: vocab
+    items:
+      - ["Brasilien", "Portugiesisch"]
+      - ["Japan", "Japanisch"]
+      - ["die Türkei", "Türkisch"]
+      - ["Russland", "Russisch"]
+      - ["Algerien", "Arabisch"]
 
 texts:
   - title: "Wer? Wie? Wo? Woher? Ergänzen Sie (Übungsbuch K1 4b)"
@@ -474,6 +511,17 @@ texts:
     text: "Ich heiße Beate Kutschera. Und wie ___ Sie? — Mein Name ___ Emma Reiter.  Ich ___ in Berlin. Und wo ___ du? — In Salzburg.  Woher ___ Sie? Aus England? — Nein, ich ___ aus Australien.  Das ist Fabio. Er ___ aus Italien. Und wo ___ er? — In Frankfurt."
     bank: ["heißen", "ist", "wohne", "wohnst", "kommen", "komme", "kommt", "wohnt", "bin"]
     answers: ["heißen", "ist", "wohne", "wohnst", "kommen", "komme", "kommt", "wohnt"]
+  # --- Bổ sung từ Kursbuch / Übungsbuch ---
+  - title: "Sie oder du? Ergänzen Sie (Übungsbuch K1 1d)"
+    tag: pronomen
+    text: "Guten Tag. Ich heiße Tobias Lang. Wie heißen ___? — Mein Name ist Pia Wörner.  Hallo. Ich heiße Pia. Und wer bist ___? — Ich heiße Daniel.  Entschuldigung, wie heißen ___, bitte? — Ich bin Maria Manzoni.  Wie heißt ___? — Ich bin Pia."
+    bank: ["Sie", "du"]
+    answers: ["Sie", "du", "Sie", "du"]
+  - title: "Sich vorstellen: Ergänzen Sie (Übungsbuch K1 1e)"
+    tag: begruessung
+    text: "Hallo, ich bin Maria. Und das ___ Klara. — Entschuldigung, wie ___ du? — Klara.  Guten Abend. Ich heiße Daniel Beck. Und wer ___ Sie?  Mein ___ ist Tina Kleber. Das ___ meine Kollegin Frau Hernandez."
+    bank: ["ist", "heißt", "sind", "Name"]
+    answers: ["ist", "heißt", "sind", "Name", "ist"]
 
 dialogs:
   - title: "Hallo, ich heiße Valentin (Übungsbuch K1 2b, Dialog 1)"
@@ -510,3 +558,31 @@ writes:
       - {label: "Nơi ở (sie/er wohnt in)", any: ['\b(sie|er)\b.*\bwohnt in\b']}
       - {label: "Ngôn ngữ (sie/er spricht)", any: ['\b(sie|er) spricht\b']}
     sample: "Das ist Lara. Sie kommt aus Spanien und wohnt in Hamburg. Sie spricht Spanisch, Englisch und ein bisschen Deutsch."
+
+sorts:
+  # --- Bổ sung từ Kursbuch / Übungsbuch ---
+  - title: "aus, aus der, aus dem oder aus den? (Übungsbuch K1 8c)"
+    tag: praeposition
+    cats: ["aus", "aus der", "aus dem", "aus den"]
+    items: {"Ich komme ___ Deutschland.": "aus", "Ich komme ___ Spanien.": "aus", "Ich komme ___ China.": "aus", "Ich komme ___ Syrien.": "aus", "Ich komme ___ Türkei.": "aus der", "Ich komme ___ Schweiz.": "aus der", "Ich komme ___ Ukraine.": "aus der", "Ich komme ___ Slowakei.": "aus der", "Ich komme ___ Irak.": "aus dem", "Ich komme ___ Iran.": "aus dem", "Ich komme ___ Libanon.": "aus dem", "Ich komme ___ Jemen.": "aus dem", "Ich komme ___ USA.": "aus den", "Ich komme ___ Niederlanden.": "aus den"}
+  - title: "Ihre Vorstellung: Welche Information? (Übungsbuch Plattform 1, 5a)"
+    tag: funktion
+    cats: ["Name", "Alter", "Land", "Wohnort", "Beruf", "Sprachen", "Hobbys"]
+    items: {"Mein Name ist …": "Name", "Ich heiße …": "Name", "Ich bin … Jahre alt.": "Alter", "Ich komme aus …": "Land", "Ich wohne jetzt in …": "Wohnort", "Ich arbeite als …": "Beruf", "Ich bin … von Beruf.": "Beruf", "Ich spreche …": "Sprachen", "Ich … gern.": "Hobbys", "Meine Hobbys sind …": "Hobbys"}
+  # --- Bổ sung từ Kursbuch / Übungsbuch ---
+  - title: "Städte in D-A-CH: Welches Land? (Kursbuch Plattform 1, 6a)"
+    tag: vocab
+    cats: ["Deutschland", "Österreich", "Schweiz"]
+    items: {"Berlin": "Deutschland", "Köln": "Deutschland", "Leipzig": "Deutschland", "München": "Deutschland", "Wien": "Österreich", "Graz": "Österreich", "Linz": "Österreich", "Salzburg": "Österreich", "Bern": "Schweiz", "Genf": "Schweiz", "Lugano": "Schweiz", "Zürich": "Schweiz"}
+
+reads:
+  # --- Bổ sung từ Kursbuch / Übungsbuch ---
+  - title: "Länder und Sprachen (Kursbuch K1 8a)"
+    tag: lesen
+    text: "Gabriel Santos kommt aus Brasilien und wohnt in Köln. Er spricht Portugiesisch, Deutsch und Englisch. Alessia Conti kommt aus der Schweiz und wohnt in Lugano. Sie spricht Italienisch, Französisch und Deutsch. Saki Tanaka kommt aus Japan und wohnt in Berlin. Sie lernt Englisch. Kateb Brahim kommt aus Algerien, wohnt in Paris und lernt Deutsch."
+    statements:
+      - {s: "Gabriel wohnt in Brasilien.", ok: false, fix: "Richtig: Er wohnt in Köln, in Deutschland."}
+      - {s: "Alessia kommt aus der Schweiz.", ok: true}
+      - {s: "Saki lernt Japanisch.", ok: false, fix: "Richtig: Sie lernt Englisch."}
+      - {s: "Kateb wohnt in Paris.", ok: true}
+      - {s: "Kateb lernt Deutsch.", ok: true}

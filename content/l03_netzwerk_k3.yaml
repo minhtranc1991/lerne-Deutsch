@@ -450,6 +450,14 @@ pairs:
       - ["Wo ist der Markt, bitte?", "Gehen Sie geradeaus, dann rechts und dann links."]
       - ["Wie fährst du zur Schule?", "Ich fahre mit der U-Bahn."]
       - ["Ist das ein Hotel?", "Nein, das ist kein Hotel. Das ist ein Restaurant."]
+  # --- Bổ sung từ Kursbuch / Übungsbuch ---
+  - title: "Welche Anzeige passt? (Übungsbuch K3 9c)"
+    tag: lesen
+    items:
+      - ["Familie Orzan hört gern Mozart.", "NDR Orchester: Violinkonzerte von Mozart, 25. Mai"]
+      - ["Benedikt und Yasmin finden Kino toll.", "Filmnacht im Filmpalast: jeden Samstag um 22 Uhr"]
+      - ["Frederik hat am Montag Zeit für seine Kinder.", "Miniatur Wunderland: für die ganze Familie, täglich geöffnet"]
+      - ["Johanna hört gern Rockmusik.", "Open-Air-Festival am Ring: Rock das ganze Wochenende"]
 
 texts:
   - title: "Bremen: Ergänzen Sie die Wörter (Übungsbuch K3 1a)"
@@ -467,6 +475,17 @@ texts:
     text: "Anna fährt ___ Bus zur Universität.  Ich fahre ___ U-Bahn zur Schule.  Wir fahren ___ Taxi zum Flughafen.  Du fährst ___ Straßenbahn zum Kino."
     bank: ["mit dem", "mit der"]
     answers: ["mit dem", "mit der", "mit dem", "mit der"]
+  # --- Bổ sung từ Kursbuch / Übungsbuch ---
+  - title: "ein oder kein? Ratet mal! (Übungsbuch K3 6d)"
+    tag: negation_kein
+    text: "Also, ratet mal: Es ist ___ Straßenbahn und auch ___ Bus. — ___ Auto!  Nein, ___ Auto und auch ___ Fahrrad. — Also, ___ U-Bahn? — Ja, genau.  Okay, was ist das? Es ist ___ Kirche. — Das sind zwei Türme!  Nein, ___ Türme und auch ___ Rathaus. — ___ Brücke!"
+    bank: ["kein", "keine", "Ein", "eine", "Eine"]
+    answers: ["keine", "kein", "Ein", "kein", "kein", "eine", "keine", "keine", "kein", "Eine"]
+  - title: "Meine Jahreszeit (Übungsbuch K3 10b)"
+    tag: vocab
+    text: "Der Winter! Ich ___ gern, es ist so schön. Ich ___ in Garmisch, in den Alpen. Das ist einfach ___!  Frühling! Ich ___ gern Fahrrad, besonders im ___ und Mai. Meine Freundin und ich fahren am ___ immer zusammen.  Der Sommer! Ich wohne am Bodensee und ich ___ sehr gern. Das ist mein ___. Der ___ ist toll!"
+    bank: ["April", "fahre", "fotografiere", "Wochenende", "Hobby", "schwimme", "Sommer", "super", "wohne"]
+    answers: ["fotografiere", "wohne", "super", "fahre", "April", "Wochenende", "schwimme", "Hobby", "Sommer"]
 
 sorts:
   - title: "Verkehrsmittel: der, das oder die?"
@@ -481,6 +500,15 @@ sorts:
     tag: negation_kein
     cats: ["kein", "keine"]
     items: {"Das ist ___ Hotel.": "kein", "Das ist ___ Kirche.": "keine", "Das ist ___ Bus.": "kein", "Das ist ___ U-Bahn.": "keine", "Das sind ___ Schulen.": "keine", "Das ist ___ Auto.": "kein"}
+  # --- Bổ sung từ Kursbuch / Übungsbuch ---
+  - title: "Vokal (erste Silbe): lang oder kurz? (Kursbuch / Übungsbuch K3 5a)"
+    tag: aussprache
+    cats: ["lang", "kurz"]
+    items: {"Name": "lang", "Sprache": "lang", "gut": "lang", "sieben": "lang", "hoch": "lang", "Zug": "lang", "zehn": "lang", "See": "lang", "Land": "kurz", "Mittwoch": "kurz", "Donnerstag": "kurz", "Samstag": "kurz", "bitte": "kurz", "danke": "kurz", "Schiff": "kurz", "Fluss": "kurz"}
+  - title: "Welche Jahreszeit? (Kursbuch K3 10a)"
+    tag: vocab
+    cats: ["Frühling", "Sommer", "Herbst", "Winter"]
+    items: {"März": "Frühling", "April": "Frühling", "Mai": "Frühling", "Juni": "Sommer", "Juli": "Sommer", "August": "Sommer", "September": "Herbst", "Oktober": "Herbst", "November": "Herbst", "Dezember": "Winter", "Januar": "Winter", "Februar": "Winter"}
 
 dialogs:
   - title: "Die Taxifahrt (Übungsbuch K3 2b)"
@@ -525,6 +553,24 @@ reads:
       - {s: "Das Rathaus von Bremen ist 60 Jahre alt.", ok: false, fix: "Richtig: 600 Jahre alt."}
       - {s: "Das Rathaus ist 41 Meter lang.", ok: true}
       - {s: "Das Rathaus ist 16 Meter lang.", ok: false, fix: "Richtig: 41 Meter lang und 16 Meter breit."}
+  # --- Bổ sung từ Kursbuch / Übungsbuch ---
+  - title: "Veranstaltungstipps Hamburg (Kursbuch K3 9a)"
+    tag: lesen
+    text: "Theater-Festival vom 12. bis 18. Oktober: Theater aus Deutschland, Österreich und der Schweiz, Tickets ab 12,50 Euro. Konzert am 25. Oktober in der Elbphilharmonie: Das Orchester spielt Mozart, Beginn 20 Uhr, ab 29 Euro. Kino für alle vom 27. September bis 6. Oktober: über 100 Filme an 10 Tagen."
+    statements:
+      - {s: "Zum Festival kommen Theater aus drei Ländern.", ok: true}
+      - {s: "Die Theaterkarten kosten mindestens 29 Euro.", ok: false, fix: "Richtig: ab 12,50 Euro."}
+      - {s: "Das Konzert beginnt um 20 Uhr.", ok: true}
+      - {s: "Beim Filmfest gibt es 10 Filme.", ok: false, fix: "Richtig: über 100 Filme an 10 Tagen."}
+  # --- Bổ sung từ Kursbuch / Übungsbuch ---
+  - title: "Stadttour Hamburg (Kursbuch K3 1)"
+    tag: lesen
+    text: "Im Hamburger Hafen sind 12.000 Schiffe pro Jahr. Die Schiffe fahren auf der Elbe. Der Michel ist eine Kirche mit Platz für 2.500 Menschen, der Turm ist 132 Meter hoch. Das Rathaus ist 111 Meter breit. Vom Bahnhof fahren jeden Tag 720 Züge, nach Berlin in 2 Stunden."
+    statements:
+      - {s: "Der Turm vom Michel ist 132 Meter hoch.", ok: true}
+      - {s: "Das Rathaus ist 111 Meter hoch.", ok: false, fix: "Richtig: 111 Meter breit."}
+      - {s: "Jeden Tag fahren 720 Züge.", ok: true}
+      - {s: "Nach Berlin fährt man 6 Stunden.", ok: false, fix: "Richtig: 2 Stunden."}
 
 writes:
   - title: "Wie kommst du zur Arbeit?"

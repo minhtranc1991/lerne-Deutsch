@@ -1,4 +1,4 @@
-"""Sinh game/data.js từ content/l01_*.yaml. Chạy lại sau khi sửa YAML: python game/build_data.py"""
+"""Sinh game/data.js từ content/l01..l04_*.yaml. Chạy lại sau khi sửa YAML: python game/build_data.py"""
 import json
 import random
 import sys
@@ -6,18 +6,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from core import PRONOUNS, number_to_german  # noqa: E402
+from core import PRONOUNS, load, make_question, number_to_german  # noqa: E402
 
 import yaml  # noqa: E402
 
-LEKTION = "l01"
+LEKTIONS = ("l01", "l02", "l03", "l04")
 OUT = Path(__file__).parent / "game" / "data.js"
 # địa điểm theo tag; từ vựng/mạo từ/số nhiều -> schule
 PLACE = {
     "konj_regular": "buero", "konj_s_stem": "buero", "konj_stem_change": "buero", "konj_sein_haben": "buero", "modalverb": "buero",
     "begruessung": "cafe", "dialog": "cafe", "pronomen": "cafe", "translate": "cafe",
     "fragewort": "bahnhof", "wortstellung": "bahnhof", "praeposition": "bahnhof", "zahlen": "bahnhof",
-    "buchstabieren": "amt", "schreiben": "amt",
+    "buchstabieren": "amt", "schreiben": "amt", "lesen": "amt", "formular": "amt",
+    "konj_t_d_stem": "buero", "trennbar": "buero", "funktion": "cafe", "imperativ": "bahnhof", "richtung": "bahnhof", "masse": "bahnhof",
 }
 
 
@@ -65,15 +66,49 @@ def build(d: dict) -> list[dict]:
     for n in range(101):
         word = number_to_german(n)
         add("zahlen", "🔊 Nghe và ghi số (chữ số)", str(n), [str(x) for x in rng.sample(range(101), 4)], say=word, listen=True)
+    for s_ in d.get("sorts", []):
+        for left, cat in s_["items"].items():
+            add(s_["tag"], f"{s_['title'].split(' (')[0]}\n{left}", cat, s_["cats"], fixed=True)
+    for t in d.get("texts", []):  # mỗi chỗ trống một câu, các chỗ khác điền sẵn
+        parts = t["text"].replace("  ", "\n").split("___")
+        for j, a in enumerate(t["answers"]):
+            full = "".join(x + ("" if i == len(t["answers"]) else "___" if i == j else str(t["answers"][i])) for i, x in enumerate(parts))
+            line = next(ln for ln in full.split("\n") if "___" in ln)
+            add(t["tag"], f"{t['title'].split(' (')[0]}\n{line}", a, t["bank"], say=line.replace("___", str(a)))
+    for r in d.get("reads", []):
+        for st in r["statements"]:
+            add(r["tag"], f"{r['text']}\n\nRichtig oder falsch? {st['s']}", "richtig" if st["ok"] else "falsch", ["richtig", "falsch"], fixed=True)
     for w in d.get("writes", []):
         add("schreiben", f"{w['title']}\n{w['prompt']}", w["sample"], checks=w["checks"])
     return list(items.values())
 
 
+def generated() -> list[dict]:
+    """Dạng sinh tự động lấy từ core: Buchstabensalat, giá tiền, nghe chép."""
+    content, rng, out = load(), random.Random(2), []
+    for kind in ("anagram", "preis", "hoeren"):
+        for it in content["items"][kind]:
+            q = make_question(kind, it, content, rng=rng)
+            if kind == "hoeren" and it["topic"] == "satz":
+                continue  # gõ cả câu sau khi nghe quá khó trong game
+            answer = q["answer"] if isinstance(q["answer"], list) else [q["answer"]]
+            place = {"anagram": "schule", "preis": "bahnhof"}.get(kind) or ("amt" if it["topic"] == "buchstabieren" else "bahnhof")
+            prompt = q["prompt"].replace("**", "").replace("_", "").replace("  \n", "\n")
+            out.append({"id": f"{q['id']}", "tag": q["tag"], "place": place, "prompt": prompt, "answer": answer, "options": [],
+                        "say": q.get("say") or answer[0], "typed": True, **({"listen": True} if kind == "hoeren" else {})})
+    return out
+
+
 if __name__ == "__main__":
-    files = sorted((ROOT / "content").glob(f"{LEKTION}_*.yaml"))
-    assert files, f"không thấy content/{LEKTION}_*.yaml"
-    items = build(yaml.safe_load(files[0].read_text(encoding="utf-8")))
+    files = [f for lek in LEKTIONS for f in sorted((ROOT / "content").glob(f"{lek}_*.yaml"))]
+    assert len(files) == len(LEKTIONS), "thiếu file content/l0N_*.yaml"
+    merged: dict[str, list] = {}
+    for f in files:
+        for key, val in yaml.safe_load(f.read_text(encoding="utf-8")).items():
+            if isinstance(val, list):
+                merged.setdefault(key, []).extend(val)
+    merged["verbs"] = list({v["inf"]: v for v in merged["verbs"]}.values())
+    items = build(merged) + generated()
     places = {"schule", "buero", "cafe", "bahnhof", "amt"}
     assert places == {i["place"] for i in items}, "có địa điểm không có câu nào"
     OUT.parent.mkdir(exist_ok=True)

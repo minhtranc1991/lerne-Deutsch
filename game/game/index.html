@@ -48,7 +48,7 @@ const PLACES = [
 ];
 const TIMES = ["08:10","10:30","13:20","16:00","19:30"];
 const TASKS = 6, KEY = "meine-stadt-l01";
-const TAG_VI = {vocab:"Từ vựng",artikel_gender:"der/die/das",plural:"Số nhiều",konj_regular:"Chia động từ thường",konj_s_stem:"Động từ gốc -s/ß",konj_stem_change:"Động từ đổi nguyên âm",konj_sein_haben:"sein",modalverb:"Động từ khuyết thiếu",begruessung:"Chào hỏi",dialog:"Hội thoại",pronomen:"Đại từ",translate:"Đặt câu",fragewort:"Từ để hỏi",wortstellung:"Trật tự câu hỏi",praeposition:"Giới từ",zahlen:"Số đếm",buchstabieren:"Đánh vần",schreiben:"Viết"};
+const TAG_VI = {vocab:"Từ vựng",artikel_gender:"der/die/das",plural:"Số nhiều",konj_regular:"Chia động từ thường",konj_s_stem:"Động từ gốc -s/ß",konj_stem_change:"Động từ đổi nguyên âm",konj_sein_haben:"sein",modalverb:"Động từ khuyết thiếu",begruessung:"Chào hỏi",dialog:"Hội thoại",pronomen:"Đại từ",translate:"Đặt câu",fragewort:"Từ để hỏi",wortstellung:"Trật tự câu hỏi",praeposition:"Giới từ",zahlen:"Số đếm",buchstabieren:"Đánh vần",schreiben:"Viết",hoeren:"Nghe",lesen:"Đọc hiểu",formular:"Biểu mẫu",konj_t_d_stem:"Động từ gốc -t/-d",trennbar:"Động từ tách",funktion:"Mẫu câu",imperativ:"Mệnh lệnh",richtung:"Chỉ hướng",masse:"Số đo",adjektiv:"Tính từ",negation_kein:"Phủ định kein",artikel_bestimmt:"Mạo từ xác định",artikel_unbestimmt:"Mạo từ bất định",aussprache:"Phát âm"};
 
 const $ = s => document.querySelector(s);
 const panel = $("#panel");
@@ -56,7 +56,7 @@ const el = (tag, props={}, ...kids) => { const n = Object.assign(document.create
 const btn = (text, onclick, cls="") => el("button", {textContent:text, onclick, className:cls, type:"button"});
 const shuffle = a => { a = [...a]; for (let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const norm = s => s.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[.,!?;:"“”„|]/g," ").replace(/['’]/g,"").trim().replace(/\s+/g," ");
-const same = (q, given) => q.answer.some(a => { const f = q.tag==="zahlen" ? s => norm(s).replace(/[-\s]/g,"") : norm; return f(a)===f(given); });
+const same = (q, given) => q.answer.some(a => { const f = q.tag==="zahlen" || /^\d+$/.test(a) ? s => norm(s).replace(/[-\s]/g,"") : norm; return f(a)===f(given); });
 
 /* ---- lưu trên thiết bị ---- */
 let save = {day:1, done:[], stars:0, items:{}, tags:{}};
@@ -213,6 +213,8 @@ function visit(p){
 function modeOf(item){
   if (item.checks) return "write";
   if (item.lines) return "tiles";
+  if (item.fixed) return "choice";
+  if (item.typed) return "type";
   const lvl = save.items[item.id]?.lvl || 0;
   if (lvl===0 && item.options.length) return "choice";
   if (item.tag==="artikel_gender") return "choice";
@@ -243,7 +245,7 @@ function task(p, item, progress, done){
   };
 
   if (mode==="choice"){
-    const opts = item.tag==="artikel_gender" ? ["der","die","das"] : shuffle([ans, ...item.options]);
+    const opts = item.tag==="artikel_gender" && !item.fixed ? ["der","die","das"] : shuffle([ans, ...item.options]);
     body.className="col";
     opts.forEach((o,k) => { const b = btn(`${k+1}. ${o}`, ()=>finish(same(item,o))); b.dataset.key = k+1; body.append(b); });
   } else if (mode==="tiles"){
@@ -260,7 +262,7 @@ function task(p, item, progress, done){
     const input = el(write?"textarea":"input", {autocomplete:"off", spellcheck:false, rows:5});
     input.setAttribute("autocapitalize","off");
     if (!write && !item.listen && ans.length>2) input.placeholder = `bắt đầu bằng “${ans[0]}”`;
-    if (item.listen) input.inputMode = "numeric";
+    if (item.listen && /^[\d,]+$/.test(ans)) input.inputMode = "decimal";
     const submit = () => {
       if (!input.value.trim()) return;
       if (!write) return finish(same(item, input.value));
