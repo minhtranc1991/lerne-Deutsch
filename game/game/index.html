@@ -61,7 +61,16 @@ const same = (q, given) => q.answer.some(a => { const f = q.tag==="zahlen" || /^
 /* ---- lưu trên thiết bị ---- */
 let save = {day:1, done:[], stars:0, items:{}, tags:{}};
 try { save = {...save, ...JSON.parse(localStorage.getItem(KEY) || "{}")}; } catch {}
-const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {} };
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {} };
+// có game/serve.py thì tiến độ được lưu thêm trên server; host tĩnh thì các lệnh này lỗi và bỏ qua
+const persist = () => { save.t = Date.now(); store(); fetch("save.json", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(save)}).catch(()=>{}); };
+async function pull(){
+  try {
+    const r = await fetch("save.json", {signal: AbortSignal.timeout?.(4000)}), remote = r.ok && await r.json();
+    if (remote && remote.t > (save.t || 0)){ save = {...save, ...remote}; store(); }
+    else if (save.t > (remote?.t || 0)) persist();
+  } catch {}
+}
 
 function record(item, ok){
   const s = save.items[item.id] ||= {lvl:0, n:0, wrong:0};
@@ -301,7 +310,7 @@ document.addEventListener("keydown", e => {
 });
 
 requestAnimationFrame(draw);
-map();
+pull().then(map);
 </script>
 </body>
 </html>

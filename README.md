@@ -46,6 +46,8 @@ sudo nano /etc/systemd/system/deutsch-game.service   # sửa User, WorkingDirect
 sudo systemctl enable --now deutsch-game
 ```
 
+Tiến độ game được lưu trên server (`game/save.json`), nên đổi link hay đổi máy vẫn còn; đó là một bản chung cho mọi người vào server. Không mở cổng thì dùng Cloudflare Quick Tunnel: `cloudflared tunnel --url http://localhost:8081` (link đổi mỗi lần chạy lại).
+
 Mở cổng 8081 trong security group/firewall, rồi vào `http://<IP>:8081` (user bất kỳ). Đây là HTTP thuần nên mật khẩu đi không mã hóa: đừng dùng lại mật khẩu của nơi khác, hoặc đặt sau reverse proxy HTTPS và bỏ dòng `GAME_HOST`. Cập nhật bài: `git pull && sudo systemctl restart deutsch-game`.
 
 Đưa lên web có đăng nhập (Cloudflare Pages + Access):
@@ -78,7 +80,7 @@ Mỗi lượt gồm 10, 20 hoặc 50 câu. Kết quả từng câu được ghi 
 - Các đoạn đọc hiểu (`reads`) viết lại theo đáp án Übungsbuch, không phải nguyên văn Kursbuch. Chưa có Kreuzworträtsel; Wortsuche chỉ đặt từ ngang hoặc dọc.
 - Bài viết tự do: LanguageTool bỏ sót nhiều lỗi của người mới học (ví dụ `mit der Bus`, `in der Berlin` không bị báo), nên ngữ pháp mục tiêu dựa vào checklist regex; checklist chỉ kiểm tra có/không có mẫu câu, không hiểu nghĩa. Từ viết hoa giữa câu không có trong từ điển được coi là tên riêng và bỏ qua. Lần chấm đầu chậm vài giây vì khởi động Java. Chưa có bài dựa trên tranh/bản đồ.
 - Chưa có spaced repetition theo lịch; ưu tiên điểm yếu dựa trên tỉ lệ sai gần đây, độ phủ và lịch sử từng câu.
-- Game: tiến độ lưu trong trình duyệt của từng thiết bị (không đồng bộ, không dùng chung `data.db`); bài viết chỉ kiểm tra mẫu câu, không kiểm tra ngữ pháp; giọng đọc tùy thiết bị, máy không có giọng tiếng Đức thì bài nghe (cả app và game) không dùng được; game không có bài nghe chép cả câu. Mật khẩu trên web không che mã nguồn và YAML trên GitHub.
+- Game: khi chạy bằng `game/serve.py`, tiến độ lưu cả trên server, một bản chung, bản ghi sau cùng thắng (đừng chơi hai máy cùng lúc); host tĩnh (Cloudflare Pages, `http.server`) thì chỉ lưu trong trình duyệt. Không dùng chung `data.db`; bài viết chỉ kiểm tra mẫu câu, không kiểm tra ngữ pháp; giọng đọc tùy thiết bị, máy không có giọng tiếng Đức thì bài nghe (cả app và game) không dùng được; game không có bài nghe chép cả câu. Mật khẩu trên web không che mã nguồn và YAML trên GitHub.
 - Phím tắt dùng đoạn JS nhúng vào trang; chưa kiểm thử trên mọi trình duyệt.
 - Với bài nhiều ô, "Lần thử" trong Metrics đếm theo ô. Hộp từ và bảng chia luôn hiện đủ ô nên việc ưu tiên ô hay sai chỉ thể hiện ở câu hỏi lại và ở tỉ lệ sai chung của câu.
 - Bài nghe dùng giọng tổng hợp của trình duyệt, không phải audio của giáo trình; chưa có bài nói. Đề bài Buchstabensalat có thể có hơn một cách xếp đúng, nghĩa tiếng Việt đi kèm để chọn từ. Câu sai trật tự và câu sai chia động từ được sinh tự động, nên hiếm khi một phương án sai vẫn đúng ngữ pháp; nếu gặp thì sửa trong `content/`.
@@ -92,7 +94,7 @@ Mỗi lượt gồm 10, 20 hoặc 50 câu. Kết quả từng câu được ghi 
 2. `core.pick()` chọn tag, chủ đề rồi câu theo điểm yếu và độ phủ; `core.weighted_numbers()` chọn số đếm.
 3. `core.make_question()` dựng câu hỏi; `core.grade()` chấm.
 4. `db.log()` ghi kết quả; thống kê điểm yếu đọc lại từ `data.db`.
-5. Game: `game/build_data.py` đổi YAML Lektion 1–4 (kèm các dạng sinh tự động lấy từ `core`) thành `data.js`; `game/game/index.html` chọn câu theo tỉ lệ sai gần đây của tag và lịch sử từng câu, lưu bằng `localStorage`.
+5. Game: `game/build_data.py` đổi YAML Lektion 1–4 (kèm các dạng sinh tự động lấy từ `core`) thành `data.js`; `game/game/index.html` chọn câu theo tỉ lệ sai gần đây của tag và lịch sử từng câu, lưu bằng `localStorage` và qua `game/serve.py` nếu có.
 
 ## Cấu trúc repository
 

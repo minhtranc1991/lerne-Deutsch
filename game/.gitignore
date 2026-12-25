@@ -2,3 +2,5 @@ game/data.js
 production/
 qa/
 .ga-workspace/
+save.json
+save.tmp

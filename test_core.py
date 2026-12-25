@@ -278,9 +278,11 @@ def test_new_kinds():
 
 
 def test_game_server_auth():
-    import base64, threading, urllib.error, urllib.request
+    import base64, tempfile, threading, urllib.error, urllib.request
+    from pathlib import Path
     from game.serve import make_server
-    srv = make_server("127.0.0.1", 0, "mk")
+    tmp = tempfile.TemporaryDirectory()
+    srv = make_server("127.0.0.1", 0, "mk", Path(tmp.name) / "save.json")
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{srv.server_address[1]}/index.html"
     try:
@@ -292,9 +294,20 @@ def test_game_server_auth():
                 assert e.code == 401
         auth = {"Authorization": "Basic " + base64.b64encode(b"u:mk").decode()}
         assert urllib.request.urlopen(urllib.request.Request(url, headers=auth), timeout=5).status == 200
+        save = url.replace("index.html", "save.json")
+        send = lambda body: urllib.request.urlopen(urllib.request.Request(save, data=body, headers={**auth, "Content-Type": "application/json"}), timeout=5).status
+        assert send(b'{"t": 2, "stars": 5}') == 204 and send(b'{"t": 1, "stars": 0}') == 204  # bản cũ bị bỏ qua
+        assert urllib.request.urlopen(urllib.request.Request(save, headers=auth), timeout=5).read() == b'{"t": 2, "stars": 5}'
+        for bad in (urllib.request.Request(save), urllib.request.Request(save, data=b'{"t": 3}')):
+            try:
+                urllib.request.urlopen(bad, timeout=5)
+                raise AssertionError("thiếu mật khẩu phải bị chặn")
+            except urllib.error.HTTPError as e:
+                assert e.code == 401
     finally:
         srv.shutdown()
         srv.server_close()
+        tmp.cleanup()
 
 
 if __name__ == "__main__":
